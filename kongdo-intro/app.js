@@ -111,6 +111,36 @@
     mapAnim = requestAnimationFrame(step);
   }
 
+  // 학생 카드 정렬: 대표 사례(김OO·이OO) 최상단 → 초·중·고 → 가나다순 (교육봉사는 맨 뒤)
+  function sortStudentCards() {
+    const grid = $('#stuGrid');
+    if (!grid) return;
+    const cards = $$('.stu-card', grid);
+    function lvRank(c) {
+      const el = $('.stu-lv', c);
+      const t = el ? el.textContent.trim() : '';
+      if (t.indexOf('초') >= 0) return 0;
+      if (t.indexOf('중') >= 0) return 1;
+      if (t.indexOf('고') >= 0) return 2;
+      return 3;
+    }
+    function stuName(c) {
+      const el = $('h4 strong', c);
+      if (el) return el.textContent.trim();
+      const h3 = $('.case-person h3', c);
+      return h3 ? h3.textContent.trim().split(/\s+/)[0] : '';
+    }
+    cards.sort(function (x, y) {
+      const fx = x.classList.contains('is-rich') ? 0 : 1;
+      const fy = y.classList.contains('is-rich') ? 0 : 1;
+      if (fx !== fy) return fx - fy;
+      const lx = lvRank(x), ly = lvRank(y);
+      if (lx !== ly) return lx - ly;
+      return stuName(x).localeCompare(stuName(y), 'ko');
+    });
+    cards.forEach(function (c) { grid.appendChild(c); });
+  }
+
   function buildRegions() {
     if (mapBuilt) return;
     mapBuilt = true;
@@ -168,6 +198,7 @@
       if (e.key === 'Escape' && mapRegion) clearRegion();
     });
 
+    sortStudentCards();
     applyStudentFilter();
   }
 
@@ -257,6 +288,11 @@
     }
     if (head) head.classList.toggle('is-filtered', !!mapRegion);
     if (reset) reset.hidden = !mapRegion;
+    // 전체 보기일 때는 지도만 보여 주고 학생 카드는 숨긴다(구역·핀을 누르면 열림)
+    const empty = $('#stuEmpty');
+    if (empty) empty.hidden = !!mapRegion;
+    if (head) head.hidden = !mapRegion;
+    grid.hidden = !mapRegion;
     if (grid) {
       grid.classList.toggle('is-filtered', !!mapRegion);
       grid.classList.remove('is-flash');
@@ -373,189 +409,13 @@
     });
   }
 
-  /* ================= 탭1 · 콩도쌤이 걸어온 길 (S자 로드맵) ================= */
-  const ROAD = [
-    { lines: ['상명대학교 수학교육과'], x: 200, y: 84, title: '상명대학교 수학교육과' },
-    { lines: ['예비교원을 위한', 'AI디지털교과서 워크숍'], x: 470, y: 84, title: '예비교원을 위한 AI디지털교과서 워크숍' },
-    { lines: ['수학예비교원을 위한', '데이터과학 & 머신러닝 워크숍'], x: 500, y: 244, title: '수학예비교원을 위한 데이터과학 & 머신러닝 워크숍' },
-    { lines: ['염광고등학교', '수학교육봉사'], x: 220, y: 244, title: '염광고등학교 수학교육봉사' },
-    { lines: ['이투스북 2026', '연간검토단'], x: 210, y: 404, title: '이투스북 2026 연간검토단' },
-    { lines: ['이투스북 2027', '연간검토단'], x: 520, y: 404, title: '이투스북 2027 연간검토단' }
-  ];
-  const ROAD_LABEL_DY = 50, ROAD_LINE_H = 26;
-  let roadBuilt = false, roadNodes = [], roadIndex = 0, roadTimers = [];
-  let roadPath = null, roadPathLen = 0, roadProg = null, roadWalker = null, roadLen = [];
-  let roadTour = { active: false, raf: 0, idx: 0, phase: 'idle', t0: 0, from: 0, to: 0, next: 0, dur: 0 };
-  const ROAD_TIME = { travel: 1350, back: 1500, dwell: 2400, start: 1500 };
-
-  function buildRoad() {
-    if (roadBuilt) return;
-    const host = $('#roadNodes');
-    if (!host) return;
-    roadBuilt = true;
-
-    const svg = $('#roadSvg');
-    roadPath = svg ? $('.road-base', svg) : null;
-    roadProg = svg ? $('.road-progress', svg) : null;
-    if (roadPath && roadPath.getTotalLength) roadPathLen = roadPath.getTotalLength();
-
-    ROAD.forEach(function (d, i) {
-      const g = svgEl('g', {
-        class: 'road-node',
-        transform: 'translate(' + d.x + ' ' + d.y + ')',
-        tabindex: '0', role: 'button',
-        'aria-label': (i + 1) + '단계 ' + d.title
-      });
-      g.appendChild(svgEl('circle', { r: 25, class: 'road-node-halo' }));
-      g.appendChild(svgEl('circle', { r: 14, class: 'road-node-dot' }));
-      const num = svgEl('text', { x: 0, y: 5, class: 'road-node-num' });
-      num.textContent = String(i + 1);
-      g.appendChild(num);
-      const label = svgEl('text', { x: 0, y: ROAD_LABEL_DY, class: 'road-node-label' });
-      d.lines.forEach(function (line, li) {
-        const ts = svgEl('tspan', { x: 0, dy: li === 0 ? 0 : ROAD_LINE_H });
-        ts.textContent = line;
-        label.appendChild(ts);
-      });
-      g.appendChild(label);
-      g.addEventListener('click', function () { manualRoad(i); });
-      g.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); manualRoad(i); }
-      });
-      host.appendChild(g);
-      roadNodes.push(g);
-    });
-
-    // 길 위 각 노드까지의 호 길이 (아이콘이 정확히 노드 위에 서도록)
-    roadLen = ROAD.map(function (d) {
-      if (!roadPath || !roadPathLen) return 0;
-      let best = 0, bestD = Infinity;
-      for (let l = 0; l <= roadPathLen; l += 2) {
-        const p = roadPath.getPointAtLength(l);
-        const dd = (p.x - d.x) * (p.x - d.x) + (p.y - d.y) * (p.y - d.y);
-        if (dd < bestD) { bestD = dd; best = l; }
-      }
-      return best;
-    });
-
-    // S자 길을 따라 걷는 선생님 아이콘
-    if (svg) {
-      roadWalker = svgEl('g', { class: 'road-walker', id: 'roadWalker', 'aria-hidden': 'true' });
-      const inner = svgEl('g', { class: 'rw-inner' });
-      inner.appendChild(svgEl('circle', { r: 26, class: 'rw-halo' }));
-      inner.appendChild(svgEl('circle', { r: 18, class: 'rw-badge' }));
-      inner.appendChild(svgEl('circle', { cx: 0, cy: -4.5, r: 5, class: 'rw-head' }));
-      inner.appendChild(svgEl('path', { d: 'M-7.2 8.8 C-7.2 3.4 -3.9 1.3 0 1.3 C3.9 1.3 7.2 3.4 7.2 8.8 C4.8 10.4 -4.8 10.4 -7.2 8.8 Z', class: 'rw-body' }));
-      roadWalker.appendChild(inner);
-      svg.appendChild(roadWalker);
-    }
-
-    document.addEventListener('visibilitychange', function () {
-      if (!document.hidden && roadTour.active) roadTour.t0 = performance.now();
-    });
-
-    placeWalker(roadLen[0] || 0, false);
-    selectRoad(0, false);
-  }
-
-  function placeWalker(len, walking) {
-    if (!roadPath || !roadWalker) return;
-    const l = Math.max(0, Math.min(roadPathLen, len));
-    const p = roadPath.getPointAtLength(l);
-    roadWalker.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')');
-    // 초록 진행선은 사람 아이콘이 지나온 길까지만 채운다(앞쪽 미도달 구간은 배경 트랙 그대로)
-    if (roadProg && roadPathLen) roadProg.style.strokeDashoffset = (100 * (1 - l / roadPathLen)).toFixed(3);
-    if (walking != null) roadWalker.classList.toggle('is-walking', !!walking);
-  }
-
-  function selectRoad(i, animate) {
-    if (i < 0 || i >= ROAD.length) return;
-    roadIndex = i;
-    roadNodes.forEach(function (g, k) {
-      g.classList.toggle('is-active', k === i);
-      g.setAttribute('aria-pressed', k === i ? 'true' : 'false');
-    });
-  }
-
-  // 노드 직접 클릭: 자동 이동을 멈추고 해당 노드로 즉시 점프해 고정
-  function manualRoad(i) {
-    stopRoadTour();
-    if (roadNodes[i]) roadNodes[i].classList.add('is-lit');
-    placeWalker(roadLen[i] || 0, false);
-    selectRoad(i, true);
-  }
-
-  function arriveRoad(i) {
-    if (roadNodes[i]) roadNodes[i].classList.add('is-lit');
-    selectRoad(i, true);
-  }
-
-  function stopRoadTour() {
-    roadTour.active = false;
-    if (roadTour.raf) { cancelAnimationFrame(roadTour.raf); roadTour.raf = 0; }
-    if (roadWalker) roadWalker.classList.remove('is-walking');
-  }
-
-  function easeInOut(t) {
-    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  }
-
-  function startRoadTour(fromIdx) {
-    stopRoadTour();
-    if (reduceMotion() || !roadPath || !roadNodes.length) return;
-    roadTour.active = true;
-    roadTour.idx = fromIdx;
-    roadTour.phase = 'dwell';
-    roadTour.t0 = performance.now();
-    function frame(now) {
-      if (!roadTour.active) return;
-      const el = now - roadTour.t0;
-      if (roadTour.phase === 'dwell') {
-        if (el >= ROAD_TIME.dwell) {
-          const next = (roadTour.idx + 1) % ROAD.length;
-          roadTour.phase = 'travel';
-          roadTour.from = roadLen[roadTour.idx];
-          roadTour.to = roadLen[next];
-          roadTour.next = next;
-          roadTour.dur = next === 0 ? ROAD_TIME.back : ROAD_TIME.travel;
-          roadTour.t0 = now;
-          if (roadWalker) roadWalker.classList.add('is-walking');
-        }
-      } else if (roadTour.phase === 'travel') {
-        const pr = Math.min(1, el / roadTour.dur);
-        placeWalker(roadTour.from + (roadTour.to - roadTour.from) * easeInOut(pr), true);
-        if (pr >= 1) {
-          roadTour.idx = roadTour.next;
-          roadTour.phase = 'dwell';
-          roadTour.t0 = now;
-          if (roadWalker) roadWalker.classList.remove('is-walking');
-          arriveRoad(roadTour.idx);
-        }
-      }
-      roadTour.raf = requestAnimationFrame(frame);
-    }
-    roadTour.raf = requestAnimationFrame(frame);
-  }
-
+  /* ================= 탭1 · 콩도쌤이 걸어온 길 (책 쌓기 모션) ================= */
   function playRoad() {
-    if (!roadBuilt) buildRoad();
-    if (!roadNodes.length) return;
-    roadTimers.forEach(clearTimeout);
-    roadTimers = [];
-    stopRoadTour();
-    roadNodes.forEach(function (g) { g.classList.remove('is-lit'); });
-    placeWalker(roadLen[0] || 0, false);
-    selectRoad(0, false);
-    if (roadWalker) roadWalker.classList.add('is-on');
-
-    if (reduceMotion()) {
-      roadNodes.forEach(function (g) { g.classList.add('is-lit'); });
-      placeWalker(roadLen[ROAD.length - 1] || 0, false);
-      selectRoad(ROAD.length - 1, false);
-      return;
-    }
-    roadNodes[0].classList.add('is-lit');
-    roadTimers.push(setTimeout(function () { startRoadTour(0); }, ROAD_TIME.start));
+    const sec = $('.road-section');
+    if (!sec) return;
+    sec.classList.remove('is-play');
+    void sec.offsetWidth;
+    sec.classList.add('is-play');
   }
 
   /* ================= 탭1 · 우리 아이 체크리스트 ================= */
@@ -792,7 +652,6 @@
     } else {
       stopLoopTimer();
     }
-    if (key !== 'overview') stopRoadTour();
 
     if (pushHash) {
       try { history.replaceState(null, '', '#' + key); } catch (e) {}
@@ -1074,7 +933,6 @@
 
   /* ================= 초기화 ================= */
   document.addEventListener('DOMContentLoaded', function () {
-    buildRoad();
     initDashMotion();
     initTabs();
     initPicker();
