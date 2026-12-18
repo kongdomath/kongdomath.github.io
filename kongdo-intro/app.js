@@ -10,11 +10,11 @@
 
   /* ================= 지역 데이터 (2023 ~ 현재, 실제 지도 기록) ================= */
   const REGIONS = [
-    { id: 'nowon', name: '노원구', sub: '중계 · 공릉 · 하계 · 월계', count: 4, view: { cx: 348, cy: 170.5, w: 134 } },
-    { id: 'dobong', name: '도봉구', sub: '쌍문 · 방학', count: 1, view: { cx: 304, cy: 157, w: 118 } },
-    { id: 'gangdong', name: '강동구', sub: '고덕 · 명일', count: 4, view: { cx: 417.9, cy: 306, w: 118 } },
-    { id: 'gwangjin', name: '광진구', sub: '군자 · 선화예고 앞', count: 1, view: { cx: 357, cy: 304.6, w: 104 } },
-    { id: 'gangnam', name: '강남구', sub: '청담 · 삼성', count: 1, view: { cx: 339.2, cy: 369, w: 134 } },
+    { id: 'nowon', name: '노원구', sub: '중계 · 공릉 · 하계 · 월계', count: 4, view: { cx: 347.1, cy: 167.5, w: 140 } },
+    { id: 'dobong', name: '도봉구', sub: '쌍문 · 방학', count: 1, view: { cx: 301.7, cy: 154, w: 122 } },
+    { id: 'gangdong', name: '강동구', sub: '고덕 · 명일', count: 4, view: { cx: 416.3, cy: 301.5, w: 116 } },
+    { id: 'gwangjin', name: '광진구', sub: '군자 · 선화예고 앞', count: 1, view: { cx: 355.8, cy: 302.6, w: 104 } },
+    { id: 'gangnam', name: '강남구', sub: '청담 · 삼성', count: 1, view: { cx: 336.4, cy: 368.4, w: 138 } },
     { id: 'namyangju', name: '남양주시', sub: '호평 · 금곡', count: 1, view: { cx: 500, cy: 188, w: 280 } }
   ];
 
@@ -235,12 +235,36 @@
 
     const label = $('#stuFilterLabel');
     const reset = $('#stuFilterReset');
+    const head = $('.stu-head');
+    const tMain = $('#stuTitleMain');
+    const tSub = $('#stuTitleSub');
+    const total = nStu + nVol;
     if (label) {
       if (!mapRegion) label.textContent = '전체 ' + nStu + '명';
-      else if (mapSchool) label.textContent = mapSchool + ' · ' + (nStu + nVol) + '명';
+      else if (mapSchool) label.textContent = mapSchool + ' · ' + total + '명';
       else label.textContent = REGION_MAP[mapRegion].name + ' ' + nStu + '명' + (nVol ? ' + 봉사 ' + nVol : '');
     }
+    // 섹션 제목: 구역/핀을 고르면 '노원구 5명'처럼 선택한 구역과 인원으로 바뀐다(전체 보기일 때만 '가르친 학생 12명')
+    if (tMain) {
+      if (!mapRegion) tMain.textContent = '가르친 학생 ' + nStu + '명';
+      else if (mapSchool) tMain.textContent = mapSchool + ' ' + total + '명';
+      else tMain.textContent = REGION_MAP[mapRegion].name + ' ' + total + '명';
+    }
+    if (tSub) {
+      if (!mapRegion) tSub.textContent = '2023 ~ 현재 · 성함은 성OO 표기';
+      else if (mapSchool) tSub.textContent = REGION_MAP[mapRegion].name + ' · 지도에서 고른 학교';
+      else tSub.textContent = '지도에서 고른 구역' + (nVol ? ' · 수업 ' + nStu + '명 + 교육봉사 ' + nVol : '');
+    }
+    if (head) head.classList.toggle('is-filtered', !!mapRegion);
     if (reset) reset.hidden = !mapRegion;
+    if (grid) {
+      grid.classList.toggle('is-filtered', !!mapRegion);
+      grid.classList.remove('is-flash');
+      if (mapRegion && !reduceMotion()) {
+        void grid.offsetWidth;
+        grid.classList.add('is-flash');
+      }
+    }
   }
 
   function clearRegion() {
@@ -287,46 +311,80 @@
     requestAnimationFrame(frame);
   }
 
-  function playDash() {
-    const dash = $('#dash');
-    if (!dash) return;
-    const counts = $$('.count', dash);
+  /* ================= 탭1 · 스크롤 진입 시 모션 1회 재생 ================= */
+  function playProof() {
+    const band = $('.proof-band');
+    if (!band) return;
+    const counts = $$('.count', band);
     const reduce = reduceMotion();
-
     counts.forEach(function (el) { el.textContent = '0'; });
-    dash.classList.remove('is-play');
-    void dash.offsetWidth;
-
+    band.classList.add('is-play');
     if (reduce) {
       counts.forEach(function (el) {
         el.textContent = formatCount(parseFloat(el.getAttribute('data-count')), parseInt(el.getAttribute('data-dec') || '0', 10));
       });
-      dash.classList.add('is-play');
-      playRoad();
       return;
     }
-
     requestAnimationFrame(function () {
-      dash.classList.add('is-play');
       counts.forEach(function (el, i) {
         const to = parseFloat(el.getAttribute('data-count'));
         const dec = parseInt(el.getAttribute('data-dec') || '0', 10);
         animateCount(el, to, dec, 1150 + i * 70);
       });
-      playRoad();
+    });
+  }
+
+  function playGrowth() {
+    const block = $('.growth-block');
+    if (block) block.classList.add('is-play');
+  }
+
+  // 핵심 지표 숫자·성적 도약 그래프·걸어온 길이 화면 밖에서 먼저 끝나지 않도록
+  // 각 섹션이 뷰포트에 30% 이상 들어왔을 때 모션을 1회만 재생한다.
+  function initDashMotion() {
+    const items = [
+      { key: 'road', el: $('.road-section') },
+      { key: 'proof', el: $('.proof-band') },
+      { key: 'growth', el: $('.growth-block') }
+    ].filter(function (it) { return !!it.el; });
+    const done = {};
+    function start(key) {
+      if (done[key]) return;
+      done[key] = true;
+      if (key === 'road') playRoad();
+      else if (key === 'proof') playProof();
+      else if (key === 'growth') playGrowth();
+    }
+    if (reduceMotion() || !('IntersectionObserver' in window)) {
+      items.forEach(function (it) { start(it.key); });
+      return;
+    }
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        const key = en.target.getAttribute('data-dash-key');
+        if (key) start(key);
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.3 });
+    items.forEach(function (it) {
+      it.el.setAttribute('data-dash-key', it.key);
+      io.observe(it.el);
     });
   }
 
   /* ================= 탭1 · 콩도쌤이 걸어온 길 (S자 로드맵) ================= */
   const ROAD = [
-    { year: '2023.03', label: '상명대 입학·과 수석', x: 200, y: 88, yearDy: -42, labelDy: 40, title: '상명대학교 사범대학 수학교육과 입학 · 과 수석' },
-    { year: '2023.08', label: 'AIEDAP 워크숍', x: 425, y: 88, yearDy: -42, labelDy: 40, title: '수학 예비교원 데이터 과학 & 머신러닝 워크숍' },
-    { year: '2023 ~ 현재', label: '과외 12명 · 봉사 60h', x: 505, y: 212, yearDy: -31, labelDy: 38, title: '과외 누적 12명 · 염광고 교육봉사 60시간' },
-    { year: '2026', label: '이투스북 검토 완료', x: 250, y: 212, yearDy: -31, labelDy: 38, title: '이투스북 연간검토단 2026 · 교재 검토 완료' },
-    { year: '2027', label: '연간검토단 위촉', x: 470, y: 336, yearDy: -31, labelDy: 40, title: '이투스북 연간검토단 2027 · 위촉' }
+    { lines: ['상명대학교 수학교육과'], x: 200, y: 84, title: '상명대학교 수학교육과' },
+    { lines: ['예비교원을 위한', 'AI디지털교과서 워크숍'], x: 470, y: 84, title: '예비교원을 위한 AI디지털교과서 워크숍' },
+    { lines: ['수학예비교원을 위한', '데이터과학 & 머신러닝 워크숍'], x: 500, y: 244, title: '수학예비교원을 위한 데이터과학 & 머신러닝 워크숍' },
+    { lines: ['염광고등학교', '수학교육봉사'], x: 220, y: 244, title: '염광고등학교 수학교육봉사' },
+    { lines: ['이투스북 2026', '연간검토단'], x: 210, y: 404, title: '이투스북 2026 연간검토단' },
+    { lines: ['이투스북 2027', '연간검토단'], x: 520, y: 404, title: '이투스북 2027 연간검토단' }
   ];
+  const ROAD_LABEL_DY = 50, ROAD_LINE_H = 26;
   let roadBuilt = false, roadNodes = [], roadIndex = 0, roadTimers = [];
-  let roadPath = null, roadPathLen = 0, roadWalker = null, roadLen = [];
+  let roadPath = null, roadPathLen = 0, roadProg = null, roadWalker = null, roadLen = [];
   let roadTour = { active: false, raf: 0, idx: 0, phase: 'idle', t0: 0, from: 0, to: 0, next: 0, dur: 0 };
   const ROAD_TIME = { travel: 1350, back: 1500, dwell: 2400, start: 1500 };
 
@@ -338,6 +396,7 @@
 
     const svg = $('#roadSvg');
     roadPath = svg ? $('.road-base', svg) : null;
+    roadProg = svg ? $('.road-progress', svg) : null;
     if (roadPath && roadPath.getTotalLength) roadPathLen = roadPath.getTotalLength();
 
     ROAD.forEach(function (d, i) {
@@ -345,18 +404,19 @@
         class: 'road-node',
         transform: 'translate(' + d.x + ' ' + d.y + ')',
         tabindex: '0', role: 'button',
-        'aria-label': (i + 1) + '단계 ' + d.year + ' ' + d.title
+        'aria-label': (i + 1) + '단계 ' + d.title
       });
       g.appendChild(svgEl('circle', { r: 25, class: 'road-node-halo' }));
       g.appendChild(svgEl('circle', { r: 14, class: 'road-node-dot' }));
       const num = svgEl('text', { x: 0, y: 5, class: 'road-node-num' });
       num.textContent = String(i + 1);
       g.appendChild(num);
-      const year = svgEl('text', { x: 0, y: d.yearDy, class: 'road-node-year' });
-      year.textContent = d.year;
-      g.appendChild(year);
-      const label = svgEl('text', { x: 0, y: d.labelDy, class: 'road-node-label' });
-      label.textContent = d.label;
+      const label = svgEl('text', { x: 0, y: ROAD_LABEL_DY, class: 'road-node-label' });
+      d.lines.forEach(function (line, li) {
+        const ts = svgEl('tspan', { x: 0, dy: li === 0 ? 0 : ROAD_LINE_H });
+        ts.textContent = line;
+        label.appendChild(ts);
+      });
       g.appendChild(label);
       g.addEventListener('click', function () { manualRoad(i); });
       g.addEventListener('keydown', function (e) {
@@ -403,6 +463,8 @@
     const l = Math.max(0, Math.min(roadPathLen, len));
     const p = roadPath.getPointAtLength(l);
     roadWalker.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')');
+    // 초록 진행선은 사람 아이콘이 지나온 길까지만 채운다(앞쪽 미도달 구간은 배경 트랙 그대로)
+    if (roadProg && roadPathLen) roadProg.style.strokeDashoffset = (100 * (1 - l / roadPathLen)).toFixed(3);
     if (walking != null) roadWalker.classList.toggle('is-walking', !!walking);
   }
 
@@ -488,6 +550,8 @@
 
     if (reduceMotion()) {
       roadNodes.forEach(function (g) { g.classList.add('is-lit'); });
+      placeWalker(roadLen[ROAD.length - 1] || 0, false);
+      selectRoad(ROAD.length - 1, false);
       return;
     }
     roadNodes[0].classList.add('is-lit');
@@ -716,7 +780,7 @@
     }
 
     if (key === 'overview') {
-      setTimeout(playDash, 60);
+      // 숫자·그래프·걸어온 길 모션은 initDashMotion()의 IntersectionObserver가 스크롤 진입 시 재생
     }
     if (key === 'cases') {
       buildRegions();
@@ -970,18 +1034,6 @@
     });
   }
 
-  /* ================= 스크롤 힌트 ================= */
-  function initScrollHint() {
-    const btn = $('#scrollHint');
-    if (!btn) return;
-    btn.addEventListener('click', function () {
-      const target = $('#roadSvg') || $('#panel-overview .dash');
-      if (!target) return;
-      const y = window.scrollY + target.getBoundingClientRect().top - 64;
-      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-    });
-  }
-
   /* ================= 위촉장 라이트박스 ================= */
   function initCertModal() {
     const btn = $('#roadCertBtn');
@@ -996,15 +1048,40 @@
     });
   }
 
+  /* ================= 상단 '우리 아이 체크리스트' 배너 ================= */
+  function initHeaderChecklist() {
+    const btn = $('#hdrChkBtn');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      const tab = $('.tab[data-tab="guide"]');
+      if (tab) tab.click();
+      const target = $('.chk-block');
+      if (!target) return;
+      setTimeout(function () {
+        const bar = $('.tabbar');
+        const off = (bar ? bar.getBoundingClientRect().height : 0) + 16;
+        const y = window.scrollY + target.getBoundingClientRect().top - off;
+        window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion() ? 'auto' : 'smooth' });
+        target.classList.remove('is-flash');
+        void target.offsetWidth;
+        if (!reduceMotion()) {
+          target.classList.add('is-flash');
+          setTimeout(function () { target.classList.remove('is-flash'); }, 1400);
+        }
+      }, 120);
+    });
+  }
+
   /* ================= 초기화 ================= */
   document.addEventListener('DOMContentLoaded', function () {
     buildRoad();
+    initDashMotion();
     initTabs();
     initPicker();
     initChecklist();
+    initHeaderChecklist();
     initModal();
     initTemplate();
-    initScrollHint();
     initCertModal();
   });
 })();
