@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="개념을 아는 수학에서, 시험에서 풀어내는 수학으로. 상명대 수학교육과 수석 홍도현(콩도쌤)의 중고등 수학 1:1 과외.">
 <meta name="twitter:image" content="https://kongdomath.github.io/kongdo-intro/assets/og-card.png">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="styles.css?v=20261218i">
+<link rel="stylesheet" href="styles.css?v=20261218j">
 </head>
 <body>
 
@@ -227,6 +227,7 @@
 
         <!-- 5단계 인터랙티브 순환 도식 -->
         <div class="loop-wrap reveal">
+          <p class="loop-hint">원하는 단계를 눌러보세요</p>
           <div class="loop-stage">
             <svg id="loopSvg" viewBox="0 0 440 440" role="img" aria-label="이해, 연결, 실전, 오답, 관리 다섯 단계가 맞물려 순환하는 5단계 학습 시스템 도식">
               <defs>
@@ -241,13 +242,12 @@
               <span class="lb-step" id="lbStep">STEP 01</span>
               <h4 class="lb-title" id="lbTitle">이해</h4>
               <p class="lb-text" id="lbText">정의와 원리부터 설명합니다. 코넬식 개념노트와 ‘콩도쌤과 함께해요’ 질문으로 자기 말의 정리를 남깁니다.</p>
-              <span class="lb-progress" aria-hidden="true"></span>
             </div>
             <div class="loop-controls">
               <button type="button" class="loop-btn" id="loopPrev" aria-label="이전 단계">‹</button>
               <button type="button" class="loop-btn" id="loopNext" aria-label="다음 단계">›</button>
               <div class="loop-dots" id="loopDots" aria-label="단계 선택"></div>
-              <span class="loop-note">노드를 누르거나 자동으로 순환합니다</span>
+              <span class="loop-note">잠시 두면 자동으로 순환합니다</span>
             </div>
           </div>
         </div>
@@ -1286,6 +1286,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261218i"></script>
+<script src="app.js?v=20261218j"></script>
 </body>
 </html>

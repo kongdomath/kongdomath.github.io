@@ -660,11 +660,10 @@
       $('#lbStep').textContent = 'STEP 0' + (i + 1);
       $('#lbTitle').textContent = step.name;
       $('#lbText').textContent = step.desc;
-      bubble.classList.remove('is-swap', 'is-anim');
+      bubble.classList.remove('is-swap');
       void bubble.offsetWidth;
       if (!reduceMotion()) {
         bubble.classList.add('is-swap');
-        bubble.classList.add('is-anim');
       }
     }
 

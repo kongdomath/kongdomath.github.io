@@ -281,7 +281,11 @@ ul,ol{padding:0;list-style:none}
 .sc-chips li small{font-size:9.5px;font-weight:700;color:#785314;margin-left:2px}
 
 /* ---------- 탭2 · 수업 방식 (5단계 순환 도식) ---------- */
-.loop-wrap{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:18px;align-items:center;background:linear-gradient(160deg,#FDFCFA,#FAF7F2);border:1px solid #F1ECE3;border-radius:22px;padding:12px 18px 14px}
+.loop-wrap{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);column-gap:18px;row-gap:10px;align-items:center;background:linear-gradient(160deg,#FDFCFA,#FAF7F2);border:1px solid #F1ECE3;border-radius:22px;padding:12px 18px 14px}
+.loop-hint{grid-column:1/-1;justify-self:center;display:inline-flex;align-items:center;gap:7px;margin:0;padding:5px 14px 5px 11px;border-radius:999px;background:#EEF5EF;border:1px solid #D8E8DD;font-size:12px;font-weight:800;line-height:1.4;letter-spacing:-.01em;color:var(--blue-dark)}
+.loop-hint::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--blue);animation:hintPulse 2.4s ease-out infinite}
+@keyframes hintPulse{0%{box-shadow:0 0 0 0 rgba(31,90,67,.32)}70%,100%{box-shadow:0 0 0 7px rgba(31,90,67,0)}}
+@media (prefers-reduced-motion:reduce){.loop-hint::before{animation:none}}
 .loop-stage{min-width:0}
 #loopSvg{width:100%;max-width:430px;height:auto;display:block;margin:0 auto;overflow:visible}
 .loop-orbit{fill:none;stroke:#E8E1D4;stroke-width:1.6;stroke-dasharray:3 7}
@@ -310,10 +314,6 @@ ul,ol{padding:0;list-style:none}
 .loop-bubble.is-swap .lb-title{animation-delay:.03s}
 .loop-bubble.is-swap .lb-text{animation-delay:.06s}
 .loop-bubble.is-swap .lb-tags{animation-delay:.09s}
-.lb-progress{position:absolute;left:0;bottom:0;height:3px;width:100%;border-radius:0 0 18px 18px;background:linear-gradient(90deg,#B1E1CB,#21543E);transform-origin:left;transform:scaleX(0);opacity:.85}
-.loop-bubble.is-anim .lb-progress{animation:lbProg 4.4s linear forwards}
-.loop-bubble.is-paused .lb-progress{animation:none;transform:scaleX(0)}
-@keyframes lbProg{to{transform:scaleX(1)}}
 .lb-step{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--blue)}
 .lb-title{font-size:25px;font-weight:800;letter-spacing:-.03em;margin-top:2px;line-height:1.25}
 .lb-text{margin-top:9px;font-size:14px;line-height:1.68;color:#3C574A}
@@ -753,6 +753,7 @@ ul,ol{padding:0;list-style:none}
 
   /* 수업 방식 */
   .loop-wrap{padding:8px 10px 12px;border-radius:16px;gap:8px}
+  .loop-hint{font-size:11px;padding:4px 11px 4px 9px;gap:6px}
   #loopSvg{max-width:310px}
   .loop-bubble{padding:13px 14px 16px;border-radius:15px;min-height:150px}
   .lb-title{font-size:20px}
