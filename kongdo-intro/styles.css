@@ -1599,3 +1599,15 @@ ul,ol{padding:0;list-style:none}
   .video-sheet{border-radius:0 15px 15px 15px}
   .video-card:hover{transform:none}
 }
+
+/* ================= 6차 개편 (2026-12-19a) — 대표 쇼츠: 제목 인덱스 탭 + 영상만 ================= */
+.short-feature{display:flex;flex-direction:column;align-items:center;gap:0;background:none;border:0;border-radius:0;padding:0;margin:0 0 24px}
+.short-box{display:flex;flex-direction:column;align-items:stretch;width:100%;max-width:320px}
+.short-tab{align-self:flex-start;position:relative;z-index:2;margin-left:14px;margin-bottom:-2px;display:inline-flex;align-items:center;padding:8px 18px 7px;border:2px solid #2A6349;border-bottom:0;border-radius:13px 13px 0 0;background:#1F5A43;color:#FFFFFF;font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.short-frame{width:100%;max-width:320px;border:2px solid #2A6349;border-radius:0 18px 18px 18px;overflow:hidden;box-shadow:0 14px 34px rgba(22,27,22,.20);background:#12211A;margin:0;aspect-ratio:9/16;position:relative}
+@media (max-width:760px){
+  .short-feature{margin:0 0 18px;padding:0}
+  .short-box{max-width:290px;margin:0 auto}
+  .short-tab{font-size:13.5px;padding:7px 14px 6px;border-radius:11px 11px 0 0;margin-left:12px}
+  .short-frame{max-width:290px;border-radius:0 15px 15px 15px;box-shadow:0 12px 26px rgba(22,27,22,.20)}
+}
