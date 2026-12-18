@@ -522,6 +522,18 @@
   }
 
   /* ================= 상담 모달 ================= */
+  // 도현 님 Google Forms '콩도쌤 수학과외 상담 문의 접수' (2026-12-18 생성)
+  const INQUIRY_FORM = {
+    endpoint: 'https://docs.google.com/forms/d/e/1FAIpQLSdXuiw7icoPZWcsPy7tzmaMpM1F5lAub4LZOgP7DwXFICYerQ/formResponse',
+    entries: {
+      type: 'entry.588253906',
+      grade: 'entry.1587702642',
+      school: 'entry.1632514650',
+      score: 'entry.1354400880',
+      concern: 'entry.537375699',
+      phone: 'entry.1414860293'
+    }
+  };
   let lastFocus = null;
   let inquiryType = 'consult';
 
@@ -570,20 +582,23 @@
     if (form) {
       form.addEventListener('submit', function (e) {
         e.preventDefault();
+        if (form.dataset.sending === '1') return;
         const grade = $('#fGrade').value.trim();
         const school = $('#fSchool').value.trim();
         const score = $('#fScore').value.trim();
         const phone = $('#fPhone').value.trim();
         const concern = $('#fConcern').value.trim();
         if (!grade || !phone || !concern) {
+          error.textContent = '학년, 고민/목표, 연락처를 입력해 주세요.';
           error.hidden = false;
           if (!grade) $('#fGrade').focus(); else if (!concern) $('#fConcern').focus(); else $('#fPhone').focus();
           return;
         }
         error.hidden = true;
+        const typeLabel = inquiryType === 'trial' ? '1:1 시범수업' : '1:1 학습 상담';
         const lines = [
           '[콩도쌤 수학과외 상담 문의]',
-          '- 문의 유형: ' + (inquiryType === 'trial' ? '1:1 시범수업' : '1:1 학습 상담'),
+          '- 문의 유형: ' + typeLabel,
           '- 학생 학년: ' + grade,
           '- 학교: ' + (school || '미입력'),
           '- 현재 성적: ' + (score || '미입력'),
@@ -591,15 +606,42 @@
           '- 연락처: ' + phone
         ];
         const summary = lines.join('\n');
-        $('#resultSummary').textContent = summary;
-        const isiOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-        const smsBody = encodeURIComponent(summary);
-        const sms = $('#smsSend');
-        if (sms) sms.setAttribute('href', 'sms:010-2948-1149' + (isiOS ? '&' : '?') + 'body=' + smsBody);
-        form.hidden = true;
-        result.hidden = false;
-        const copyResult = $('#copyResult');
-        copyResult.onclick = function () { copyText(summary, '문의 내용을 복사했습니다.'); };
+
+        // Google Forms 접수 (formResponse · no-cors)
+        const payload = new URLSearchParams();
+        payload.append(INQUIRY_FORM.entries.type, typeLabel);
+        payload.append(INQUIRY_FORM.entries.grade, grade);
+        payload.append(INQUIRY_FORM.entries.school, school || '-');
+        payload.append(INQUIRY_FORM.entries.score, score || '-');
+        payload.append(INQUIRY_FORM.entries.concern, concern);
+        payload.append(INQUIRY_FORM.entries.phone, phone);
+
+        const btn = $('#submitBtn');
+        form.dataset.sending = '1';
+        if (btn) { btn.disabled = true; btn.textContent = '접수 중…'; }
+
+        fetch(INQUIRY_FORM.endpoint, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: payload.toString()
+        }).then(function () {
+          $('#resultSummary').textContent = summary;
+          const isiOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+          const smsBody = encodeURIComponent(summary);
+          const sms = $('#smsSend');
+          if (sms) sms.setAttribute('href', 'sms:010-2948-1149' + (isiOS ? '&' : '?') + 'body=' + smsBody);
+          form.hidden = true;
+          result.hidden = false;
+          const copyResult = $('#copyResult');
+          copyResult.onclick = function () { copyText(summary, '문의 내용을 복사했습니다.'); };
+        }).catch(function () {
+          error.textContent = '접수에 실패했어요. 인터넷 연결을 확인한 뒤 다시 시도하시거나 전화·문자로 문의해 주세요.';
+          error.hidden = false;
+        }).then(function () {
+          form.dataset.sending = '';
+          if (btn) { btn.disabled = false; btn.textContent = '문의 접수하기'; }
+        });
       });
     }
     const edit = $('#editInquiry');
