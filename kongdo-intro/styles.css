@@ -76,8 +76,8 @@ ul,ol{padding:0;list-style:none}
 .panel{padding:26px 26px 24px}
 .panel.is-active{animation:panelIn .34s var(--ease) both}
 @keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.reveal{opacity:0}
-.panel.is-active .reveal{animation:rise .58s var(--ease) both;animation-delay:calc(var(--i,0)*55ms)}
+.reveal{opacity:0;transform:translateY(16px)}
+.reveal.is-in{opacity:1;transform:none;animation:rise .58s var(--ease) backwards;animation-delay:calc(var(--i,0)*55ms)}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .panel-head{margin-bottom:18px}
 .panel-head h2{font-size:24px;font-weight:800;letter-spacing:-.025em;line-height:1.25}
@@ -928,7 +928,7 @@ ul,ol{padding:0;list-style:none}
 /* ---------- 모션 최소화 ---------- */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
-  .reveal{opacity:1 !important}
+  .reveal{opacity:1 !important;transform:none !important}
   .hg-fill{stroke-dashoffset:0 !important}
   .growth-line{stroke-dashoffset:0 !important;transition:none !important}
   .growth-area{opacity:1 !important;transition:none !important}
@@ -1573,7 +1573,7 @@ ul,ol{padding:0;list-style:none}
 .road-timeline::before{background:#E3EAE4}
 .road-timeline::after{background:linear-gradient(180deg,#A6D2BA,#2A6349 55%,#1F5A43);transform-origin:50% 0;transform:scaleY(0)}
 .rt-item{position:relative;min-width:0;padding-left:46px}
-.rt-node{position:absolute;left:0;top:0;bottom:0;margin:auto 0;width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#FBF9F4;border:2.5px solid #C9DBD0;color:#84A295;font-size:11px;font-weight:800;letter-spacing:.02em;line-height:1;z-index:1;transition:background .3s,border-color .3s,color .3s,box-shadow .3s}
+.rt-node{position:absolute;left:11px;top:0;bottom:0;margin:auto 0;width:13px;height:13px;border-radius:50%;box-sizing:border-box;background:#FBF9F4;border:2.5px solid #C9DBD0;z-index:1;transition:background .3s,border-color .3s,box-shadow .3s}
 .rt-card{display:flex;align-items:center;gap:8px;box-sizing:border-box;min-height:48px;padding:9px 16px;border-radius:12px;border:1px solid #DDE9E1;background:#FBFDFB;color:#1B4232;font-size:15.5px;font-weight:800;letter-spacing:-.02em;line-height:1.32;opacity:0}
 .rt-item:last-child .rt-card{background:#F3F8F4;border-color:#BCD7C7}
 .rt-name{min-width:0}
@@ -1583,9 +1583,9 @@ ul,ol{padding:0;list-style:none}
 .road-section.is-play .rt-card{animation:rtCard .5s var(--ease) both;animation-delay:calc(var(--d,0s) + .08s)}
 @keyframes rtDraw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes rtNode{
-  0%{background:#FBF9F4;border-color:#C9DBD0;color:#84A295;transform:scale(.82);box-shadow:0 0 0 0 rgba(31,90,67,0)}
-  55%{background:#2A6A4E;border-color:#2A6A4E;color:#FFFFFF;transform:scale(1.14);box-shadow:0 0 0 6px rgba(31,90,67,.16)}
-  100%{background:#1F5A43;border-color:#1F5A43;color:#FFFFFF;transform:scale(1);box-shadow:0 0 0 4px rgba(31,90,67,.10)}
+  0%{background:#FBF9F4;border-color:#C9DBD0;transform:scale(.8);box-shadow:0 0 0 0 rgba(31,90,67,0)}
+  55%{background:#2A6A4E;border-color:#2A6A4E;transform:scale(1.38);box-shadow:0 0 0 7px rgba(31,90,67,.16)}
+  100%{background:#1F5A43;border-color:#1F5A43;transform:scale(1);box-shadow:0 0 0 4px rgba(31,90,67,.10)}
 }
 @keyframes rtCard{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
 @media (max-width:760px){
@@ -1593,14 +1593,14 @@ ul,ol{padding:0;list-style:none}
   .road-timeline{--rt-inset:20px;gap:7px}
   .road-timeline::before,.road-timeline::after{left:14px}
   .rt-item{padding-left:40px}
-  .rt-node{width:31px;height:31px;border-width:2.2px;font-size:9.5px}
+  .rt-node{left:10px;width:11px;height:11px;border-width:2px}
   .rt-card{min-height:40px;padding:8px 11px;border-radius:10px;font-size:12.5px}
   .rt-now{font-size:8.5px;padding:1px 6px}
 }
 @media (prefers-reduced-motion:reduce){
   .road-timeline::after{transform:scaleY(1) !important;animation:none !important}
   .rt-card{opacity:1 !important;transform:none !important;animation:none !important}
-  .rt-node{animation:none !important;background:#1F5A43;border-color:#1F5A43;color:#FFFFFF}
+  .rt-node{animation:none !important;background:#1F5A43;border-color:#1F5A43}
 }
 
 /* --- 3. 수업 미리보기·대표 영상·쇼츠: 카드 상단 전체를 채우는 그린 인덱스 헤더 바 --- */
@@ -1675,4 +1675,17 @@ ul,ol{padding:0;list-style:none}
 .region-map.is-zoomed .m.m-hi.is-selected{stroke:#1F5A43;stroke-width:1.6px}
 @media (prefers-reduced-motion:reduce){
   .region-map .dong{transition:none}
+}
+
+/* --- 7. 에디토리얼 섹션 타이틀 · 스크롤 리빌 --- */
+.panel-head h2.ed{font-size:27px;font-weight:800;letter-spacing:-.03em;line-height:1.3;align-items:flex-start}
+.panel-head h2.ed::before{margin-top:.24em}
+.section-title.ed,.block-title.ed{font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1.32;align-items:flex-start;gap:2px 9px}
+.section-title.ed::before,.block-title.ed::before{margin-top:.26em}
+.section-title.ed .ed-t{flex:0 1 auto}
+.section-title.ed .ed-sub{flex:1 1 100%;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:-.01em;margin-top:3px}
+@media (max-width:760px){
+  .panel-head h2.ed{font-size:20px;line-height:1.32}
+  .section-title.ed,.block-title.ed{font-size:17px}
+  .section-title.ed .ed-sub{font-size:11px}
 }

@@ -402,11 +402,34 @@
         if (key) start(key);
         io.unobserve(en.target);
       });
-    }, { threshold: 0.3 });
+    }, { threshold: 0.35, rootMargin: '0px 0px -15% 0px' });
     items.forEach(function (it) {
       it.el.setAttribute('data-dash-key', it.key);
       io.observe(it.el);
     });
+  }
+
+  /* ================= 전 탭 공통: 스크롤 진입 리빌 (fade-up) ================= */
+  function initScrollReveal() {
+    const els = $$('.reveal');
+    if (!els.length) return;
+    if (reduceMotion() || !('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('is-in'); });
+      return;
+    }
+    const io = new IntersectionObserver(function (entries) {
+      let idx = 0;
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        const el = en.target;
+        io.unobserve(el);
+        if (el.classList.contains('is-in')) return;
+        el.style.setProperty('--i', Math.min(idx, 5));
+        idx += 1;
+        el.classList.add('is-in');
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -12% 0px' });
+    els.forEach(function (el) { io.observe(el); });
   }
 
   /* ================= 탭1 · 콩도쌤이 걸어온 길 (수직 타임라인 드로잉 모션) ================= */
@@ -615,13 +638,6 @@
   const TAB_KEYS = ['overview', 'method', 'videos', 'cases', 'guide'];
   let currentTab = null;
 
-  function assignRevealIndex() {
-    $$('.reveal').forEach(function (el) {
-      const sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.classList.contains('reveal'); });
-      el.style.setProperty('--i', Math.min(sibs.indexOf(el), 8));
-    });
-  }
-
   function showTab(key, pushHash) {
     if (TAB_KEYS.indexOf(key) < 0) key = 'overview';
     currentTab = key;
@@ -676,7 +692,6 @@
   }
 
   function initTabs() {
-    assignRevealIndex();
     $$('.tab').forEach(function (t) {
       t.addEventListener('click', function () {
         const key = t.getAttribute('data-tab');
@@ -951,6 +966,7 @@
   /* ================= 초기화 ================= */
   document.addEventListener('DOMContentLoaded', function () {
     initDashMotion();
+    initScrollReveal();
     initTabs();
     initPicker();
     initChecklist();
