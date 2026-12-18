@@ -1005,7 +1005,7 @@ ul,ol{padding:0;list-style:none}
 .rm-figure img{width:150px;max-width:44%;border-radius:12px;border:1px solid #F0ECE3;display:block}
 .rm-figure figcaption{font-size:10.5px;color:#38413D;line-height:1.5}
 
-/* 체크리스트 & 무료 15분 학습 진단 */
+/* 체크리스트 & 무료 1:1 학습 진단 */
 .convert-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
 .chk-block,.diag-spot{border-radius:20px;padding:18px 18px 16px;min-width:0}
 .chk-block{background:#fff;border:1px solid #F2EDE4}
