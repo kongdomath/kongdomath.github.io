@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>콩도쌤 수학과외 · 홍도현</title>
+<meta name="description" content="개념을 아는 수학에서, 시험에서 풀어내는 수학으로. 상명대 수학교육과 수석 홍도현(콩도쌤)의 중고등 수학 1:1 과외 — 5단계 학습 시스템, 지도 사례, 수업 안내.">
+<meta name="theme-color" content="#f1f5fb">
+<meta property="og:title" content="콩도쌤 수학과외 · 홍도현">
+<meta property="og:description" content="개념을 아는 수학에서, 시험에서 풀어내는 수학으로. 중계·공릉·고덕·명일 중심 서울권 중고등 수학 1:1 과외.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ================= 프로필 카드 ================= -->
+  <aside class="profile card" aria-label="콩도쌤 프로필">
+    <div class="profile-top">
+      <div class="avatar">
+        <img src="assets/profile.jpg" alt="콩도쌤 홍도현 선생님" width="218" height="218">
+      </div>
+      <div class="profile-id">
+        <p class="eyebrow">중고등 수학 과외 · 콩도쌤</p>
+        <h1>홍도현 <span class="sep">·</span> 콩도쌤</h1>
+        <p class="slogan">개념을 아는 수학에서,<br class="br-m"> 시험에서 풀어내는 수학으로</p>
+      </div>
+    </div>
+
+    <ul class="cred-chips" aria-label="주요 이력">
+      <li>상명대 수학교육과 수석</li>
+      <li>이투스북 연간검토단 2026·2027</li>
+    </ul>
+
+    <nav class="channels" aria-label="채널 바로가기">
+      <a class="channel" href="https://m.blog.naver.com/kongdomath" target="_blank" rel="noopener">
+        <span class="ch-icon blog" aria-hidden="true">N</span>
+        <span class="ch-label">네이버 블로그</span>
+      </a>
+      <a class="channel" href="https://www.youtube.com/@kongdomath" target="_blank" rel="noopener">
+        <span class="ch-icon yt" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></span>
+        <span class="ch-label">유튜브</span>
+      </a>
+      <a class="channel" href="https://www.daangn.com/kr/business-post/6b1614fe3c7438403c446764/" target="_blank" rel="noopener" title="당근 비즈프로필 소식">
+        <span class="ch-icon dg" aria-hidden="true">당</span>
+        <span class="ch-label">당근</span>
+      </a>
+    </nav>
+
+    <button type="button" class="cta-btn" data-open-inquiry>수업 · 시범수업 문의</button>
+    <p class="profile-foot">중계 · 공릉 · 고덕 · 명일 중심 서울권</p>
+  </aside>
+
+  <!-- ================= 메인 ================= -->
+  <div class="main-col">
+
+    <nav class="tabbar" aria-label="콩도쌤 소개 메뉴">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tab-map" class="tab is-active" aria-selected="true" aria-controls="panel-map" data-tab="map">한눈에 보기</button>
+        <button type="button" role="tab" id="tab-class" class="tab" aria-selected="false" aria-controls="panel-class" data-tab="class" tabindex="-1">수업 방식 &amp; 영상</button>
+        <button type="button" role="tab" id="tab-cases" class="tab" aria-selected="false" aria-controls="panel-cases" data-tab="cases" tabindex="-1">지도 사례 &amp; 후기</button>
+        <button type="button" role="tab" id="tab-history" class="tab" aria-selected="false" aria-controls="panel-history" data-tab="history" tabindex="-1">콩도쌤 이력</button>
+        <button type="button" role="tab" id="tab-guide" class="tab" aria-selected="false" aria-controls="panel-guide" data-tab="guide" tabindex="-1">수업 안내 &amp; 문의</button>
+      </div>
+    </nav>
+
+    <main class="panels">
+
+      <!-- =====================================================
+           TAB 1 · 한눈에 보기 (물결 지도)
+      ====================================================== -->
+      <section id="panel-map" class="panel card" role="tabpanel" aria-labelledby="tab-map" data-panel="map">
+        <header class="panel-head">
+          <p class="kicker">OVERVIEW</p>
+          <h2>한눈에 보기 <span class="h2-sub">· 콩도쌤의 물결 지도</span></h2>
+          <p class="lede">점 하나가 활동 하나입니다. 가운데에서 바깥으로 갈수록 최근이고, 같은 방향·색의 점은 같은 분류입니다. 점을 누르면 자세히 보실 수 있습니다.</p>
+        </header>
+
+        <div class="map-wrap">
+          <div class="map-main">
+            <div class="map-tools">
+              <button type="button" class="ghost-btn" id="replayBtn">
+                <span class="ghost-ico" aria-hidden="true">↻</span> 다시 퍼뜨리기
+              </button>
+              <span class="map-hint">점을 눌러 보세요</span>
+            </div>
+
+            <div class="ripple-box">
+              <svg id="rippleMap" viewBox="0 0 520 520" role="img" aria-label="2023년부터 2027년까지 콩도쌤의 활동을 연도별 동심원과 분류별 색으로 나타낸 물결 지도"></svg>
+            </div>
+
+            <div class="legend" id="legend" aria-label="활동 분류"></div>
+
+            <div class="year-slider">
+              <div class="year-slider-head">
+                <label for="yearRange">이 해까지 보기</label>
+                <output id="yearOutput" for="yearRange">2027</output>
+              </div>
+              <input type="range" id="yearRange" min="2023" max="2027" step="1" value="2027" aria-label="이 해까지 보기">
+              <div class="year-ticks" id="yearTicks" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="map-side">
+            <div class="activity-detail" id="activityDetail" aria-live="polite"></div>
+
+            <div class="year-bars-wrap">
+              <div class="mini-head">
+                <h3>연도별 누적 건수</h3>
+                <span>연도를 누르면 이동합니다</span>
+              </div>
+              <div class="year-bars" id="yearBars"></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="footnote">※ 실제 활동 기록만 반영했습니다. 연도는 활동을 시작하거나 해당 사례가 기록된 해를 기준으로 하며, 진행 중인 활동은 시작 연도에 표시했습니다.</p>
+      </section>
+
+      <!-- =====================================================
+           TAB 2 · 수업 방식 & 영상
+      ====================================================== -->
+      <section id="panel-class" class="panel card" role="tabpanel" aria-labelledby="tab-class" data-panel="class" hidden>
+        <header class="panel-head">
+          <p class="kicker">LESSON &amp; PREVIEW</p>
+          <h2>수업 방식 <span class="h2-sub">&amp; 영상</span></h2>
+          <p class="lede">개념을 ‘아는’ 데서 끝내지 않고, 시험장에서 스스로 풀어낼 때까지 — 이해·연결·실전·오답·관리 다섯 단계로 수업합니다.</p>
+        </header>
+
+        <!-- 5단계 -->
+        <ol class="steps" aria-label="콩도쌤 5단계 수학 학습 시스템">
+          <li class="step">
+            <span class="step-no">01</span>
+            <div class="step-body">
+              <h3>이해</h3>
+              <p>정의와 원리부터 설명합니다. 코넬식 개념노트와 ‘콩도쌤과 함께해요’ 질문으로 자기 말의 정리를 남깁니다.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-no">02</span>
+            <div class="step-body">
+              <h3>연결</h3>
+              <p>개념 → 조건 → 풀이. 정석 풀이를 기본으로 하되 상황에 따라 다른 풀이도 함께 보며 개념을 문제에 적용하는 연습을 합니다.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-no">03</span>
+            <div class="step-body">
+              <h3>실전</h3>
+              <p>학교별 동형 모의고사로 실제 시험과 같은 제한 시간, OMR 마킹, 서술형 답안까지 직접 연습합니다.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-no">04</span>
+            <div class="step-body">
+              <h3>오답</h3>
+              <p>틀린 문항은 정답 표시가 없는 백지 재시험지와 직접 만든 변형 문제로 다시 풉니다.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-no">05</span>
+            <div class="step-body">
+              <h3>관리</h3>
+              <p>네이버 밴드 1:1로 요일별 숙제·질문·보충 영상을 이어 가고, <strong>학교 수학 수행평가</strong>까지 함께 관리합니다.</p>
+            </div>
+          </li>
+        </ol>
+
+        <!-- 수업 미리보기 -->
+        <h3 class="section-title">수업 미리보기 <span>실제 수업 자료로 보는 네 가지 관리 시스템</span></h3>
+
+        <div class="preview-grid">
+
+          <article class="preview-card">
+            <div class="preview-media">
+              <figure>
+                <img src="assets/concept-note.jpg" alt="학생이 직접 만든 수학 개념노트 표지" loading="lazy">
+                <figcaption>학생이 직접 만든 개념노트 표지</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/concept-together.jpg" alt="콩도쌤과 함께해요 심화 질문지에 학생이 직접 쓴 답" loading="lazy">
+                <figcaption>‘콩도쌤과 함께해요’ 질문지</figcaption>
+              </figure>
+            </div>
+            <div class="preview-body">
+              <span class="preview-tag">① 개념노트</span>
+              <h4>개념노트 &amp; ‘콩도쌤과 함께해요’</h4>
+              <p>받아 적는 노트가 아니라 자기 말로 다시 세우는 노트입니다. 대단원·복습 체크·코넬 정리·심화 질문 4영역으로 정리하고, ‘콩도쌤과 함께해요’ 질문으로 개념을 한 단계 더 밀어 봅니다.</p>
+            </div>
+          </article>
+
+          <article class="preview-card">
+            <div class="preview-media">
+              <figure>
+                <img src="assets/band-handwrite.jpg" alt="학생이 밴드에 올린 손글씨 풀이에 콩도쌤이 답글을 단 화면" loading="lazy" class="pos-top">
+                <figcaption>밴드 손글씨 풀이·질답</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/band-homework.jpg" alt="네이버 밴드 요일별 숙제 할 일 목록" loading="lazy" class="pos-top">
+                <figcaption>요일별 숙제 To-Do</figcaption>
+              </figure>
+            </div>
+            <div class="preview-body">
+              <span class="preview-tag">② 네이버 밴드 1:1</span>
+              <h4>밴드 1:1 숙제 · 손글씨 질답 관리</h4>
+              <p>학생 1명 = 밴드 1개. 요일별 숙제와 공지 열람 체크, 학생이 올린 손글씨 풀이에 대한 바로 피드백, 직접 쓴 손글씨 해설지와 보충 영상으로 수업이 없는 날에도 공부가 이어지게 합니다.</p>
+            </div>
+          </article>
+
+          <article class="preview-card">
+            <div class="preview-media">
+              <figure>
+                <img src="assets/compare-mock.jpg" alt="왼쪽 콩도쌤 동형 모의고사와 오른쪽 실제 기말고사 시험지 비교" loading="lazy">
+                <figcaption>동형 모의고사(좌) · 실제 시험지(우)</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/writing-solution.jpg" alt="수행평가 서술형 손글씨 해설지" loading="lazy" class="pos-top">
+                <figcaption>서술형 손글씨 해설지</figcaption>
+              </figure>
+            </div>
+            <div class="preview-body">
+              <span class="preview-tag">③ 동형 모의고사</span>
+              <h4>학교별 동형 모의고사 · OMR · 서술형</h4>
+              <p>학교 시험과 비슷한 난이도·유형으로 직접 출제한 동형 모의고사를 실제 제한 시간, OMR 마킹, 서술형 답안 작성까지 연습합니다. 서술형은 짧게 써도 필수 식과 근거가 빠지지 않도록 손글씨 해설지로 짚어 줍니다.</p>
+            </div>
+          </article>
+
+          <article class="preview-card">
+            <div class="preview-media single">
+              <figure>
+                <img src="assets/retest-book.jpg" alt="별표한 문항만 다시 풀도록 표시된 교재와 오답 재시험지" loading="lazy">
+                <figcaption>별표 문항만 모아 다시 푸는 백지 재시험지</figcaption>
+              </figure>
+            </div>
+            <div class="preview-body">
+              <span class="preview-tag">④ 오답 재시험</span>
+              <h4>백지 오답 재시험지 &amp; 변형 문제</h4>
+              <p>오답노트를 예쁘게 꾸미는 대신 정답 표시 없는 새 문제로 다시 풉니다. 20문항 → 5문항 → 1~2문항으로 줄여 가고, 숫자·조건·발문을 바꾼 변형 문제로 외운 풀이가 통하지 않는지 확인합니다.</p>
+              <div class="mini-flow" aria-label="백지 재시험지 반복 과정">
+                <span>20문항</span><i>→</i><span>5문항</span><i>→</i><span>1~2문항</span><i>→</i><span class="hl">변형 문제</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- 수행평가 관리 -->
+        <div class="sub-card perform-card">
+          <div class="perform-icon" aria-hidden="true">✎</div>
+          <div>
+            <h3>학교 수학 수행평가 관리</h3>
+            <p> 진로 연계 탐구활동·보고서·서술형·발표까지 — 학교별 수행평가 일정과 요구사항을 확인하고, 주제 선정부터 보고서 작성, 발표 준비까지 함께 관리합니다. 수학 개념이 진로와 연결되는 지점을 스스로 찾을 수 있도록 지도합니다.</p>
+          </div>
+        </div>
+
+        <!-- 블로그 링크 -->
+        <h3 class="section-title">블로그에서 더 보기 <span>실제 수업과 관리 기록</span></h3>
+        <div class="blog-links">
+          <a class="blog-link" href="https://m.blog.naver.com/kongdomath/223765462844" target="_blank" rel="noopener">
+            <span class="bl-ico notice">공지</span>
+            <span class="bl-text"><strong>대표 공지 · 중고등 수학과외</strong><small>5단계 시스템·관리·지도 사례 총정리</small></span>
+            <span class="bl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="blog-link" href="https://m.blog.naver.com/kongdomath/224139188604" target="_blank" rel="noopener">
+            <span class="bl-ico band">밴드</span>
+            <span class="bl-text"><strong>네이버 밴드 1:1 학생·숙제 관리</strong><small>학생 1명 = 밴드 1개, 손글씨 해설지</small></span>
+            <span class="bl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="blog-link" href="https://m.blog.naver.com/kongdomath/224084412218" target="_blank" rel="noopener">
+            <span class="bl-ico retest">오답</span>
+            <span class="bl-text"><strong>수학 오답노트 공부법</strong><small>문제집을 많이 풀어도 성적이 안 오르는 이유</small></span>
+            <span class="bl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="blog-link" href="https://m.blog.naver.com/kongdomath/224093189648" target="_blank" rel="noopener">
+            <span class="bl-ico mock">모의</span>
+            <span class="bl-text"><strong>동형 모의고사 구성법 (고덕중 3학년)</strong><small>실전 감각은 이렇게 만듭니다</small></span>
+            <span class="bl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="blog-link" href="https://m.blog.naver.com/kongdomath/224373010873" target="_blank" rel="noopener">
+            <span class="bl-ico note">개념</span>
+            <span class="bl-text"><strong>내가 직접 만드는 수학 개념노트 (불암중 1학년)</strong><small>과도한 선행 없이 개념을 내 것으로</small></span>
+            <span class="bl-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="blog-link" href="https://m.blog.naver.com/kongdomath/224276517420" target="_blank" rel="noopener">
+            <span class="bl-ico map">지도</span>
+            <span class="bl-text"><strong>미적분 개념을 종이 한 장에 정리해야 하는 이유</strong><small>수학교육학 이론으로 보는 개념 지도</small></span>
+            <span class="bl-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <!-- 유튜브 -->
+        <h3 class="section-title yt-title">유튜브 강의 맛보기 <a class="title-link" href="https://www.youtube.com/@kongdomath" target="_blank" rel="noopener">@kongdomath 채널 ↗</a></h3>
+
+        <a class="yt-feature" href="https://www.youtube.com/@kongdomath" target="_blank" rel="noopener">
+          <div class="yt-feature-thumb">
+            <img src="assets/yt-class.jpg" alt="콩도쌤 유튜브 개념 강의 화면" loading="lazy">
+            <span class="play-badge" aria-hidden="true">▶</span>
+          </div>
+          <div class="yt-feature-body">
+            <p class="yt-kicker">YOUTUBE · 콩도쌤 수학과외</p>
+            <strong>판서로 설명하는 롱폼 개념 강의</strong>
+            <span>함수·유리함수·무리함수부터 중1 최대공약수까지 — 블로그 글과 연결해 직접 촬영한 개념 강의를 무료로 볼 수 있습니다.</span>
+          </div>
+        </a>
+
+        <div class="yt-grid">
+          <a class="yt-card" href="https://youtu.be/aYaYG0GsJ-M" target="_blank" rel="noopener">
+            <div class="yt-thumb"><img src="assets/yt-function.jpg" alt="" loading="lazy"><span class="play-sm" aria-hidden="true">▶</span></div>
+            <p class="yt-kicker">수학(하) · 함수</p>
+            <p class="yt-card-title">함수, 일대일 함수, 일대일 대응, 항등함수, 상수함수란?</p>
+          </a>
+          <a class="yt-card" href="https://youtu.be/m80ONnxNnMQ" target="_blank" rel="noopener">
+            <div class="yt-thumb"><img src="assets/yt-composite.jpg" alt="" loading="lazy"><span class="play-sm" aria-hidden="true">▶</span></div>
+            <p class="yt-kicker">수학(하) · 합성함수</p>
+            <p class="yt-card-title">합성함수는 타고 타고 가는 것입니다</p>
+          </a>
+          <a class="yt-card" href="https://youtu.be/jdiJFtcJfqc" target="_blank" rel="noopener">
+            <div class="yt-thumb"><img src="assets/yt-inverse.jpg" alt="" loading="lazy"><span class="play-sm" aria-hidden="true">▶</span></div>
+            <p class="yt-kicker">수학(하) · 역함수</p>
+            <p class="yt-card-title">역함수, 같이 연습해봅시다</p>
+          </a>
+          <a class="yt-card" href="https://youtu.be/pJwxDRAT6PQ" target="_blank" rel="noopener">
+            <div class="yt-thumb"><img src="assets/yt-gcd.jpg" alt="" loading="lazy"><span class="play-sm" aria-hidden="true">▶</span></div>
+            <p class="yt-kicker">중1 수학 · 최대공약수</p>
+            <p class="yt-card-title">공약수와 최대공약수의 뜻, 최대공약수 구하는 방법</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           TAB 3 · 지도 사례 & 후기
+      ====================================================== -->
+      <section id="panel-cases" class="panel card" role="tabpanel" aria-labelledby="tab-cases" data-panel="cases" hidden>
+        <header class="panel-head">
+          <p class="kicker">CASES &amp; REVIEWS</p>
+          <h2>지도 사례 <span class="h2-sub">&amp; 후기</span></h2>
+          <p class="lede">출발점이 달라도 성적이 오르는 과정은 비슷했습니다. 개념을 자기 말로 세우고, 시험처럼 연습하고, 틀린 문제를 다시 풀었습니다.</p>
+        </header>
+
+        <div class="case-list">
+
+          <!-- 경기기계공고 -->
+          <article class="case-card">
+            <div class="case-media">
+              <img src="assets/case-gg.jpg" alt="태블릿으로 콩도쌤 개념 강의를 다시 보며 공부하는 학생의 책상" loading="lazy">
+              <span class="case-caption">수업을 듣던 학생의 책상 · 태블릿으로 개념 강의 복습</span>
+            </div>
+            <div class="case-body">
+              <div class="case-tags">
+                <span class="tag">특성화고</span>
+                <span class="tag">고1~고3 · 3년 수강</span>
+              </div>
+              <h3>경기기계공업고등학교 · 3D융합설계과</h3>
+              <p class="case-sub">중학교 기초에서 시작해 3년, 전교 1등까지</p>
+
+              <div class="stat-row">
+                <div class="stat"><strong>3년</strong><span>고1~고3</span></div>
+                <div class="stat"><strong>3년 연속 1등급</strong><span>내신</span></div>
+                <div class="stat"><strong>6→3등급</strong><span>모의고사</span></div>
+              </div>
+
+              <blockquote class="quote">
+                <p>“고1부터 콩도쌤과 수업 중인 경기기계공고 고3 남학생입니다. 평소에 수학에 흥미가 없었고, 걱정이 많아 시험이 다가올 때마다 불안했는데 선생님과 공부하면서 점점 수학이 재밌어졌고, 시험 당일에도 긴장하지 않고 실력을 발휘할 수 있었습니다. 그 결과 내신은 3년 내내 1등급을 유지했고, 모의고사 성적은 6등급에서 3등급으로 상승했습니다.”</p>
+                <p>“콩도쌤 과외에서 가장 좋았던 점은 자체 제작 교재입니다. 문제의 출제 방식과 난이도가 실제 학교 시험과 비슷해서, 시험장에서 ‘익숙한 문제’처럼 느껴졌고 덕분에 훨씬 편하게 풀 수 있었습니다.”</p>
+                <cite>학생 후기 원문 발췌 · <a href="https://m.blog.naver.com/kongdomath/224064354223" target="_blank" rel="noopener">후기 전문 보기 ↗</a></cite>
+              </blockquote>
+
+              <p class="case-flow"><strong>3년간의 지도</strong> 중학교 연산부터 다시 정리 → 자체 제작 교재로 학교 시험 유형 대응 → 수능 미니테스트로 실전 감각 → 생기부·입시 코칭 병행</p>
+              <p class="case-result"><strong>합격</strong> 명지대 건설환경공학전공 · 삼육대 건축학과(5년제) · 서경대 미래융합학부</p>
+              <p class="case-result"><strong>수상</strong> 경기기계공업고 전교 1등 · 노원구청장 표창 · 학교장상 · 3년 성적 우수상</p>
+            </div>
+          </article>
+
+          <!-- 선화예고 -->
+          <article class="case-card">
+            <div class="case-media">
+              <img src="assets/case-sh.jpg" alt="선화예고 학생이 직접 정리한 수학 개념노트" loading="lazy">
+              <span class="case-caption">수업 후 학생이 직접 정리한 개념노트</span>
+            </div>
+            <div class="case-body">
+              <div class="case-tags">
+                <span class="tag">예술고</span>
+                <span class="tag">미술과 2학년 · 한 학기</span>
+                <span class="tag star">★ 5.0 / 5.0</span>
+              </div>
+              <h3>선화예술고등학교 · 미술과</h3>
+              <p class="case-sub">대치동 학원에서 1:1 맞춤 수업으로</p>
+
+              <div class="stat-row">
+                <div class="stat"><strong>한 학기</strong><span>주 1회 · 1:1</span></div>
+                <div class="stat"><strong>5.0점</strong><span>학생 직접 작성</span></div>
+                <div class="stat"><strong>맞춤 진도</strong><span>교과서·프린트 변형</span></div>
+              </div>
+
+              <blockquote class="quote">
+                <p>“전형적인 학원 형식의 수업은 개인적으로 안 맞는 것 같다는 생각을 계기로 개인에게 집중해 줄 수 있는 과외를 시작하게 되었습니다. 기본에 취약한 저에게 쉽고 체계적으로 설명해 주시고 중요한 부분도 짚어주셔서 개념 이해가 수월했습니다.”</p>
+                <p>“학교에서 나눠주는 유인물들을 하나하나 분석해 주시고, 학교 문제들과 비슷한 문제, 교과서 등 자료를 탄탄하게 구성해 주셔서 부족한 부분을 채울 수 있었습니다. 숙제랑 일정을 딱딱 정리해서 올려주시고 관리도 잘 해주셔서 규칙적인 문제풀이가 가능했고, 질문을 하면 영상까지 만들어서 이해 쉽게 설명해 주셨습니다.”</p>
+                <cite>학생 후기 원문 발췌 · <a href="https://m.blog.naver.com/kongdomath/224025693236" target="_blank" rel="noopener">후기 전문 보기 ↗</a></cite>
+              </blockquote>
+
+              <p class="case-flow"><strong>학생이 남긴 변화</strong> “대치동 수학학원 때보다 이해가 더 잘 돼요.” · “질문하기 어려워하는 성격인데, 질문을 편하게 할 수 있게 되었어요.” · “내신을 꼼꼼히 대비할 수 있었어요.”</p>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- 그 외 사례 -->
+        <h3 class="section-title">그 외 지도 사례 <span>일반고 · 중등</span></h3>
+        <div class="mini-cases">
+          <article class="mini-case">
+            <div class="mc-head"><span class="mc-badge">일반고</span><h4>금곡고등학교</h4></div>
+            <p class="mc-meta">판곡중 → 금곡고 · 고1 · 1년 2개월</p>
+            <p class="mc-problem"><strong>고민</strong> 공부 습관과 숙제가 어려웠던 학생</p>
+            <p class="mc-solve">대면·비대면 수업을 병행하며 숙제와 학습 습관을 꾸준히 관리하고, 진로 관련 탐구활동을 함께 준비했습니다.</p>
+            <p class="mc-quote">“방학 동안 꾸준히 숙제하는 힘을 많이 길렀어요.”</p>
+          </article>
+          <article class="mini-case">
+            <div class="mc-head"><span class="mc-badge">중등</span><h4>고덕중학교</h4></div>
+            <p class="mc-meta">중3 · 4개월 수강</p>
+            <p class="mc-problem"><strong>고민</strong> 과도한 선행보다 개념을 탄탄하게 잡고 싶었던 학생</p>
+            <p class="mc-solve">틀린 문제를 다시 보는 습관을 잡고, 학교 시험과 비슷한 동형 모의고사로 실제 시험을 연습했습니다.</p>
+            <p class="mc-quote">“동생도 조금 더 크면 수업을 맡기고 싶어요.”</p>
+          </article>
+          <article class="mini-case">
+            <div class="mc-head"><span class="mc-badge">중등</span><h4>불암중학교</h4></div>
+            <p class="mc-meta">중1 · 진행 중</p>
+            <p class="mc-problem"><strong>고민</strong> 선행 없이 중학교 수학을 시작한 학생</p>
+            <p class="mc-solve">과도한 선행 없이 개념을 탄탄하게 이해하고 스스로 설명할 수 있는 수준까지. 문장 해석과 꼼꼼히 읽는 연습, 공부 습관을 함께 지도합니다.</p>
+            <p class="mc-quote">“이해하기 쉽게 설명해주셔서 좋았어요.”</p>
+          </article>
+        </div>
+        <p class="footnote">※ 학생 성함은 비공개(OO) 표기로만 안내합니다. 후기 원문은 네이버 블로그에서 확인하실 수 있습니다.</p>
+      </section>
+
+      <!-- =====================================================
+           TAB 4 · 콩도쌤 이력
+      ====================================================== -->
+      <section id="panel-history" class="panel card" role="tabpanel" aria-labelledby="tab-history" data-panel="history" hidden>
+        <header class="panel-head">
+          <p class="kicker">ABOUT THE TUTOR</p>
+          <h2>콩도쌤 이력</h2>
+          <p class="lede">수학교육 전공과 교재 검토, 에듀테크 연수, 현장 지도를 함께 쌓아 왔습니다.</p>
+        </header>
+
+        <div class="history-highlights">
+          <div class="hl-card">
+            <span class="hl-ico">🎓</span>
+            <strong>상명대 수학교육과 수석</strong>
+            <span>2023학번 · 3학년 1학기 수료<br>수석장학금으로 등록금 면제</span>
+          </div>
+          <div class="hl-card">
+            <span class="hl-ico">📘</span>
+            <strong>이투스북 연간검토단</strong>
+            <span>2026 · 2027<br>중학 1-1 · 미적분 I 도서 연구</span>
+          </div>
+          <div class="hl-card">
+            <span class="hl-ico">🤝</span>
+            <strong>수학교육봉사 60시간</strong>
+            <span>염광고등학교 · 2023.07~08<br>수업 보조 및 학습 지도</span>
+          </div>
+          <div class="hl-card">
+            <span class="hl-ico">💻</span>
+            <strong>AI · 데이터 연수</strong>
+            <span>AIEDAP 데이터 과학·머신러닝(2023)<br>AI 디지털 교과서 워크숍(2024)</span>
+          </div>
+        </div>
+
+        <div class="history-cols">
+          <section class="hist-block">
+            <h3 class="section-title">경력 · 활동 타임라인</h3>
+            <ol class="timeline">
+              <li>
+                <span class="tl-when">2023.01~현재</span>
+                <div class="tl-body"><strong>콩도쌤 수학과외 운영</strong><span>중계·공릉·고덕·명일 중심 서울권 · 1:1 · 소수정예 중·고등 수학</span></div>
+              </li>
+              <li>
+                <span class="tl-when">2023.01~02</span>
+                <div class="tl-body"><strong>시그마수학과학학원 수학 클리닉 선생님</strong><span>학생별 취약 단원 진단 및 보완 수업</span></div>
+              </li>
+              <li>
+                <span class="tl-when">2023.02~</span>
+                <div class="tl-body"><strong>상명대학교 사범대학 수학교육과</strong><span>2023학번 · 과 수석 · 3학년 1학기 수료 · 수석장학금</span></div>
+              </li>
+              <li>
+                <span class="tl-when">2023.03~</span>
+                <div class="tl-body"><strong>수학교육과 학술부</strong><span>정기 수업시연과 수학·교육 세미나로 수업 설계 훈련</span></div>
+              </li>
+              <li>
+                <span class="tl-when">2023.07~08</span>
+                <div class="tl-body"><strong>염광고등학교 수학교육봉사 60시간</strong><span>고등학교 수학 수업 보조 및 학습 지도</span></div>
+              </li>
+              <li>
+                <span class="tl-when">2023.08</span>
+                <div class="tl-body"><strong>AIEDAP 수학 예비교원 데이터 과학 &amp; 머신러닝 워크숍</strong><span>데이터와 머신러닝을 수학교육에 적용하는 방법 연수</span></div>
+              </li>
+              <li>
+                <span class="tl-when">2024.11</span>
+                <div class="tl-body"><strong>예비교원을 위한 AI 디지털 교과서 워크숍</strong><span>상명대학교 사범대학 · 디지털 교과서 기반 수업 설계</span></div>
+              </li>
+              <li>
+                <span class="tl-when">2026~2027</span>
+                <div class="tl-body"><strong>이투스북 연간검토단</strong><span>2026년 중학 수학 1-1 · 미적분 I 도서 연구·문항 검토, 2027년 검토 이어감</span></div>
+              </li>
+            </ol>
+          </section>
+
+          <aside class="hist-photos">
+            <figure class="hist-photo">
+              <img src="assets/etoos-cert.jpg" alt="2026년 이투스북 연간검토단 위촉장과 검토 도서" loading="lazy">
+              <figcaption>2026 이투스북 연간검토단 위촉장 · 검토 도서</figcaption>
+            </figure>
+            <figure class="hist-photo">
+              <img src="assets/calc-map.jpg" alt="미적분 극한 개념을 정의와 그래프로 함께 설명하는 개념 지도 자료" loading="lazy">
+              <figcaption>정의와 그래프를 함께 놓는 개념 해설 자료</figcaption>
+            </figure>
+            <div class="hist-quote">
+              <p>“정답보다 사고의 순서를 판서에 남깁니다.”</p>
+              <span>콩도쌤 수업 원칙</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           TAB 5 · 수업 안내 & 문의
+      ====================================================== -->
+      <section id="panel-guide" class="panel card" role="tabpanel" aria-labelledby="tab-guide" data-panel="guide" hidden>
+        <header class="panel-head">
+          <p class="kicker">GUIDE &amp; CONTACT</p>
+          <h2>수업 안내 <span class="h2-sub">&amp; 문의</span></h2>
+          <p class="lede">학생의 출발점과 목표에 맞춰 수업과 관리를 설계합니다.</p>
+        </header>
+
+        <!-- 핵심 코스 -->
+        <section class="course-section" aria-labelledby="courseTitle">
+          <h3 class="section-title" id="courseTitle">수업 코스 &amp; 가격</h3>
+
+          <article class="course-card course-main">
+            <div class="cm-top">
+              <div>
+                <span class="course-badge live">현재 모집 중</span>
+                <h4>월 1회 집중 관리 코스</h4>
+                <p class="cm-sub">월 1회 3시간 1:1 대면수업 + 데일리 수업 관리</p>
+              </div>
+              <div class="cm-price">
+                <span>중학생</span>
+                <strong>월 25만 원</strong>
+                <span>고등학생</span>
+                <strong>월 30만 원</strong>
+              </div>
+            </div>
+            <ul class="cm-includes">
+              <li>월 1회 <strong>3시간 1:1 대면수업</strong></li>
+              <li><strong>데일리 수업 관리</strong> — 네이버 밴드 1:1 숙제·질문 피드백</li>
+              <li>틀린 문항 오답 관리 · 변형 문제</li>
+              <li><strong>학교 수학 수행평가 관리</strong> — 진로 연계 탐구활동·보고서·서술형·발표 대비</li>
+            </ul>
+          </article>
+
+          <div class="course-secondary">
+            <article class="course-card course-coming">
+              <span class="course-badge soon">추후 오픈 예정</span>
+              <h4>주 1회 · 주 2회 정규 수업 코스</h4>
+              <p class="cc-desc">개별 일정과 수업료는 별도 상담으로 안내드립니다.</p>
+              <p class="cc-price">별도 문의</p>
+            </article>
+            <article class="course-card course-coming">
+              <span class="course-badge soon">1회 체험</span>
+              <h4>1:1 수학 시범수업 · 학습 상담</h4>
+              <p class="cc-desc">현재 이해도와 취약 단원을 진단하고 5단계 커리큘럼을 설계합니다.</p>
+              <p class="cc-price">시범수업 1회 · 유료 / 학습 상담 무료</p>
+            </article>
+          </div>
+          <p class="course-note">※ 주 1회·주 2회 정규 코스는 준비 중이며, 개별 일정과 수업료는 상담 후 안내드립니다. 시범수업은 1회 유료로 진행합니다.</p>
+        </section>
+
+        <!-- 시범수업/상담 상세 -->
+        <section class="lesson-info">
+          <article class="info-card">
+            <div class="info-top"><span class="info-badge paid">1회 · 유료</span><span class="info-time">60분 · 1:1 대면</span></div>
+            <h3>1:1 수학 시범수업 · 학습진단</h3>
+            <p>학생의 현재 개념 이해도와 취약 단원을 정확히 진단하고, 학교별 내신·기출 경향에 맞춘 5단계 수학 학습 시스템 커리큘럼을 설계합니다. 수업 후 맞춤 교재 방향과 학습 계획을 안내드립니다.</p>
+          </article>
+          <article class="info-card">
+            <div class="info-top"><span class="info-badge free">무료</span><span class="info-time">15분 내외</span></div>
+            <h3>1:1 학습 상담</h3>
+            <p>학생의 학년·현재 성적·고민을 듣고 수업 방향과 맞는 코스를 안내드립니다. 당근 채팅·문자·전화로 편하게 문의하실 수 있습니다.</p>
+          </article>
+        </section>
+
+        <!-- 수업 거점 -->
+        <section class="area-card">
+          <div class="area-head">
+            <h3>수업 거점</h3>
+            <div class="area-chips" aria-label="주요 수업 지역">
+              <span>중계</span><span>공릉</span><span>고덕</span><span>명일</span>
+            </div>
+          </div>
+          <p>위 지역을 중심으로 <strong>방문 수업</strong>을 진행합니다. <strong>서울권 수업 가능.</strong></p>
+        </section>
+
+        <!-- 잘 맞는 학생 -->
+        <div class="fit-grid">
+          <div class="fit fit-good">
+            <h3><span aria-hidden="true">🙆</span> 콩도쌤 수업, 이런 학생에게 잘 맞습니다</h3>
+            <ul>
+              <li>개념 설명을 들으면 이해하지만 문제 적용이 어려운 학생</li>
+              <li>문제를 많이 풀어도 비슷한 유형에서 반복해서 틀리는 학생</li>
+              <li>시험 때 시간 부족이 생기는 학생</li>
+              <li>아는 문제를 실수로 틀리는 학생</li>
+              <li>틀린 문제를 다시 풀어도 또 틀리는 학생</li>
+              <li>혼자 공부할 때 숙제·복습 관리가 잘 되지 않는 학생</li>
+              <li>학교 시험과 서술형, 수행평가까지 함께 준비하고 싶은 학생</li>
+            </ul>
+          </div>
+          <div class="fit fit-bad">
+            <h3><span aria-hidden="true">🙅</span> 이런 학생에게는 맞지 않을 수 있습니다</h3>
+            <ul>
+              <li>숙제나 복습 없이 수업 시간에만 모든 것을 해결하고 싶은 학생</li>
+              <li>풀이를 외우는 방식의 공부를 선호하는 학생</li>
+              <li>시험 직전에 단기간 문제만 많이 풀고 끝내고 싶은 학생</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 문의 양식 -->
+        <section class="inquiry-template">
+          <h3 class="section-title">문의 시 남겨 주세요</h3>
+          <ol class="inq-items">
+            <li>학생 학년</li>
+            <li>학교</li>
+            <li>현재 성적</li>
+            <li>고민 · 목표</li>
+          </ol>
+          <div class="template-box">
+            <pre id="inqTemplate">안녕하세요, 콩도쌤 수학과외 문의드립니다.
+- 학생 학년: 
+- 학교: 
+- 현재 성적: 
+- 고민/목표: </pre>
+            <button type="button" class="copy-btn" id="copyTemplate">📋 문의 양식 복사</button>
+          </div>
+          <div class="contact-row">
+            <a class="contact-btn primary" href="tel:010-2948-1149">📞 전화 010-2948-1149</a>
+            <a class="contact-btn" href="sms:010-2948-1149">💬 문자 보내기</a>
+            <a class="contact-btn" href="https://www.daangn.com/kr/business-post/6b1614fe3c7438403c446764/" target="_blank" rel="noopener">🥕 당근 소식</a>
+          </div>
+        </section>
+      </section>
+
+    </main>
+
+    <footer class="site-foot">
+      <span>콩도쌤 수학과외 · 홍도현</span>
+      <span>중계 · 공릉 · 고덕 · 명일 중심 서울권</span>
+      <a href="tel:010-2948-1149">010-2948-1149</a>
+    </footer>
+  </div>
+</div>
+
+<!-- ================= 플로팅 상담 문의 버튼 ================= -->
+<button type="button" class="fab" id="fabInquiry" aria-haspopup="dialog" aria-controls="inquiryModal">
+  <span class="fab-ico" aria-hidden="true">💬</span> 상담 문의
+</button>
+
+<!-- ================= 상담 문의 모달 ================= -->
+<div class="modal-backdrop" id="inquiryModal" hidden>
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="inquiryTitle">
+    <button type="button" class="modal-close" id="modalClose" aria-label="닫기">✕</button>
+
+    <div class="modal-head">
+      <p class="kicker">LESSON INQUIRY</p>
+      <h2 id="inquiryTitle">상담 문의</h2>
+      <p>아래 내용을 적어 주시면 학생에게 맞는 수업 방향과 코스를 정리해 안내드립니다.</p>
+    </div>
+
+    <form id="inquiryForm" novalidate>
+      <div class="form-grid">
+        <label class="field">
+          <span>학생 학년 <em>*</em></span>
+          <select id="fGrade" name="grade" required>
+            <option value="">학년 선택</option>
+            <option>예비중1</option>
+            <option>중1</option>
+            <option>중2</option>
+            <option>중3</option>
+            <option>예비고1</option>
+            <option>고1</option>
+            <option>고2</option>
+            <option>고3</option>
+            <option>재수·N수</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>학교</span>
+          <input id="fSchool" name="school" type="text" placeholder="예) 불암중" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>현재 성적</span>
+          <input id="fScore" name="score" type="text" placeholder="예) 내신 3등급 · 모의 4등급" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>연락처 <em>*</em></span>
+          <input id="fPhone" name="phone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" required>
+        </label>
+        <label class="field full">
+          <span>고민 / 목표 <em>*</em></span>
+          <textarea id="fConcern" name="concern" rows="3" placeholder="예) 개념은 아는데 시험에서 안 풀려요. 내신 2등급이 목표입니다." required></textarea>
+        </label>
+      </div>
+      <p class="form-error" id="formError" role="alert" hidden>학년, 고민/목표, 연락처를 입력해 주세요.</p>
+      <button type="submit" class="submit-btn">문의 내용 정리하기</button>
+      <p class="form-privacy">입력하신 내용은 이 기기에서 문의 문구로만 정리되며, 별도로 저장·전송되지 않습니다.</p>
+    </form>
+
+    <div class="inquiry-result" id="inquiryResult" hidden>
+      <div class="result-icon" aria-hidden="true">✓</div>
+      <h3>문의 내용이 정리되었어요</h3>
+      <p class="result-desc">아래 내용을 문자로 보내시거나 전화로 연락 주시면 상담을 도와드립니다.</p>
+      <pre id="resultSummary"></pre>
+      <div class="result-actions">
+        <a class="contact-btn primary" id="smsSend" href="sms:010-2948-1149">💬 문자로 보내기</a>
+        <button type="button" class="contact-btn" id="copyResult">📋 내용 복사</button>
+        <a class="contact-btn" href="tel:010-2948-1149">📞 전화 걸기</a>
+      </div>
+      <button type="button" class="link-btn" id="editInquiry">← 내용 수정하기</button>
+    </div>
+
+    <div class="modal-direct">
+      <span>바로 연락</span>
+      <a href="tel:010-2948-1149">📞 010-2948-1149</a>
+      <a href="sms:010-2948-1149">💬 문자</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
