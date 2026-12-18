@@ -2,54 +2,212 @@
 (function () {
   'use strict';
 
-  /* ---------------- 활동 데이터 (실제 확인된 항목만) ---------------- */
-  const CATS = [
-    { id: 'teach',   name: '과외 지도',     short: '과외 지도', color: '#2563eb', angle: -54 },
-    { id: 'book',    name: '교재 검토',     short: '교재 검토', color: '#7c3aed', angle: 18 },
-    { id: 'service', name: '수학교육봉사',  short: '교육봉사',  color: '#0ea574', angle: 90 },
-    { id: 'edtech',  name: '에듀테크·연구', short: '에듀테크',  color: '#e08a00', angle: 162 },
-    { id: 'content', name: '콘텐츠',        short: '콘텐츠',    color: '#e1488a', angle: 234 }
-  ];
-
-  const ACTIVITIES = [
-    { id: 'a1', year: 2023, period: '2023.01~현재', cat: 'teach', title: '콩도쌤 수학과외 운영 시작', desc: '중계·공릉·고덕·명일 중심 서울권에서 1:1·소수정예로 중·고등 수학을 지도해 왔습니다. 현재도 진행 중입니다.' },
-    { id: 'a2', year: 2023, period: '2023.01~02', cat: 'teach', title: '시그마수학과학학원 수학 클리닉 선생님', desc: '학원 클리닉에서 학생별 취약 단원을 진단하고 보완 수업을 진행했습니다.' },
-    { id: 'a3', year: 2023, period: '2023.02~', cat: 'edtech', title: '상명대학교 사범대학 수학교육과', desc: '2023학번 · 과 수석 · 3학년 1학기 수료. 수석장학금으로 등록금을 면제받고 있습니다.' },
-    { id: 'a4', year: 2023, period: '2023.03~', cat: 'edtech', title: '수학교육과 학술부 활동', desc: '정기 수업시연과 수학·교육 세미나에 참여하며 수업 설계를 훈련했습니다.' },
-    { id: 'a5', year: 2023, period: '2023.07~08', cat: 'service', title: '염광고등학교 수학교육봉사 60시간', desc: '고등학교 수학 수업을 보조하고 학생들의 학습을 지도했습니다.' },
-    { id: 'a6', year: 2023, period: '2023.08', cat: 'edtech', title: 'AIEDAP 데이터 과학 & 머신러닝 워크숍', desc: '수학 예비교원을 대상으로 데이터 과학과 머신러닝을 수학교육에 적용하는 방법을 익혔습니다.' },
-
-    { id: 'b1', year: 2024, period: '2024.11', cat: 'edtech', title: 'AI 디지털 교과서 워크숍 수료', desc: '상명대학교 사범대학 주최. 예비교원을 위한 디지털 교과서 기반 수업 설계를 다뤘습니다.' },
-
-    { id: 'c1', year: 2025, period: '2023~2025 · 3년', cat: 'teach', title: '경기기계공업고 3D융합설계과 3년 지도', desc: '고1부터 고3까지 3년 수강. 내신 3년 연속 1등급, 모의고사 6→3등급, 전교 1등·노원구청장 표창으로 이어졌습니다.' },
-    { id: 'c2', year: 2025, period: '2025 · 한 학기', cat: 'teach', title: '선화예술고 미술과 2학년 1:1 지도', desc: '대치동 학원 폐강 후 1:1 맞춤 수업으로 전환. 학생 후기 5.0점, 학교 프린트와 기출 변형으로 내신을 대비했습니다.' },
-    { id: 'c3', year: 2025, period: '2025.02.19', cat: 'content', title: '네이버 블로그 대표 소개글 공개', desc: '「중고등 수학과외｜개념을 아는 수학에서 시험에서 풀어내는 수학으로」 — 5단계 학습 시스템과 관리·후기를 정리한 대표 글입니다.' },
-    { id: 'c4', year: 2025, period: '2025.09~11', cat: 'content', title: '학생 후기·지도 사례 공개', desc: '선화예고 후기(2025.09.29), 경기기계공고 후기(2025.11.04)를 블로그에 정리해 공개했습니다.' },
-    { id: 'c5', year: 2025, period: '2025.11.22', cat: 'content', title: '수학 오답노트 공부법 글 발행', desc: '「수학 문제집을 많이 풀어도 성적이 안 오르는 이유」 — 백지 재시험지와 변형 문제로 오답을 다시 푸는 방법을 정리했습니다.' },
-    { id: 'c6', year: 2025, period: '2025.11.30', cat: 'teach', title: '고덕중 3학년 동형 모의고사 지도 사례', desc: '동형 모의고사 구성법과 실전 감각을 만드는 방법을 고덕중 3학년 지도 사례로 정리했습니다.' },
-
-    { id: 'd1', year: 2026, period: '2026.01~12', cat: 'book', title: '2026 이투스북 연간검토단', desc: '중학 수학 1-1과 미적분 I 도서를 연구하고 문항을 검토했습니다. 출제 의도와 난이도 기준을 문항 단위로 확인합니다.' },
-    { id: 'd2', year: 2026, period: '2026', cat: 'book', title: '교재 문항 검토 · 변형 문제 제작', desc: '학교 시험 범위에 맞춘 자체 교재와 변형 문항을 만들고, 시험 전 동형 모의고사·백지 재시험지로 이어 갑니다.' },
-    { id: 'd3', year: 2026, period: '2026.05~08', cat: 'content', title: '개념노트·미적분 개념 지도 글 발행', desc: '「미적분 개념을 종이 한 장에 정리해야 하는 이유」(2026.05.06), 「불암중 수학과외 — 내가 직접 만드는 수학 개념노트」(2026.08.09)를 발행했습니다.' },
-    { id: 'd4', year: 2026, period: '2026.11', cat: 'content', title: '[강의 맛보기] 블로그 시리즈 4편', desc: '최소공배수·함수·합성함수·역함수 개념 글을 유튜브 롱폼 강의와 연결해 발행했습니다.' },
-    { id: 'd5', year: 2026, period: '2026', cat: 'content', title: '유튜브 롱폼 개념 강의 운영', desc: '수학(하) 함수·합성함수·역함수·유리함수·무리함수, 중1 최대공약수·최소공배수 등을 직접 판서해 촬영했습니다.' },
-    { id: 'd6', year: 2026, period: '2026 · 진행 중', cat: 'teach', title: '불암중 1학년 개념 설명력 지도', desc: '과도한 선행 없이 개념을 자기 말로 설명할 수 있는 수준까지 — 문제 해석과 공부 습관을 함께 지도하고 있습니다.' },
-
-    { id: 'e1', year: 2027, period: '2027', cat: 'book', title: '2027 이투스북 연간검토단', desc: '2026년에 이어 2027 연간검토단으로 선정돼 도서 검토를 이어갑니다.' }
-  ];
-
-  const YEARS = [2023, 2024, 2025, 2026, 2027];
-  const RADIUS = { 2023: 66, 2024: 90, 2025: 114, 2026: 138, 2027: 162 };
-  const CAT = {}; CATS.forEach(function (c, i) { CAT[c.id] = Object.assign({ index: i }, c); });
-
-  const state = { year: 2027, selected: null, animId: 0 };
-
   const $ = function (s, r) { return (r || document).querySelector(s); };
   const $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  const reduceMotion = function () {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  };
 
-  /* ---------------- 물결 지도 SVG ---------------- */
+  /* ================= 지역 데이터 (2023 ~ 현재, 실제 지도 기록) ================= */
+  const REGIONS = [
+    {
+      id: 'nowon', name: '노원구', sub: '중계 · 공릉 · 하계', count: 4,
+      schools: '경기기계공고·불암중·한천중·선덕고·염광고(봉사)',
+      detail: [
+        { school: '경기기계공업고', period: '23.1 ~ 25.7', note: '공릉역 인근 · 예비고1~고3 · 내신 3년 연속 1등급·전교 1등' },
+        { school: '불암중', period: '25.12 ~ 현재', note: '중계동 은행사거리 · 청원초6→불암중1 · 개념노트·오답 루틴' },
+        { school: '한천중', period: '24.8 ~ 24.9', note: '공릉동 · 중3' },
+        { school: '선덕고 (예비)', period: '24.1', note: '하계동 · 예비고1' }
+      ]
+    },
+    {
+      id: 'gangdong', name: '강동구', sub: '고덕 · 명일', count: 3,
+      schools: '고덕중·광문고·대명초',
+      detail: [
+        { school: '고덕중', period: '24.1 ~ 25.4', note: '고덕동 · 중3 · 1:1 맞춤 수업·동형 모의고사' },
+        { school: '광문고1', period: '26.8 ~ 26.10', note: '고덕동' },
+        { school: '서울대명초6', period: '26.11', note: '명일동 · 공통수학2 선행' }
+      ]
+    },
+    {
+      id: 'gwangjin', name: '광진구', sub: '군자 · 선화예고 앞', count: 2,
+      schools: '선화예고·배재고',
+      detail: [
+        { school: '선화예술고', period: '25.7 ~ 현재', note: '선화예고 앞 · 고2 · 5.0 만점 후기' },
+        { school: '배재고1', period: '25.7', note: '군자역 인근 · 1학기 기말 약점(경우의 수·순열/조합·여러 가지 방정식) 집중 보완' }
+      ]
+    },
+    {
+      id: 'gangnam', name: '강남구', sub: '언북', count: 1,
+      schools: '언북중',
+      detail: [
+        { school: '언북중', period: '26.1 ~ 26.4', note: '예비중1' }
+      ]
+    },
+    {
+      id: 'namyangju', name: '남양주시', sub: '호평 · 평내', count: 2,
+      schools: '금곡고·판곡중·한국삼육고',
+      detail: [
+        { school: '판곡중 → 금곡고', period: '23.11 ~ 24.12', note: '호평동 · 중3~고1 · 1년 넘게 완주' },
+        { school: '한국삼육고 3학년', period: '남양주 평내동', note: '수능 수학 1번도 못 풀던 기초 단계에서 수능 기초를 다진 사례' }
+      ]
+    }
+  ];
+
+  const VOLUNTEER = {
+    id: 'yeomgwang', name: '염광고등학교', sub: '월계동 · 교육봉사', volunteer: true,
+    detail: [
+      { school: '염광고등학교', period: '2023.07 ~ 08', note: '월계동 · 수학교육봉사 60시간 · 수업 보조 및 학습 지도' }
+    ]
+  };
+
+  const REGION_MAP = {};
+  REGIONS.forEach(function (r) { REGION_MAP[r.id] = r; });
+  REGION_MAP[VOLUNTEER.id] = VOLUNTEER;
+
+  let regionBuilt = false;
+
+  function buildRegions() {
+    if (regionBuilt) return;
+    regionBuilt = true;
+
+    const bars = $('#regionBars');
+    if (bars) {
+      const max = Math.max.apply(null, REGIONS.map(function (r) { return r.count; }));
+      bars.innerHTML = REGIONS.map(function (r, i) {
+        const pct = Math.round(r.count / max * 100);
+        return '<li><button type="button" class="rg-row" data-region="' + r.id + '">' +
+          '<span class="rg-info">' +
+            '<span class="rg-name">' + r.name + '<small>' + r.sub + '</small></span>' +
+            '<span class="rg-schools">' + r.schools + '</span>' +
+          '</span>' +
+          '<span class="rg-bar"><i style="--w:' + pct + '%;--d:' + (0.15 + i * 0.08) + 's"></i></span>' +
+          '<span class="rg-count"><b>' + r.count + '</b>명</span>' +
+        '</button></li>';
+      }).join('');
+      $$('.rg-row', bars).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectRegion(btn.getAttribute('data-region'), true);
+        });
+      });
+    }
+
+    $$('.map-pin').forEach(function (pin) {
+      const id = pin.getAttribute('data-region');
+      pin.addEventListener('click', function () { selectRegion(id, true); });
+      pin.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectRegion(id, true);
+        }
+      });
+    });
+
+    selectRegion('nowon', false);
+  }
+
+  function selectRegion(id, animate) {
+    const r = REGION_MAP[id];
+    if (!r) return;
+
+    // 지도 구역 강조
+    const targetPath = r.volunteer ? '.m-nowon' : '.m-' + id;
+    $$('.region-map .m-hi').forEach(function (p) {
+      p.classList.remove('is-selected', 'is-vol');
+    });
+    $$(targetPath).forEach(function (p) {
+      p.classList.add('is-selected');
+      if (r.volunteer) p.classList.add('is-vol');
+    });
+
+    // 핀 / 목록 활성
+    $$('.map-pin').forEach(function (p) {
+      p.classList.toggle('is-active', p.getAttribute('data-region') === id);
+    });
+    $$('.rg-row').forEach(function (b) {
+      b.classList.toggle('is-active', b.getAttribute('data-region') === id);
+    });
+
+    // 상세 카드
+    const box = $('#regionDetail');
+    if (!box) return;
+    const headRight = r.volunteer ? r.sub : (r.sub + ' · ' + r.count + '명');
+    box.innerHTML =
+      '<div class="rd-head"><strong>' + r.name + (r.volunteer ? '<em>교육봉사</em>' : '<em>' + r.count + '명</em>') + '</strong><span>' + headRight + '</span></div>' +
+      '<ul class="rd-list">' +
+        r.detail.map(function (d) {
+          return '<li' + (r.volunteer ? ' class="vol"' : '') + '>' +
+            '<div class="rd-top"><b>' + d.school + '</b><span>' + d.period + '</span></div>' +
+            '<p>' + d.note + '</p>' +
+          '</li>';
+        }).join('') +
+      '</ul>';
+
+    if (animate && !reduceMotion()) {
+      box.classList.remove('is-swap');
+      void box.offsetWidth;
+      box.classList.add('is-swap');
+    }
+  }
+
+  /* ================= 탭1 · 대시보드 애니메이션 ================= */
+  function formatCount(v, dec) {
+    return dec > 0 ? v.toFixed(dec) : String(Math.round(v));
+  }
+
+  function animateCount(el, to, dec, duration) {
+    const start = performance.now();
+    const dur = duration || 1200;
+    function frame(now) {
+      let p = (now - start) / dur;
+      if (p > 1) p = 1;
+      const e = 1 - Math.pow(1 - p, 3);
+      el.textContent = formatCount(to * e, dec);
+      if (p < 1) requestAnimationFrame(frame);
+      else el.textContent = formatCount(to, dec);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function playDash() {
+    const dash = $('#dash');
+    if (!dash) return;
+    const counts = $$('.count', dash);
+    const reduce = reduceMotion();
+
+    counts.forEach(function (el) { el.textContent = '0'; });
+    dash.classList.remove('is-play');
+    void dash.offsetWidth;
+
+    if (reduce) {
+      counts.forEach(function (el) {
+        el.textContent = formatCount(parseFloat(el.getAttribute('data-count')), parseInt(el.getAttribute('data-dec') || '0', 10));
+      });
+      dash.classList.add('is-play');
+      return;
+    }
+
+    requestAnimationFrame(function () {
+      dash.classList.add('is-play');
+      counts.forEach(function (el, i) {
+        const to = parseFloat(el.getAttribute('data-count'));
+        const dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+        animateCount(el, to, dec, 1150 + i * 70);
+      });
+    });
+  }
+
+  /* ================= 탭2 · 5단계 순환 도식 ================= */
+  const STEPS = [
+    { name: '이해', desc: '정의와 원리부터 설명합니다. 코넬식 개념노트와 ‘콩도쌤과 함께해요’ 질문으로 자기 말의 정리를 남깁니다.', tags: ['코넬식 개념노트', '콩도쌤과 함께해요', '자기 말로 정리'] },
+    { name: '연결', desc: '개념 → 조건 → 풀이. 정석 풀이를 기본으로 하되 상황에 따라 다른 풀이도 함께 보며 개념을 문제에 적용하는 연습을 합니다.', tags: ['개념 → 조건 → 풀이', '정석 풀이', '상황별 풀이'] },
+    { name: '실전', desc: '학교별 동형 모의고사로 실제 시험과 같은 제한 시간, OMR 마킹, 서술형 답안까지 직접 연습합니다.', tags: ['동형 모의고사', 'OMR 마킹', '서술형 답안'] },
+    { name: '오답', desc: '틀린 문항은 정답 표시가 없는 백지 재시험지와 직접 만든 변형 문제로 다시 풉니다.', tags: ['백지 재시험지', '변형 문제', '20 → 5 → 1~2문항'] },
+    { name: '관리', desc: '네이버 밴드 1:1로 요일별 숙제·질문·보충 영상을 이어 가고, 학교 수학 수행평가까지 함께 관리합니다.', tags: ['밴드 1:1', '요일별 숙제', '수행평가 관리'] }
+  ];
   const SVG_NS = 'http://www.w3.org/2000/svg';
-  const CX = 260, CY = 260;
+  const LOOP = { cx: 220, cy: 220, r: 132, nr: 40, delay: 4400 };
+  let loopBuilt = false, loopNodes = [], loopDots = [], loopIndex = 0, loopTimer = null;
 
   function svgEl(tag, attrs) {
     const el = document.createElementNS(SVG_NS, tag);
@@ -58,301 +216,180 @@
   }
   function polar(r, deg) {
     const a = deg * Math.PI / 180;
-    return [CX + r * Math.cos(a), CY + r * Math.sin(a)];
-  }
-  function wedgePath(a0, a1, r0, r1) {
-    const p0 = polar(r0, a0), p1 = polar(r1, a0), p2 = polar(r1, a1), p3 = polar(r0, a1);
-    return 'M' + p0[0].toFixed(2) + ' ' + p0[1].toFixed(2) +
-      ' L' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2) +
-      ' A' + r1 + ' ' + r1 + ' 0 0 1 ' + p2[0].toFixed(2) + ' ' + p2[1].toFixed(2) +
-      ' L' + p3[0].toFixed(2) + ' ' + p3[1].toFixed(2) +
-      ' A' + r0 + ' ' + r0 + ' 0 0 0 ' + p0[0].toFixed(2) + ' ' + p0[1].toFixed(2) + ' Z';
+    return [LOOP.cx + r * Math.cos(a), LOOP.cy + r * Math.sin(a)];
   }
 
-  let mapBuilt = false;
-  const dots = []; // {id, x, y, year, cat, el, hit, targetOpacity}
+  function buildLoop() {
+    if (loopBuilt) return;
+    const svg = $('#loopSvg');
+    if (!svg) return;
+    loopBuilt = true;
 
-  function buildMap() {
-    const svg = $('#rippleMap');
-    if (!svg || mapBuilt) return;
-    mapBuilt = true;
-    svg.innerHTML = '';
+    // 배경 궤도
+    svg.appendChild(svgEl('circle', { cx: LOOP.cx, cy: LOOP.cy, r: LOOP.r + 26, class: 'loop-orbit-spin' }));
+    svg.appendChild(svgEl('circle', { cx: LOOP.cx, cy: LOOP.cy, r: LOOP.r, class: 'loop-orbit' }));
 
-    // 분류별 부채꼴
-    CATS.forEach(function (c) {
-      const a0 = c.angle - 36, a1 = c.angle + 36;
+    // 노드 사이 순환 화살표
+    for (let i = 0; i < STEPS.length; i++) {
+      const startDeg = -90 + i * 72 + 21;
+      const endDeg = -90 + (i + 1) * 72 - 21;
+      const p0 = polar(LOOP.r, startDeg);
+      const p1 = polar(LOOP.r, endDeg);
       svg.appendChild(svgEl('path', {
-        d: wedgePath(a0, a1, 44, 170),
-        fill: c.color, 'fill-opacity': '0.075', stroke: '#e2eaf5', 'stroke-width': '1'
+        class: 'loop-arc',
+        d: 'M' + p0[0].toFixed(1) + ' ' + p0[1].toFixed(1) + ' A ' + LOOP.r + ' ' + LOOP.r + ' 0 0 1 ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1)
       }));
-      // 경계선
-      const p0 = polar(44, a0), p1 = polar(170, a0);
-      svg.appendChild(svgEl('line', { x1: p0[0], y1: p0[1], x2: p1[0], y2: p1[1], stroke: '#e2eaf5', 'stroke-width': '1' }));
-      // 분류 라벨
-      const lp = polar(190, c.angle);
-      const cosv = Math.cos(c.angle * Math.PI / 180);
-      const anchor = Math.abs(cosv) < 0.2 ? 'middle' : (cosv > 0 ? 'start' : 'end');
-      const ty = lp[1] + (Math.abs(cosv) < 0.2 ? 12 : (Math.sin(c.angle * Math.PI / 180) > 0 ? 6 : -4));
-      const name = svgEl('text', {
-        x: lp[0].toFixed(1), y: ty.toFixed(1), 'text-anchor': anchor,
-        'font-size': '12.5', 'font-weight': '700', fill: '#334155',
-        'paint-order': 'stroke', stroke: '#ffffff', 'stroke-width': '3', 'stroke-linejoin': 'round'
-      });
-      name.textContent = c.short;
-      svg.appendChild(name);
-      const cnt = svgEl('text', {
-        x: lp[0].toFixed(1), y: (ty + 14).toFixed(1), 'text-anchor': anchor,
-        'font-size': '11', 'font-weight': '600', fill: c.color,
-        'paint-order': 'stroke', stroke: '#ffffff', 'stroke-width': '3', 'stroke-linejoin': 'round'
-      });
-      cnt.setAttribute('data-cat-count', c.id);
-      cnt.textContent = '0';
-      svg.appendChild(cnt);
-    });
-
-    // 동심원
-    YEARS.forEach(function (y) {
-      svg.appendChild(svgEl('circle', {
-        cx: CX, cy: CY, r: RADIUS[y], fill: 'none', stroke: '#dfe8f4', 'stroke-width': '1.1'
-      }));
-    });
-
-    // 연도 라벨 (위쪽 경계선)
-    YEARS.forEach(function (y) {
-      const t = svgEl('text', {
-        x: CX, y: CY - RADIUS[y] + 4, 'text-anchor': 'middle',
-        'font-size': '9.5', 'font-weight': '600', fill: '#8a96a8',
-        'paint-order': 'stroke', stroke: '#ffffff', 'stroke-width': '3'
-      });
-      t.textContent = y;
-      svg.appendChild(t);
-    });
-
-    // 점 위치 계산
-    const pos = {};
-    CATS.forEach(function (c) {
-      YEARS.forEach(function (y) {
-        const list = ACTIVITIES.filter(function (a) { return a.cat === c.id && a.year === y; });
-        list.forEach(function (a, i) {
-          const n = list.length;
-          const step = n <= 1 ? 0 : Math.min(13, 40 / (n - 1));
-          const angle = c.angle + (i - (n - 1) / 2) * step;
-          const p = polar(RADIUS[y], angle);
-          pos[a.id] = { x: p[0], y: p[1] };
-        });
-      });
-    });
-
-    // 점(뒤: hit, 앞: dot) — hit를 먼저 깔아 클릭 영역 확보
-    ACTIVITIES.forEach(function (a) {
-      const p = pos[a.id];
-      const c = CAT[a.cat];
-      const hit = svgEl('circle', {
-        cx: p.x.toFixed(2), cy: p.y.toFixed(2), r: '13', fill: 'transparent',
-        class: 'dot-hit', 'data-id': a.id, tabindex: '0', role: 'button',
-        'aria-label': a.year + '년 · ' + c.name + ' · ' + a.title
-      });
-      svg.appendChild(hit);
-      const el = svgEl('circle', {
-        cx: p.x.toFixed(2), cy: p.y.toFixed(2), r: '7', fill: c.color,
-        stroke: '#ffffff', 'stroke-width': '1.8', class: 'dot', 'data-id': a.id, 'pointer-events': 'none'
-      });
-      svg.appendChild(el);
-      dots.push({
-        id: a.id, x: p.x, y: p.y, year: a.year, cat: a.cat,
-        el: el, hit: hit, ringIdx: YEARS.indexOf(a.year)
-      });
-    });
-
-    // 선택 표시 링
-    const ring = svgEl('circle', { cx: 0, cy: 0, r: '12.5', fill: 'none', stroke: '#1e293b', 'stroke-width': '2', id: 'dotRing', 'pointer-events': 'none', opacity: '0' });
-    svg.appendChild(ring);
-
-    // 중심 원 (앞에 올림)
-    svg.appendChild(svgEl('circle', { cx: CX, cy: CY, r: 42, fill: '#ffffff', stroke: '#dbe7f7', 'stroke-width': '1.5' }));
-    svg.appendChild(svgEl('circle', { cx: CX, cy: CY, r: 46, fill: 'none', stroke: '#bfd5f5', 'stroke-width': '1', 'stroke-dasharray': '3 4' }));
-    const cyText = svgEl('text', { x: CX, y: CY - 2, 'text-anchor': 'middle', 'font-size': '21', 'font-weight': '800', fill: '#1e293b', id: 'centerYear' });
-    cyText.textContent = state.year;
-    svg.appendChild(cyText);
-    const ccText = svgEl('text', { x: CX, y: CY + 17, 'text-anchor': 'middle', 'font-size': '10.5', 'font-weight': '600', fill: '#64748b', id: 'centerCount' });
-    ccText.textContent = '';
-    svg.appendChild(ccText);
-
-    // 클릭 / 키보드
-    svg.addEventListener('click', function (e) {
-      const t = e.target.closest('[data-id]');
-      if (t) selectActivity(t.getAttribute('data-id'), true);
-    });
-    svg.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        const t = e.target.closest('[data-id]');
-        if (t) { e.preventDefault(); selectActivity(t.getAttribute('data-id'), true); }
-      }
-    });
-  }
-
-  function visibleDots() { return dots.filter(function (d) { return d.year <= state.year; }); }
-
-  function applyDotVisibility() {
-    dots.forEach(function (d) {
-      const on = d.year <= state.year;
-      d.el.style.opacity = on ? (d.year === state.year ? '1' : '0.72') : '0';
-      d.hit.style.pointerEvents = on ? 'auto' : 'none';
-      d.hit.setAttribute('tabindex', on ? '0' : '-1');
-    });
-  }
-
-  function animateSpread(duration) {
-    const dur = duration || 720;
-    const running = ++state.animId;
-    const vis = visibleDots();
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      dots.forEach(function (d) {
-        d.el.setAttribute('cx', d.x.toFixed(2)); d.el.setAttribute('cy', d.y.toFixed(2));
-        d.hit.setAttribute('cx', d.x.toFixed(2)); d.hit.setAttribute('cy', d.y.toFixed(2));
-      });
-      applyDotVisibility();
-      return;
     }
-    const t0 = performance.now();
-    function frame(now) {
-      if (running !== state.animId) return;
-      let active = false;
-      vis.forEach(function (d, i) {
-        const delay = d.ringIdx * 55 + i * 9;
-        let p = (now - t0 - delay) / dur;
-        if (p < 0) p = 0; if (p > 1) p = 1;
-        if (p < 1) active = true;
-        const e = 1 - Math.pow(1 - p, 3);
-        const x = CX + (d.x - CX) * e, y = CY + (d.y - CY) * e;
-        d.el.setAttribute('cx', x.toFixed(2)); d.el.setAttribute('cy', y.toFixed(2));
-        d.hit.setAttribute('cx', x.toFixed(2)); d.hit.setAttribute('cy', y.toFixed(2));
-        d.el.style.opacity = String(e * (d.year === state.year ? 1 : 0.72));
+
+    // 가운데 허브
+    svg.appendChild(svgEl('circle', { cx: LOOP.cx, cy: LOOP.cy, r: 50, class: 'loop-hub' }));
+    svg.appendChild(svgEl('circle', { cx: LOOP.cx, cy: LOOP.cy, r: 57, class: 'loop-hub-ring' }));
+    const hubT = svgEl('text', { x: LOOP.cx, y: LOOP.cy - 2, class: 'hub-t' });
+    hubT.textContent = '5단계';
+    svg.appendChild(hubT);
+    const hubS = svgEl('text', { x: LOOP.cx, y: LOOP.cy + 16, class: 'hub-s' });
+    hubS.textContent = '학습 시스템';
+    svg.appendChild(hubS);
+
+    // 노드 5개
+    STEPS.forEach(function (step, i) {
+      const deg = -90 + i * 72;
+      const p = polar(LOOP.r, deg);
+      const g = svgEl('g', {
+        class: 'loop-node', transform: 'translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ')',
+        tabindex: '0', role: 'button', 'aria-label': (i + 1) + '단계 ' + step.name
       });
-      dots.forEach(function (d) {
-        if (d.year > state.year) { d.el.style.opacity = '0'; }
+      g.appendChild(svgEl('circle', { r: LOOP.nr + 9, class: 'node-halo' }));
+      g.appendChild(svgEl('circle', { r: LOOP.nr, class: 'node-circle' }));
+      const num = svgEl('text', { x: 0, y: -8, class: 'node-num' });
+      num.textContent = '0' + (i + 1);
+      g.appendChild(num);
+      const name = svgEl('text', { x: 0, y: 17, class: 'node-name' });
+      name.textContent = step.name;
+      g.appendChild(name);
+      g.addEventListener('click', function () { selectStep(i, false); });
+      g.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectStep(i, false); }
       });
-      if (active) requestAnimationFrame(frame);
+      svg.appendChild(g);
+      loopNodes.push(g);
+    });
+
+    // 아래 점 인디케이터
+    const dotsBox = $('#loopDots');
+    if (dotsBox) {
+      dotsBox.innerHTML = STEPS.map(function (s, i) {
+        return '<button type="button" data-step="' + i + '" aria-label="' + (i + 1) + '단계 ' + s.name + '"></button>';
+      }).join('');
+      loopDots = $$('button', dotsBox);
+      loopDots.forEach(function (b) {
+        b.addEventListener('click', function () { selectStep(Number(b.getAttribute('data-step')), false); });
+      });
     }
-    requestAnimationFrame(frame);
+
+    const prev = $('#loopPrev');
+    const next = $('#loopNext');
+    if (prev) prev.addEventListener('click', function () { selectStep((loopIndex - 1 + STEPS.length) % STEPS.length, false); });
+    if (next) next.addEventListener('click', function () { selectStep((loopIndex + 1) % STEPS.length, false); });
+
+    selectStep(0, true);
   }
 
-  function setYear(y, animate) {
-    state.year = Math.min(2027, Math.max(2023, Number(y)));
-    $('#yearRange').value = state.year;
-    $('#yearOutput').textContent = state.year;
-    $('#centerYear').textContent = state.year;
-    const count = ACTIVITIES.filter(function (a) { return a.year <= state.year; }).length;
-    $('#centerCount').textContent = '누적 ' + count + '건';
-    // 카테고리별 개수
-    CATS.forEach(function (c) {
-      const n = ACTIVITIES.filter(function (a) { return a.year <= state.year && a.cat === c.id; }).length;
-      const t = document.querySelector('[data-cat-count="' + c.id + '"]');
-      if (t) t.textContent = n + '건';
-    });
-    renderLegend();
-    renderBars();
-    // 선택된 활동이 연도 밖이면 최신 보이는 항목으로
-    if (state.selected) {
-      const sel = ACTIVITIES.filter(function (a) { return a.id === state.selected; })[0];
-      if (sel && sel.year > state.year) {
-        const next = ACTIVITIES.filter(function (a) { return a.year <= state.year; }).slice(-1)[0];
-        selectActivity(next ? next.id : null, false);
+  function methodVisible() {
+    const p = $('#panel-method');
+    return p && !p.hidden;
+  }
+
+  function stopLoopTimer() {
+    if (loopTimer) { clearTimeout(loopTimer); loopTimer = null; }
+  }
+  function scheduleLoopNext() {
+    stopLoopTimer();
+    if (reduceMotion() || !methodVisible()) return;
+    loopTimer = setTimeout(function () {
+      selectStep((loopIndex + 1) % STEPS.length, true);
+      scheduleLoopNext();
+    }, LOOP.delay);
+  }
+
+  function selectStep(i, fromAuto) {
+    loopIndex = i;
+    const step = STEPS[i];
+    const bubble = $('#loopBubble');
+
+    loopNodes.forEach(function (g, k) { g.classList.toggle('is-active', k === i); });
+    loopNodes.forEach(function (g, k) { g.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    loopDots.forEach(function (b, k) { b.classList.toggle('is-active', k === i); });
+
+    if (bubble) {
+      $('#lbStep').textContent = 'STEP 0' + (i + 1);
+      $('#lbTitle').textContent = step.name;
+      $('#lbText').textContent = step.desc;
+      $('#lbTags').innerHTML = step.tags.map(function (t) { return '<span>' + t + '</span>'; }).join('');
+      bubble.classList.remove('is-swap', 'is-anim');
+      void bubble.offsetWidth;
+      if (!reduceMotion()) {
+        bubble.classList.add('is-swap');
+        bubble.classList.add('is-anim');
       }
     }
-    if (animate) animateSpread(520); else applyDotVisibility();
+
+    if (!fromAuto) scheduleLoopNext();
   }
 
-  function selectActivity(id, fromClick) {
-    state.selected = id;
-    const ring = $('#dotRing');
-    const a = ACTIVITIES.filter(function (x) { return x.id === id; })[0];
-    const box = $('#activityDetail');
-    if (!a) {
-      if (ring) ring.setAttribute('opacity', '0');
-      if (box) box.innerHTML = '<p class="detail-empty">점을 누르면 해당 활동을 자세히 볼 수 있습니다.</p>';
-      return;
-    }
-    const c = CAT[a.cat];
-    dots.forEach(function (d) {
-      if (d.id === id) d.el.setAttribute('stroke', '#1e293b'), d.el.setAttribute('stroke-width', '2.2'), d.el.setAttribute('r', '8.2');
-      else d.el.setAttribute('stroke', '#ffffff'), d.el.setAttribute('stroke-width', '1.8'), d.el.setAttribute('r', '7');
-    });
-    if (ring) {
-      ring.setAttribute('cx', a._x || (dots.filter(function (d) { return d.id === id; })[0] || { x: CX }).x);
-      ring.setAttribute('cy', a._y || (dots.filter(function (d) { return d.id === id; })[0] || { y: CY }).y);
-      ring.setAttribute('stroke', c.color);
-      ring.setAttribute('opacity', '1');
-    }
-    box.innerHTML =
-      '<div class="detail-tag" style="--c:' + c.color + '"><span class="dotmark"></span>' + c.name + ' · ' + a.year + '</div>' +
-      '<h3>' + a.title + '</h3>' +
-      '<p class="detail-period">' + a.period + '</p>' +
-      '<p class="detail-desc">' + a.desc + '</p>';
-    if (fromClick && box.scrollIntoView) {
-      const rect = box.getBoundingClientRect();
-      if (rect.top < 70 || rect.bottom > window.innerHeight) {
-        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-    }
-  }
+  /* ================= 탭 전환 ================= */
+  const TAB_KEYS = ['overview', 'method', 'videos', 'cases', 'history', 'guide'];
+  let currentTab = null;
 
-  function renderLegend() {
-    const el = $('#legend');
-    if (!el) return;
-    el.innerHTML = CATS.map(function (c) {
-      const n = ACTIVITIES.filter(function (a) { return a.year <= state.year && a.cat === c.id; }).length;
-      return '<span class="lg-item"><i style="background:' + c.color + '"></i>' + c.name + ' <b>' + n + '</b></span>';
-    }).join('');
-  }
-
-  function renderBars() {
-    const el = $('#yearBars');
-    if (!el) return;
-    const max = ACTIVITIES.length;
-    el.innerHTML = YEARS.map(function (y) {
-      const cum = ACTIVITIES.filter(function (a) { return a.year <= y; }).length;
-      const added = ACTIVITIES.filter(function (a) { return a.year === y; }).length;
-      const pct = Math.round(cum / max * 100);
-      const active = y === state.year ? ' is-active' : '';
-      return '<button type="button" class="bar-row' + active + '" data-year="' + y + '">' +
-        '<span class="bar-year">' + y + '</span>' +
-        '<span class="bar-track"><span class="bar-fill" style="width:' + pct + '%"></span></span>' +
-        '<span class="bar-val"><b>' + cum + '</b>건<span class="bar-add">+' + added + '</span></span>' +
-        '</button>';
-    }).join('');
-    $$('.bar-row', el).forEach(function (b) {
-      b.addEventListener('click', function () { setYear(b.getAttribute('data-year'), true); });
+  function assignRevealIndex() {
+    $$('.reveal').forEach(function (el) {
+      const sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.classList.contains('reveal'); });
+      el.style.setProperty('--i', Math.min(sibs.indexOf(el), 8));
     });
   }
 
-  /* ---------------- 탭 ---------------- */
-  const TAB_KEYS = ['map', 'class', 'cases', 'history', 'guide'];
   function showTab(key, pushHash) {
-    if (TAB_KEYS.indexOf(key) < 0) key = 'map';
+    if (TAB_KEYS.indexOf(key) < 0) key = 'overview';
+    currentTab = key;
+
     $$('.tab').forEach(function (t) {
       const on = t.getAttribute('data-tab') === key;
       t.classList.toggle('is-active', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
       t.tabIndex = on ? 0 : -1;
     });
+
     $$('.panel').forEach(function (p) {
       const on = p.getAttribute('data-panel') === key;
-      p.hidden = !on;
-    });
-    if (key === 'map') {
-      if (!mapBuilt) {
-        buildMap(); setYear(state.year, false);
-        if (!state.selected) selectActivity(ACTIVITIES[ACTIVITIES.length - 1].id, false);
+      if (on) {
+        p.hidden = false;
+        p.classList.remove('is-active');
+        void p.offsetWidth;
+        p.classList.add('is-active');
+      } else {
+        p.hidden = true;
+        p.classList.remove('is-active');
       }
+    });
+
+    if (key === 'overview') {
+      buildRegions();
+      setTimeout(playDash, 60);
     }
+    if (key === 'method') {
+      buildLoop();
+      scheduleLoopNext();
+    } else {
+      stopLoopTimer();
+    }
+
     if (pushHash) {
       try { history.replaceState(null, '', '#' + key); } catch (e) {}
     }
   }
 
   function initTabs() {
-    const tablist = $('.tabs');
+    assignRevealIndex();
     $$('.tab').forEach(function (t) {
       t.addEventListener('click', function () {
         const key = t.getAttribute('data-tab');
@@ -377,10 +414,10 @@
       });
     });
     const h = (location.hash || '').replace('#', '');
-    showTab(TAB_KEYS.indexOf(h) >= 0 ? h : 'map', false);
+    showTab(TAB_KEYS.indexOf(h) >= 0 ? h : 'overview', false);
   }
 
-  /* ---------------- 토스트 ---------------- */
+  /* ================= 토스트 ================= */
   let toastTimer = null;
   function toast(msg) {
     const el = $('#toast');
@@ -403,7 +440,7 @@
     } else fallback();
   }
 
-  /* ---------------- 상담 모달 ---------------- */
+  /* ================= 상담 모달 ================= */
   let lastFocus = null;
   function openModal() {
     const m = $('#inquiryModal');
@@ -480,22 +517,10 @@
     });
   }
 
-  /* ---------------- 초기화 ---------------- */
+  /* ================= 초기화 ================= */
   document.addEventListener('DOMContentLoaded', function () {
     initTabs();
     initModal();
     initTemplate();
-    if (!$('#panel-map').hidden) {
-      buildMap();
-      setYear(state.year, false);
-      // 첫 진입 퍼뜨리기
-      setTimeout(function () { animateSpread(900); selectActivity(ACTIVITIES[ACTIVITIES.length - 1].id, false); }, 180);
-    }
-    const range = $('#yearRange');
-    if (range) range.addEventListener('input', function () { setYear(range.value, true); });
-    const ticks = $('#yearTicks');
-    if (ticks) ticks.innerHTML = YEARS.map(function (y) { return '<span>' + y + '</span>'; }).join('');
-    const replay = $('#replayBtn');
-    if (replay) replay.addEventListener('click', function () { animateSpread(900); });
   });
 })();
