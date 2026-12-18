@@ -216,6 +216,7 @@
         el.textContent = formatCount(parseFloat(el.getAttribute('data-count')), parseInt(el.getAttribute('data-dec') || '0', 10));
       });
       dash.classList.add('is-play');
+      playRoad();
       return;
     }
 
@@ -226,7 +227,169 @@
         const dec = parseInt(el.getAttribute('data-dec') || '0', 10);
         animateCount(el, to, dec, 1150 + i * 70);
       });
+      playRoad();
     });
+  }
+
+  /* ================= 탭1 · 콩도쌤이 걸어온 길 (S자 로드맵) ================= */
+  const ROAD = [
+    {
+      year: '2023.03', label: '상명대 입학·수석', x: 200, y: 88, yearDy: -42, labelDy: 40,
+      title: '상명대학교 사범대학 수학교육과 입학 · 과 수석',
+      desc: '수학교육 전공으로 입학해 과 수석을 유지하며 3학년 1학기까지 수료했습니다. 학술부에서는 정기 수업시연과 수학·교육 세미나로 수업 설계를 훈련했습니다.',
+      items: [
+        ['2023.03~', '상명대학교 사범대학 수학교육과', '과 수석 · 3학년 1학기 수료'],
+        ['2023.03~', '수학교육과 학술부', '정기 수업시연과 수학·교육 세미나로 수업 설계 훈련']
+      ]
+    },
+    {
+      year: '2023.08', label: 'AIEDAP 워크숍', x: 425, y: 88, yearDy: -42, labelDy: 40,
+      title: '수학 예비교원 데이터 과학 & 머신러닝 워크숍',
+      desc: 'AIEDAP 워크숍에서 데이터와 머신러닝을 수학교육에 적용하는 연수를 이수했고, 이듬해 상명대학교 사범대학 AI 디지털 교과서 워크숍에도 참여했습니다.',
+      items: [
+        ['2023.08', '수학 예비교원을 위한 데이터 과학 & 머신러닝 워크숍', 'AIEDAP · 데이터와 머신러닝을 수학교육에 적용하는 연수'],
+        ['2024.11', '예비교원을 위한 AI 디지털 교과서 워크숍', '상명대학교 사범대학 · 디지털 교과서 기반 수업 설계']
+      ]
+    },
+    {
+      year: '2023~2025', label: '과외 12명·봉사 60h', x: 505, y: 212, yearDy: -31, labelDy: 38,
+      title: '과외 누적 12명 · 염광고 교육봉사 60시간',
+      desc: '2023년부터 지금까지 노원·강동·광진·강남·남양주에서 12명의 학생을 1:1로 가르쳤습니다. 염광고등학교에서는 수학교육봉사 60시간을 채웠습니다.',
+      items: [
+        ['2023.01~현재', '콩도쌤 수학과외 운영', '노원·강동·광진·강남·남양주 · 1:1 · 소수정예 중·고등 수학 · 누적 12명'],
+        ['2023.01~02', '시그마수학과학학원 수학 클리닉 선생님', '학생별 취약 단원 진단 및 보완 수업'],
+        ['2023.07~08', '염광고등학교 수학교육봉사 60시간', '고등학교 수학 수업 보조 및 학습 지도']
+      ]
+    },
+    {
+      year: '2026', label: '이투스북 검토 완료', x: 250, y: 212, yearDy: -31, labelDy: 38,
+      title: '이투스북 연간검토단 2026 · 교재 검토 완료',
+      desc: '중학 수학 1-1과 미적분 I 도서의 연구·문항 검토를 마쳤습니다.',
+      items: [
+        ['2026', '이투스북 연간검토단 2026 · 교재 검토 완료', '중학 수학 1-1 · 미적분 I 도서 연구·문항 검토']
+      ],
+      img: 'assets/etoos-cert.jpg', imgAlt: '2026년 이투스북 연간검토단 위촉장과 검토 도서', cap: '2026 이투스북 연간검토단 위촉장 · 검토 도서'
+    },
+    {
+      year: '2027', label: '연간검토단 위촉', x: 470, y: 336, yearDy: -31, labelDy: 40,
+      title: '이투스북 연간검토단 2027 · 위촉',
+      desc: '2027년 연간검토단에 다시 위촉되었습니다. 2027년 활동은 예정 단계로, 아직 활동 내역은 없습니다.',
+      items: [
+        ['2027', '이투스북 연간검토단 2027 · 위촉', '2027년 활동 예정 · 아직 활동 내역은 없습니다']
+      ],
+      img: 'assets/etoos-cert.jpg', imgAlt: '이투스북 연간검토단 위촉장과 검토 도서', cap: '이투스북 연간검토단 위촉장 · 검토 도서'
+    }
+  ];
+  let roadBuilt = false, roadNodes = [], roadIndex = 0, roadTimers = [];
+
+  function buildRoad() {
+    if (roadBuilt) return;
+    const host = $('#roadNodes');
+    if (!host) return;
+    roadBuilt = true;
+
+    ROAD.forEach(function (d, i) {
+      const g = svgEl('g', {
+        class: 'road-node',
+        transform: 'translate(' + d.x + ' ' + d.y + ')',
+        tabindex: '0', role: 'button',
+        'aria-label': (i + 1) + '단계 ' + d.year + ' ' + d.title
+      });
+      g.appendChild(svgEl('circle', { r: 25, class: 'road-node-halo' }));
+      g.appendChild(svgEl('circle', { r: 14, class: 'road-node-dot' }));
+      const num = svgEl('text', { x: 0, y: 5, class: 'road-node-num' });
+      num.textContent = String(i + 1);
+      g.appendChild(num);
+      const year = svgEl('text', { x: 0, y: d.yearDy, class: 'road-node-year' });
+      year.textContent = d.year;
+      g.appendChild(year);
+      const label = svgEl('text', { x: 0, y: d.labelDy, class: 'road-node-label' });
+      label.textContent = d.label;
+      g.appendChild(label);
+      g.addEventListener('click', function () { selectRoad(i, true); });
+      g.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectRoad(i, true); }
+      });
+      host.appendChild(g);
+      roadNodes.push(g);
+    });
+
+    selectRoad(0, false);
+  }
+
+  function selectRoad(i, animate) {
+    if (i < 0 || i >= ROAD.length) return;
+    roadIndex = i;
+    roadNodes.forEach(function (g, k) {
+      g.classList.toggle('is-active', k === i);
+      g.setAttribute('aria-pressed', k === i ? 'true' : 'false');
+    });
+    renderRoadDetail(i, animate);
+  }
+
+  function renderRoadDetail(i, animate) {
+    const box = $('#roadDetail');
+    const d = ROAD[i];
+    if (!box || !d) return;
+    box.innerHTML =
+      '<div class="rm-head"><span class="rm-step">STEP 0' + (i + 1) + ' / 0' + ROAD.length + '</span><span class="rm-period">' + d.year + '</span></div>' +
+      '<h4 class="rm-title">' + d.title + '</h4>' +
+      '<p class="rm-desc">' + d.desc + '</p>' +
+      '<ul class="rm-items">' + d.items.map(function (it) {
+        return '<li><span class="rm-when">' + it[0] + '</span><div class="rm-body"><b>' + it[1] + '</b><span>' + it[2] + '</span></div></li>';
+      }).join('') + '</ul>' +
+      (d.img ? '<figure class="rm-figure"><img src="' + d.img + '" alt="' + d.imgAlt + '" loading="lazy"><figcaption>' + d.cap + '</figcaption></figure>' : '');
+    if (animate && !reduceMotion()) {
+      box.classList.remove('is-swap');
+      void box.offsetWidth;
+      box.classList.add('is-swap');
+    }
+  }
+
+  function playRoad() {
+    if (!roadBuilt) buildRoad();
+    if (!roadNodes.length) return;
+    roadTimers.forEach(clearTimeout);
+    roadTimers = [];
+    roadNodes.forEach(function (g) { g.classList.remove('is-lit'); });
+    if (reduceMotion()) {
+      roadNodes.forEach(function (g) { g.classList.add('is-lit'); });
+      return;
+    }
+    const delays = [420, 850, 1300, 1720, 2120];
+    roadNodes.forEach(function (g, i) {
+      roadTimers.push(setTimeout(function () { g.classList.add('is-lit'); }, delays[i] || (420 + i * 430)));
+    });
+  }
+
+  /* ================= 탭1 · 우리 아이 체크리스트 ================= */
+  function initChecklist() {
+    const list = $('.chk-list');
+    const fb = $('#chkFeedback');
+    if (!list || !fb) return;
+    const boxes = $$('input[type="checkbox"]', list);
+    function sync() {
+      let n = 0;
+      boxes.forEach(function (b) {
+        const lab = b.closest('.chk-item');
+        if (lab) lab.classList.toggle('is-checked', b.checked);
+        if (b.checked) n += 1;
+      });
+      if (n > 0) {
+        fb.innerHTML = '체크하신 항목이 ' + n + '개 있으시네요. 콩도쌤의 <b>데일리 밀착 관리</b>가 딱 맞습니다.' +
+          '<small>무료 15분 학습 진단으로 어떤 부분이 부족한지 먼저 확인해 보세요. · 오른쪽 아래 💬 상담 문의 버튼으로 편하게 남겨 주세요.</small>';
+        fb.hidden = false;
+        if (!reduceMotion()) {
+          fb.classList.remove('is-swap');
+          void fb.offsetWidth;
+          fb.classList.add('is-swap');
+        }
+      } else {
+        fb.hidden = true;
+        fb.innerHTML = '';
+      }
+    }
+    boxes.forEach(function (b) { b.addEventListener('change', sync); });
   }
 
   /* ================= 탭2 · 5단계 순환 도식 ================= */
@@ -357,7 +520,6 @@
       $('#lbStep').textContent = 'STEP 0' + (i + 1);
       $('#lbTitle').textContent = step.name;
       $('#lbText').textContent = step.desc;
-      $('#lbTags').innerHTML = step.tags.map(function (t) { return '<span>' + t + '</span>'; }).join('');
       bubble.classList.remove('is-swap', 'is-anim');
       void bubble.offsetWidth;
       if (!reduceMotion()) {
@@ -370,7 +532,7 @@
   }
 
   /* ================= 탭 전환 ================= */
-  const TAB_KEYS = ['overview', 'method', 'videos', 'cases', 'history', 'guide'];
+  const TAB_KEYS = ['overview', 'method', 'videos', 'cases', 'guide'];
   let currentTab = null;
 
   function assignRevealIndex() {
@@ -661,8 +823,10 @@
 
   /* ================= 초기화 ================= */
   document.addEventListener('DOMContentLoaded', function () {
+    buildRoad();
     initTabs();
     initPicker();
+    initChecklist();
     initModal();
     initTemplate();
   });
