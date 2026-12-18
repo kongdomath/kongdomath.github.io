@@ -9,77 +9,22 @@
   };
 
   /* ================= 지역 데이터 (2023 ~ 현재, 실제 지도 기록) ================= */
-  const LEVEL_ORDER = { '초': 0, '중': 1, '고': 2, '봉사': 3 };
-
   const REGIONS = [
-    {
-      id: 'nowon', name: '노원구', sub: '중계 · 공릉 · 하계 · 월계', count: 4,
-      view: { cx: 348.5, cy: 170, w: 150 },
-      detail: [
-        { school: '불암중', level: '중', who: '박OO', grade: '중1', period: '25.12 ~ 현재', result: '청원초6→불암중1 · 개념노트·오답 루틴' },
-        { school: '한천중', level: '중', who: '김OO', grade: '중3', period: '24.08 ~ 24.09', result: '공릉동 · 2개월 단기 지도' },
-        { school: '경기공고', level: '고', who: '김OO', grade: '고3', period: '23.01 ~ 25.07', result: '모의 6→3등급 · 내신 3년 연속 전교 1등' },
-        { school: '한국삼육고', level: '고', who: '김OO', grade: '고3', period: '남양주 평내동', result: '수능 수학 기초 → 개념 완성' },
-        { school: '염광고', level: '봉사', who: '', grade: '교육봉사', period: '2023.07 ~ 08', result: '수학교육봉사 60시간 · 수업 보조', vol: true }
-      ]
-    },
-    {
-      id: 'dobong', name: '도봉구', sub: '쌍문 · 방학', count: 1,
-      view: { cx: 304, cy: 157, w: 118 },
-      detail: [
-        { school: '선덕고', level: '고', who: '황OO', grade: '예비고1', period: '24.01', result: '하계동 거주 · 예비고1 단기 지도' }
-      ]
-    },
-    {
-      id: 'gangdong', name: '강동구', sub: '고덕 · 명일', count: 4,
-      view: { cx: 417.9, cy: 306, w: 118 },
-      detail: [
-        { school: '서울대명초', level: '초', who: '이OO', grade: '초6', period: '26.11', result: '공통수학2 선행' },
-        { school: '고덕중', level: '중', who: '민OO', grade: '중3', period: '25.01 ~ 25.04', result: '동형 모의고사·오답 루틴으로 4개월 유지' },
-        { school: '광문고', level: '고', who: '박OO', grade: '고1', period: '26.08 ~ 26.10', result: '고덕동 · 고1 3개월 지도' },
-        { school: '배재고', level: '고', who: '이OO', grade: '고1', period: '25.07', result: '기말 약점(경우의 수·방정식) 집중 보완' }
-      ]
-    },
-    {
-      id: 'gwangjin', name: '광진구', sub: '군자 · 선화예고 앞', count: 1,
-      view: { cx: 357, cy: 304.6, w: 104 },
-      detail: [
-        { school: '선화예고', level: '고', who: '이OO', grade: '고2', period: '25.03 ~ 25.07', result: '내신 맞춤 진도 · 학생 후기 5.0 만점' }
-      ]
-    },
-    {
-      id: 'gangnam', name: '강남구', sub: '청담 · 삼성', count: 1,
-      view: { cx: 339.2, cy: 369, w: 134 },
-      detail: [
-        { school: '언북중', level: '중', who: '주OO', grade: '예비중1', period: '26.01 ~ 26.04', result: '예비중1 · 4개월 지도' }
-      ]
-    },
-    {
-      id: 'namyangju', name: '남양주시', sub: '호평 · 금곡', count: 1,
-      view: { cx: 500, cy: 188, w: 280 },
-      detail: [
-        { school: '판곡중 → 금곡고', level: '중', who: '조OO', grade: '중3 ~ 고1', period: '23.11 ~ 24.12', result: '1년 넘게 완주 · 밴드 데일리 관리' }
-      ]
-    }
+    { id: 'nowon', name: '노원구', sub: '중계 · 공릉 · 하계 · 월계', count: 4, view: { cx: 348, cy: 170.5, w: 134 } },
+    { id: 'dobong', name: '도봉구', sub: '쌍문 · 방학', count: 1, view: { cx: 304, cy: 157, w: 118 } },
+    { id: 'gangdong', name: '강동구', sub: '고덕 · 명일', count: 4, view: { cx: 417.9, cy: 306, w: 118 } },
+    { id: 'gwangjin', name: '광진구', sub: '군자 · 선화예고 앞', count: 1, view: { cx: 357, cy: 304.6, w: 104 } },
+    { id: 'gangnam', name: '강남구', sub: '청담 · 삼성', count: 1, view: { cx: 339.2, cy: 369, w: 134 } },
+    { id: 'namyangju', name: '남양주시', sub: '호평 · 금곡', count: 1, view: { cx: 500, cy: 188, w: 280 } }
   ];
-
-  // 초 → 중 → 고 → 봉사, 같은 단계 안에서는 가나다순
-  REGIONS.forEach(function (r) {
-    r.detail.sort(function (a, b) {
-      const la = LEVEL_ORDER[a.level] == null ? 9 : LEVEL_ORDER[a.level];
-      const lb = LEVEL_ORDER[b.level] == null ? 9 : LEVEL_ORDER[b.level];
-      if (la !== lb) return la - lb;
-      return a.school.localeCompare(b.school, 'ko');
-    });
-  });
 
   const REGION_MAP = {};
   REGIONS.forEach(function (r) { REGION_MAP[r.id] = r; });
 
   /* ================= 지도: 전체 보기 ↔ 구역 줌인 ================= */
   const MAP_RATIO = 499 / 640;
-  const MAP_FULL = { cx: 415.03, cy: 200, w: 554.07 };
-  let mapSvg = null, mapVB = null, mapPins = [], mapAnim = null, mapBuilt = false, mapRegion = null;
+  const MAP_FULL = { cx: 247, cy: 287.7, w: 640 };
+  let mapSvg = null, mapVB = null, mapPins = [], mapDongLabels = [], mapAnim = null, mapBuilt = false, mapRegion = null, mapSchool = null;
 
   function vbFromView(v) {
     const w = v.w, h = v.w * MAP_RATIO;
@@ -108,22 +53,28 @@
     });
   }
 
-  // 줌 비율과 상관없이 핀·학교명이 화면에서 같은 크기로 보이도록 사용자 단위를 환산한다
+  // 줌 비율과 상관없이 핀·학교명·법정동 이름이 화면에서 같은 크기로 보이도록 사용자 단위를 환산한다
   function scaleMapPins(vbW) {
     if (!mapSvg || !mapPins.length) return;
     const rw = mapSvg.getBoundingClientRect().width || 640;
     const u = vbW / rw; // 화면 1px에 해당하는 사용자 단위
+    const labelPx = Math.max(9, Math.min(12.5, rw * 0.027));
     mapPins.forEach(function (p) {
       if (p.halo) p.halo.setAttribute('r', (7.4 * u).toFixed(2));
       if (p.dot) p.dot.setAttribute('r', (4.1 * u).toFixed(2));
       if (p.hit) p.hit.setAttribute('r', (16 * u).toFixed(2));
       const t = p.text;
       if (!t) return;
-      t.setAttribute('font-size', (12.5 * u).toFixed(2));
+      t.setAttribute('font-size', (labelPx * u).toFixed(2));
       t.setAttribute('stroke-width', (2.4 * u).toFixed(2));
       const tx = p.anchor === 'end' ? -p.lx : p.lx;
       t.setAttribute('x', (tx * u).toFixed(2));
       t.setAttribute('y', (p.ly * u).toFixed(2));
+    });
+    const dongPx = Math.max(8.5, Math.min(11, rw * 0.021));
+    mapDongLabels.forEach(function (d) {
+      d.el.setAttribute('font-size', (dongPx * d.fs * u).toFixed(2));
+      d.el.setAttribute('stroke-width', (2.2 * u).toFixed(2));
     });
   }
 
@@ -167,6 +118,10 @@
     mapSvg = $('#regionMap');
     if (mapSvg) {
       collectMapPins();
+      mapDongLabels = $$('.dong-name', mapSvg).map(function (el) {
+        const reg = el.closest('.dong-region');
+        return { el: el, fs: parseFloat((reg && reg.getAttribute('data-fs')) || '1') };
+      });
       mapVB = vbFromView(MAP_FULL);
       renderMapVB(mapVB);
       window.addEventListener('resize', function () {
@@ -176,26 +131,22 @@
 
     $$('.map-pin').forEach(function (pin) {
       const id = pin.getAttribute('data-region');
-      pin.addEventListener('click', function () {
-        if (mapRegion !== id) selectRegion(id, true);
-      });
+      const school = pin.getAttribute('data-school');
+      pin.addEventListener('click', function () { selectRegion(id, true, school); });
       pin.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          if (mapRegion !== id) selectRegion(id, true);
-        }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectRegion(id, true, school); }
       });
     });
 
     $$('.region-map path[data-region]').forEach(function (path) {
       const id = path.getAttribute('data-region');
       path.addEventListener('click', function () {
-        if (mapRegion !== id) selectRegion(id, true);
+        if (mapRegion !== id || mapSchool) selectRegion(id, true, null);
       });
       path.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          if (mapRegion !== id) selectRegion(id, true);
+          if (mapRegion !== id || mapSchool) selectRegion(id, true, null);
         }
       });
     });
@@ -203,29 +154,35 @@
     $$('.map-dist-chip').forEach(function (chip) {
       chip.addEventListener('click', function () {
         const id = chip.getAttribute('data-region');
-        if (mapRegion === id) clearRegion();
-        else selectRegion(id, true);
+        if (mapRegion === id && !mapSchool) clearRegion();
+        else selectRegion(id, true, null);
       });
     });
 
     const back = $('#mapBack');
     if (back) back.addEventListener('click', clearRegion);
+    const reset = $('#stuFilterReset');
+    if (reset) reset.addEventListener('click', clearRegion);
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && mapRegion) clearRegion();
     });
 
-    renderRegionDetail(null);
+    applyStudentFilter();
   }
 
-  function selectRegion(id, animate) {
+  function selectRegion(id, animate, school) {
     const r = REGION_MAP[id];
     if (!r) return;
     mapRegion = id;
+    mapSchool = school || null;
 
-    // 구역 강조
+    // 구역 강조 + 법정동 경계 표시
     $$('.region-map .m-hi').forEach(function (p) {
       p.classList.toggle('is-selected', p.getAttribute('data-region') === id);
+    });
+    $$('.region-map .dong-region').forEach(function (g) {
+      g.classList.toggle('is-on', g.getAttribute('data-region') === id);
     });
     $$('.map-pin').forEach(function (p) {
       const on = p.getAttribute('data-region') === id;
@@ -245,17 +202,52 @@
     if (back) back.hidden = false;
     const zl = $('#mapZoomLabel');
     if (zl) {
-      zl.innerHTML = '<b>' + r.name + '</b><span>' + r.count + '명</span>';
+      zl.innerHTML = mapSchool
+        ? '<b>' + mapSchool + '</b><span>' + r.name + '</span>'
+        : '<b>' + r.name + '</b><span>' + r.count + '명</span>';
       zl.hidden = false;
     }
 
     zoomMapTo(r.view, animate !== false);
-    renderRegionDetail(id, animate);
+    applyStudentFilter();
+  }
+
+  // 지도에서 고른 구역·핀에 맞춰 아래 12명 학생 카드를 필터링
+  function applyStudentFilter() {
+    const grid = $('#stuGrid');
+    if (!grid) return;
+    const cards = $$('.stu-card', grid);
+    let nStu = 0, nVol = 0;
+    cards.forEach(function (c) {
+      const isVol = c.hasAttribute('data-vol');
+      let show;
+      if (!mapRegion) {
+        show = !isVol;
+      } else if (mapSchool) {
+        const schools = (c.getAttribute('data-schools') || c.getAttribute('data-school') || '').split(',');
+        show = schools.indexOf(mapSchool) >= 0;
+      } else {
+        show = c.getAttribute('data-region') === mapRegion && (!isVol || mapRegion === 'nowon');
+      }
+      c.hidden = !show;
+      if (show) { if (isVol) nVol += 1; else nStu += 1; }
+    });
+
+    const label = $('#stuFilterLabel');
+    const reset = $('#stuFilterReset');
+    if (label) {
+      if (!mapRegion) label.textContent = '전체 ' + nStu + '명';
+      else if (mapSchool) label.textContent = mapSchool + ' · ' + (nStu + nVol) + '명';
+      else label.textContent = REGION_MAP[mapRegion].name + ' ' + nStu + '명' + (nVol ? ' + 봉사 ' + nVol : '');
+    }
+    if (reset) reset.hidden = !mapRegion;
   }
 
   function clearRegion() {
     mapRegion = null;
+    mapSchool = null;
     $$('.region-map .m-hi').forEach(function (p) { p.classList.remove('is-selected'); });
+    $$('.region-map .dong-region').forEach(function (g) { g.classList.remove('is-on'); });
     $$('.map-pin').forEach(function (p) {
       p.classList.remove('is-region-active');
       p.setAttribute('tabindex', '-1');
@@ -273,56 +265,7 @@
     if (zl) { zl.hidden = true; zl.innerHTML = ''; }
 
     zoomMapTo(MAP_FULL, true);
-    renderRegionDetail(null);
-  }
-
-  function renderRegionDetail(id, animate) {
-    const box = $('#regionDetail');
-    if (!box) return;
-
-    if (!id) {
-      box.innerHTML =
-        '<div class="rd-empty">' +
-          '<span class="rd-empty-ico" aria-hidden="true">📍</span>' +
-          '<p>지도의 <b>구역</b>을 누르면 지도가 확대되고<br>해당 지역 <b>지도 학생</b> 카드가 보여요.</p>' +
-        '</div>';
-      return;
-    }
-
-    const r = REGION_MAP[id];
-    if (!r) return;
-
-    box.innerHTML =
-      '<div class="rd-head">' +
-        '<div class="rd-head-l">' +
-          '<strong>' + r.name + '<em>' + r.count + '명</em></strong>' +
-          '<span>' + r.sub + '</span>' +
-        '</div>' +
-        '<button type="button" class="rd-close" id="regionClose" aria-label="선택 해제">✕</button>' +
-      '</div>' +
-      '<ul class="rd-cards">' +
-        r.detail.map(function (d) {
-          const meta = [d.grade, d.who].filter(Boolean).join(' · ');
-          return '<li class="rd-card' + (d.vol ? ' is-vol' : '') + '">' +
-            '<div class="rd-card-top">' +
-              '<div class="rd-card-title"><b class="rd-school">' + d.school + '</b>' +
-                (meta ? '<span class="rd-meta">' + meta + '</span>' : '') +
-              '</div>' +
-              (d.period ? '<span class="rd-period">' + d.period + '</span>' : '') +
-            '</div>' +
-            (d.result ? '<p class="rd-result">' + d.result + '</p>' : '') +
-          '</li>';
-        }).join('') +
-      '</ul>';
-
-    const close = $('#regionClose');
-    if (close) close.addEventListener('click', clearRegion);
-
-    if (animate && !reduceMotion()) {
-      box.classList.remove('is-swap');
-      void box.offsetWidth;
-      box.classList.add('is-swap');
-    }
+    applyStudentFilter();
   }
 
   /* ================= 탭1 · 대시보드 애니메이션 ================= */
@@ -376,52 +319,11 @@
 
   /* ================= 탭1 · 콩도쌤이 걸어온 길 (S자 로드맵) ================= */
   const ROAD = [
-    {
-      year: '2023.03', label: '상명대 입학·수석', x: 200, y: 88, yearDy: -42, labelDy: 40,
-      title: '상명대학교 사범대학 수학교육과 입학 · 과 수석',
-      desc: '수학교육과 과 수석 · 3학년 1학기 수료. 학술부에서 수업시연과 수학·교육 세미나로 수업 설계를 훈련했습니다.',
-      items: [
-        ['2023.03~', '상명대학교 사범대학 수학교육과', '과 수석 · 3학년 1학기 수료'],
-        ['2023.03~', '수학교육과 학술부', '정기 수업시연과 수학·교육 세미나로 수업 설계 훈련']
-      ]
-    },
-    {
-      year: '2023.08', label: 'AIEDAP 워크숍', x: 425, y: 88, yearDy: -42, labelDy: 40,
-      title: '수학 예비교원 데이터 과학 & 머신러닝 워크숍',
-      desc: '데이터·머신러닝을 수학교육에 적용하는 연수를 이수. 2024년에는 AI 디지털 교과서 워크숍에도 참여했습니다.',
-      items: [
-        ['2023.08', '수학 예비교원을 위한 데이터 과학 & 머신러닝 워크숍', 'AIEDAP · 데이터와 머신러닝을 수학교육에 적용하는 연수'],
-        ['2024.11', '예비교원을 위한 AI 디지털 교과서 워크숍', '상명대학교 사범대학 · 디지털 교과서 기반 수업 설계']
-      ]
-    },
-    {
-      year: '2023~2025', label: '과외 12명·봉사 60h', x: 505, y: 212, yearDy: -31, labelDy: 38,
-      title: '과외 누적 12명 · 염광고 교육봉사 60시간',
-      desc: '노원·도봉·강동·광진·강남·남양주에서 12명을 1:1로 지도. 염광고에서 수학교육봉사 60시간.',
-      items: [
-        ['2023.01~현재', '콩도쌤 수학과외 운영', '노원·도봉·강동·광진·강남·남양주 · 1:1 · 소수정예 중·고등 수학 · 누적 12명'],
-        ['2023.01~02', '시그마수학과학학원 수학 클리닉 선생님', '학생별 취약 단원 진단 및 보완 수업'],
-        ['2023.07~08', '염광고등학교 수학교육봉사 60시간', '고등학교 수학 수업 보조 및 학습 지도']
-      ]
-    },
-    {
-      year: '2026', label: '이투스북 검토 완료', x: 250, y: 212, yearDy: -31, labelDy: 38,
-      title: '이투스북 연간검토단 2026 · 교재 검토 완료',
-      desc: '중학 수학 1-1과 미적분 I 도서의 연구·문항 검토를 마쳤습니다.',
-      items: [
-        ['2026', '이투스북 연간검토단 2026 · 교재 검토 완료', '중학 수학 1-1 · 미적분 I 도서 연구·문항 검토']
-      ],
-      img: 'assets/etoos-cert.jpg', imgAlt: '2026년 이투스북 연간검토단 위촉장과 검토 도서', cap: '2026 이투스북 연간검토단 위촉장 · 검토 도서'
-    },
-    {
-      year: '2027', label: '연간검토단 위촉', x: 470, y: 336, yearDy: -31, labelDy: 40,
-      title: '이투스북 연간검토단 2027 · 위촉',
-      desc: '2027년 연간검토단에 다시 위촉되었습니다. 2027년 활동은 예정 단계로, 아직 활동 내역은 없습니다.',
-      items: [
-        ['2027', '이투스북 연간검토단 2027 · 위촉', '2027년 활동 예정 · 아직 활동 내역은 없습니다']
-      ],
-      img: 'assets/etoos-cert.jpg', imgAlt: '이투스북 연간검토단 위촉장과 검토 도서', cap: '이투스북 연간검토단 위촉장 · 검토 도서'
-    }
+    { year: '2023.03', label: '상명대 입학·과 수석', x: 200, y: 88, yearDy: -42, labelDy: 40, title: '상명대학교 사범대학 수학교육과 입학 · 과 수석' },
+    { year: '2023.08', label: 'AIEDAP 워크숍', x: 425, y: 88, yearDy: -42, labelDy: 40, title: '수학 예비교원 데이터 과학 & 머신러닝 워크숍' },
+    { year: '2023 ~ 현재', label: '과외 12명 · 봉사 60h', x: 505, y: 212, yearDy: -31, labelDy: 38, title: '과외 누적 12명 · 염광고 교육봉사 60시간' },
+    { year: '2026', label: '이투스북 검토 완료', x: 250, y: 212, yearDy: -31, labelDy: 38, title: '이투스북 연간검토단 2026 · 교재 검토 완료' },
+    { year: '2027', label: '연간검토단 위촉', x: 470, y: 336, yearDy: -31, labelDy: 40, title: '이투스북 연간검토단 2027 · 위촉' }
   ];
   let roadBuilt = false, roadNodes = [], roadIndex = 0, roadTimers = [];
   let roadPath = null, roadPathLen = 0, roadWalker = null, roadLen = [];
@@ -511,7 +413,6 @@
       g.classList.toggle('is-active', k === i);
       g.setAttribute('aria-pressed', k === i ? 'true' : 'false');
     });
-    renderRoadDetail(i, animate);
   }
 
   // 노드 직접 클릭: 자동 이동을 멈추고 해당 노드로 즉시 점프해 고정
@@ -574,25 +475,6 @@
     roadTour.raf = requestAnimationFrame(frame);
   }
 
-  function renderRoadDetail(i, animate) {
-    const box = $('#roadDetail');
-    const d = ROAD[i];
-    if (!box || !d) return;
-    box.innerHTML =
-      '<div class="rm-head"><span class="rm-step">STEP 0' + (i + 1) + ' / 0' + ROAD.length + '</span><span class="rm-period">' + d.year + '</span></div>' +
-      '<h4 class="rm-title">' + d.title + '</h4>' +
-      '<p class="rm-desc">' + d.desc + '</p>' +
-      '<ul class="rm-items">' + d.items.map(function (it) {
-        return '<li><span class="rm-when">' + it[0] + '</span><div class="rm-body"><b>' + it[1] + '</b><span>' + it[2] + '</span></div></li>';
-      }).join('') + '</ul>' +
-      (d.img ? '<figure class="rm-figure"><img src="' + d.img + '" alt="' + d.imgAlt + '" loading="lazy"><figcaption>' + d.cap + '</figcaption></figure>' : '');
-    if (animate && !reduceMotion()) {
-      box.classList.remove('is-swap');
-      void box.offsetWidth;
-      box.classList.add('is-swap');
-    }
-  }
-
   function playRoad() {
     if (!roadBuilt) buildRoad();
     if (!roadNodes.length) return;
@@ -628,14 +510,14 @@
       if (n > 0) {
         let msg = '';
         if (n === 1) {
-          msg = '큰 틀은 잡혀 있는 편이에요. 특정 단원이나 학습 흐름만 <b>15분 무료 진단</b>으로 가볍게 점검해 보셔도 충분합니다.';
+          msg = '약한 단원만 <b>무료 15분 진단</b>으로 가볍게 점검해 보세요.';
         } else if (n === 2) {
-          msg = '혼자 공부할 때 막히는 지점과 매일 관리가 함께 필요한 시기예요. 무료 학습 진단을 통해 현재 단계에 맞는 커리큘럼을 먼저 확인해 보세요.';
+          msg = '막히는 지점과 매일 관리가 함께 필요해요. <b>무료 15분 진단</b>으로 순서를 확인해 보세요.';
         } else {
-          msg = '여러 항목이 겹쳐 있다면 지금은 기초부터 순서를 다시 잡는 게 먼저일 수 있어요. 무료 15분 진단으로 약점 단원과 학습 습관을 함께 점검해 보세요.';
+          msg = '기초부터 순서를 다시 잡는 게 먼저예요. <b>무료 15분 진단</b>으로 함께 점검해 보세요.';
         }
         fb.innerHTML = msg +
-          '<small>무료 15분 학습 진단 · 오른쪽 아래 💬 상담 문의 버튼으로 편하게 남겨 주세요.</small>';
+          '<small>오른쪽 아래 💬 상담 문의로 신청</small>';
         fb.hidden = false;
         if (!reduceMotion()) {
           fb.classList.remove('is-swap');
@@ -835,8 +717,11 @@
     }
 
     if (key === 'overview') {
-      buildRegions();
       setTimeout(playDash, 60);
+    }
+    if (key === 'cases') {
+      buildRegions();
+      requestAnimationFrame(function () { if (mapSvg && mapVB) scaleMapPins(mapVB[2]); });
     }
     if (key === 'method') {
       buildLoop();
@@ -1098,6 +983,20 @@
     });
   }
 
+  /* ================= 위촉장 라이트박스 ================= */
+  function initCertModal() {
+    const btn = $('#roadCertBtn');
+    const modal = $('#certModal');
+    if (!btn || !modal) return;
+    btn.addEventListener('click', function () { modal.hidden = false; });
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal || (e.target.closest && e.target.closest('.cert-modal-close'))) modal.hidden = true;
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.hidden) modal.hidden = true;
+    });
+  }
+
   /* ================= 초기화 ================= */
   document.addEventListener('DOMContentLoaded', function () {
     buildRoad();
@@ -1107,5 +1006,6 @@
     initModal();
     initTemplate();
     initScrollHint();
+    initCertModal();
   });
 })();

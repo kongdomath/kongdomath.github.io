@@ -1308,3 +1308,178 @@ ul,ol{padding:0;list-style:none}
 @media (prefers-reduced-motion:reduce){
   .scroll-hint i{animation:none !important}
 }
+
+
+/* ================= 5차 개편 (2026-12-18f) ================= */
+
+/* 탭 라벨: '선생님 소개' 가 모바일 5분할에서 잘리지 않게 */
+@media (max-width:760px){
+  .tab{padding:8px 0 7px;font-size:9.8px;letter-spacing:-.02em}
+  .tab .tab-txt{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media (max-width:360px){
+  .tab{padding:6px 0;font-size:9.2px}
+}
+
+/* ---------- 콩도쌤이 걸어온 길: 상세 박스 없이 모션 하이라이트 ---------- */
+.road-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.road-cert-btn{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:#1B4232;background:#FFFDF8;border:1px solid #CFDDD1;border-radius:999px;padding:4px 10px;line-height:1.25;transition:background .2s,border-color .2s,transform .2s var(--ease)}
+.road-cert-btn:hover{background:#F6F9F5;border-color:#9DBFA9;transform:translateY(-1px)}
+.road-wrap{padding:4px 12px 8px}
+.road-svg{overflow:visible}
+.road-node-dot,.road-node-year,.road-node-label,.road-node-halo{transform-box:fill-box;transform-origin:center}
+.road-node-dot{transition:transform .34s var(--ease),fill .3s,stroke .3s}
+.road-node-year{transition:transform .34s var(--ease),fill .3s}
+.road-node-label{transition:transform .34s var(--ease),fill .25s}
+.road-node-year{font-size:17px}
+.road-node-label{font-size:21px}
+.road-node.is-active .road-node-dot{transform:scale(1.3)}
+.road-node.is-active .road-node-year{transform:scale(1.12);fill:#143E2E}
+.road-node.is-active .road-node-label{transform:scale(1.16);fill:#143E2E}
+.road-node.is-lit:not(.is-active) .road-node-label{fill:#1B5440}
+.road-node.is-active .road-node-halo{opacity:.7}
+
+/* 위촉장 라이트박스 */
+.cert-modal{position:fixed;inset:0;z-index:150;background:rgba(22,27,22,.64);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.cert-modal figure{margin:0;background:#FFFDF8;border-radius:18px;padding:12px 12px 10px;max-width:min(420px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.36)}
+.cert-modal img{max-height:74vh;max-width:100%;width:auto;margin:0 auto;border-radius:10px;display:block;border:1px solid #F0ECE3}
+.cert-modal figcaption{margin-top:8px;text-align:center;font-size:11px;font-weight:700;color:#38413D}
+.cert-modal-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.94);color:#1F2A24;font-size:14px;font-weight:800;display:grid;place-items:center}
+
+/* ---------- 지도 (지도 사례 탭) : 서울 중심 전체 보기 · 법정동 경계 ---------- */
+.region-block .map-card{max-width:680px;margin:0 auto}
+.dong-layer{opacity:0;transition:opacity .3s ease;pointer-events:none}
+.region-map.is-zoomed .dong-layer{opacity:1}
+.dong-region{opacity:0;transition:opacity .3s ease}
+.region-map.is-zoomed .dong-region.is-on{opacity:1}
+.region-map .dong{fill:rgba(255,253,248,.14);stroke:#1F5A43;stroke-opacity:.34;stroke-width:1px;vector-effect:non-scaling-stroke;stroke-dasharray:3 3.2;stroke-linejoin:round;pointer-events:none}
+.region-map .dong-name{font-weight:700;fill:#1F5A43;opacity:.5;text-anchor:middle;paint-order:stroke;stroke:rgba(255,253,248,.7);stroke-linejoin:round;letter-spacing:-.02em;pointer-events:none}
+.lg-line{display:inline-block;width:12px;height:0;border-top:1.5px dashed #1F5A43;opacity:.55;transform:translateY(-2px)}
+
+/* ---------- 지도 사례: 12명 카드 + 지도 필터 ---------- */
+.stu-head{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin:26px 0 10px}
+.stu-head .section-title{margin:0}
+.stu-filter{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.stu-filter-chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:#1B4232;background:#E7EFE6;border:1px solid #CFDDD1;border-radius:999px;padding:4px 11px;line-height:1.3;letter-spacing:-.01em}
+.stu-filter-reset{font-size:11px;font-weight:800;color:#143E2E;background:#FFFDF8;border:1px solid #CFDDD1;border-radius:999px;padding:4px 10px;line-height:1.3}
+.stu-filter-reset:hover{background:#F6F9F5;border-color:#9DBFA9}
+.stu-lv{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;line-height:1.4;letter-spacing:.02em}
+.stu-lv.lv-elem{background:#FBF1D9;color:#8A5A12}
+.stu-lv.lv-mid{background:#E7EFE6;color:#1F5A43}
+.stu-lv.lv-high{background:#1F5A43;color:#fff}
+.stu-lv.lv-vol{background:#FCF1DE;color:#9A6A1E}
+.stu-feat{margin-left:auto;font-size:10px;font-weight:800;color:#8A5A12;background:#FBF1D9;border:1px solid #EEDDB7;border-radius:999px;padding:2px 8px;line-height:1.35}
+.stu-card.is-feature{border-color:#DDCBA6;background:linear-gradient(165deg,#FFFDF8,#FAF5E9)}
+.stu-card.is-vol{background:#FCF5E8;border-color:#EBD6AE}
+.stu-card.is-vol h4 strong{color:#7A4A10}
+.stu-card.is-vol h4 span{color:#8A5A12}
+.stu-card.is-vol .stu-meta{color:#77561F}
+.stu-card.is-vol .stu-story{color:#6B5736}
+.stu-card.is-vol .stu-period{background:#F6E7C8;color:#7A4A10}
+
+/* ---------- 수업 안내: 글씨 다이어트 + 시각화 ---------- */
+.diag-fig{display:flex;align-items:baseline;gap:4px;color:#62430F;margin:4px 0 6px}
+.diag-fig b{font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.diag-fig span{font-size:17px;font-weight:800}
+.diag-fig em{font-style:normal;align-self:center;margin-left:6px;font-size:11px;font-weight:800;color:#fff;background:#1F5A43;border-radius:999px;padding:3px 9px;line-height:1.3}
+.diag-spot .diag-points{flex-direction:row;flex-wrap:wrap;gap:5px}
+.diag-spot .diag-points li{padding:5px 10px 5px 24px;background:#FFFDF8;border:1px solid #E6DAC8;border-radius:999px;font-size:11px;font-weight:700;color:#4C4333;line-height:1.35;white-space:nowrap}
+.diag-spot .diag-points li::before{left:10px}
+.diag-spot .diag-hint{margin-top:auto}
+
+.cm-price{grid-template-columns:auto auto;gap:2px 12px;padding:10px 14px}
+.cm-price span{font-size:11px;font-weight:700;color:#4B544C;align-self:center}
+.cm-price strong{font-size:22px;font-weight:800;color:#143E2E;letter-spacing:-.03em}
+
+/* WHY DAILY: 선택 카드가 아닌 비교 인포그래픽 (요일 체크 모션) */
+.density-grid{gap:10px}
+.density-col{border-radius:14px;padding:12px 12px 11px;cursor:default}
+.density-col:not(.is-ours){border:1px dashed #D7CEBB;background:#FBF8F1;box-shadow:none}
+.density-col.is-ours{border:2px solid #1F5A43;background:#FFFDF8;box-shadow:0 8px 18px rgba(31,90,67,.14)}
+.week-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:8px 0 8px}
+.wd{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.wd i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-style:normal;font-size:11px;font-weight:800;line-height:1}
+.is-once .wd i{background:#F1ECE1;color:#B9AD94;font-size:10px}
+.is-once .wd.is-hit i{background:#D07A1E;box-shadow:0 0 0 3px rgba(208,122,30,.2)}
+.is-daily .wd i{background:#1F5A43;color:#fff;opacity:.18;transform:scale(.78)}
+.panel.is-active .is-daily .wd i{animation:dayPop .42s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(.5s + var(--d)*.11s)}
+@keyframes dayPop{0%{opacity:.18;transform:scale(.7)}60%{opacity:1;transform:scale(1.2)}100%{opacity:1;transform:scale(1)}}
+.wd b{font-size:9.5px;font-weight:700;color:#8A8C7F;line-height:1}
+.is-daily .wd b{color:#1F5A43}
+.density-col p{font-size:11.5px;font-weight:700;color:#2B3630;line-height:1.45;margin-top:2px}
+.density-col.is-ours p{color:#143E2E}
+
+/* 잘 맞는 학생 / 안 맞는 학생: 아이콘 + 짧은 키워드 + 순차 체크 모션 */
+#panel-guide .fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;padding:0;border:0;background:none;border-radius:0}
+#panel-guide .fit{border-radius:18px;padding:16px 15px 14px}
+#panel-guide .fit-good{background:#F3F8F1;border:1px solid #CFE3D3}
+#panel-guide .fit-bad{background:#FBF5EF;border:1px solid #EBD9CB}
+#panel-guide .fit h3{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;margin-bottom:10px;color:#1F332A}
+.fit-mark{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:11.5px;font-weight:800;flex:none}
+.fit-good .fit-mark{background:#1F5A43;color:#fff}
+.fit-bad .fit-mark{background:#B46B3A;color:#fff}
+#panel-guide .fit ul{gap:6px}
+#panel-guide .fit li{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.86);border:1px solid rgba(31,90,67,.10);font-size:12.5px;font-weight:700;color:#1F332A;line-height:1.4}
+#panel-guide .fit-bad li{border-color:rgba(180,107,58,.16);color:#4A3A2E}
+#panel-guide .fit li::before{content:"✓";position:static;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#1F5A43;color:#fff;font-size:10px;font-weight:800;flex:none;transform:none}
+#panel-guide .fit-bad li::before{content:"✕";background:#B46B3A}
+.panel.is-active .fit li{animation:fitIn .5s var(--ease) both;animation-delay:calc(.2s + var(--i,0)*.09s)}
+@keyframes fitIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.panel.is-active .fit h3 .fit-mark{animation:markPop .45s cubic-bezier(.34,1.56,.64,1) both;animation-delay:.1s}
+@keyframes markPop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+
+@media (max-width:760px){
+  .road-wrap{padding:4px 8px 8px}
+  .road-node-year{font-size:17px}
+  .road-node-label{font-size:21px}
+  .road-cert-btn{font-size:10px;padding:3px 8px}
+  .stu-head{margin:20px 0 8px}
+  .stu-filter-chip{font-size:10.5px;padding:3px 9px}
+  .stu-filter-reset{font-size:10px;padding:3px 9px}
+  .stu-lv{font-size:9.5px;padding:2px 7px}
+  .stu-feat{font-size:9.5px;padding:2px 7px}
+  .diag-fig b{font-size:38px}
+  .diag-fig span{font-size:15px}
+  .cm-price{grid-template-columns:auto auto;width:100%;padding:8px 10px;gap:2px 10px}
+  .cm-price strong{font-size:19px}
+  .week-row{gap:3px}
+  .wd i{width:20px;height:20px;font-size:10px}
+  .wd b{font-size:8.5px}
+  .density-col{padding:10px 9px 9px}
+  .density-col p{font-size:10.5px}
+  #panel-guide .fit-grid{grid-template-columns:1fr;gap:10px;margin-top:22px;padding:0}
+  #panel-guide .fit{padding:13px 12px 12px;border-radius:16px}
+  #panel-guide .fit h3{font-size:13px;margin-bottom:8px}
+  #panel-guide .fit li{font-size:11.5px;padding:8px 9px;gap:7px;border-radius:10px}
+  #panel-guide .fit li::before{width:16px;height:16px;font-size:9px}
+}
+@media (prefers-reduced-motion:reduce){
+  .is-daily .wd i{opacity:1 !important;transform:none !important}
+  .fit li,.fit-mark{opacity:1 !important;transform:none !important;animation:none !important}
+}
+
+/* ================= 5차 개편 (2026-12-18g) — 지도 구역 버튼 · 대표 사례 카드 ================= */
+
+/* 지도 구역 선택 버튼: 손가락으로 누르기 편하게 3열×2행 · 활성은 흰 글씨 */
+.map-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px 0 4px}
+.map-dist-chip{display:flex;align-items:center;justify-content:center;width:100%;min-height:40px;padding:8px 10px;border-radius:12px;font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1.2;background:#FFFDF8;border:1px solid #D9DFD3;color:#3B4641;transition:background .2s,border-color .2s,color .2s,box-shadow .2s}
+.map-dist-chip:hover{background:#F6F9F5;border-color:#9DBFA9;color:#143E2E}
+.map-dist-chip.is-active,
+.map-dist-chip.is-active:hover,
+.map-dist-chip.is-active:focus-visible{background:#1F5A43;border-color:#1F5A43;color:#FFFFFF;box-shadow:0 6px 14px rgba(31,90,67,.28)}
+
+/* 대표 사례(김OO·이OO)는 2칸을 꽉 채우는 상세 카드 */
+.stu-card.is-rich{grid-column:1/-1;padding:16px 18px 18px;gap:6px}
+.rich-grid{display:grid;grid-template-columns:236px minmax(0,1fr);gap:20px;align-items:start;margin-top:4px}
+.stu-card.is-rich .case-person{margin-top:10px}
+.stu-card.is-rich .case-person h3{margin-top:4px}
+.stu-card.is-rich .case-body{min-width:0}
+
+@media (max-width:760px){
+  .map-chips{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px 0 3px}
+  .map-dist-chip{min-height:42px;padding:7px 4px;border-radius:11px;font-size:12px}
+  .stu-card.is-rich{padding:13px 12px 14px}
+  .rich-grid{grid-template-columns:1fr;gap:12px}
+  .stu-card.is-rich .case-media img{aspect-ratio:16/10;max-height:230px;border-radius:12px}
+  .stu-card.is-rich .case-person h3{font-size:17px}
+}
