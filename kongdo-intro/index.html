@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="개념을 아는 수학에서, 시험에서 풀어내는 수학으로. 상명대 수학교육과 수석 홍도현(콩도쌤)의 중고등 수학 1:1 과외.">
 <meta name="twitter:image" content="https://kongdomath.github.io/kongdo-intro/assets/og-card.png">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="styles.css?v=20261219b">
+<link rel="stylesheet" href="styles.css?v=20261219c">
 </head>
 <body>
 
@@ -39,7 +39,7 @@
       </div>
     </div>
 
-    <p class="seat-badge" aria-label="모집 현황"><span class="seat-dot" aria-hidden="true"></span>신규 <b>수업 2자리</b> 남음</p>
+    <p class="seat-badge" aria-label="모집 현황"><span class="seat-dot" aria-hidden="true"></span><span class="seat-txt"><b>수업 2자리</b> 남음</span></p>
 
     <ul class="cred-chips" aria-label="주요 이력">
       <li>상명대 수학교육과 수석</li>
@@ -98,7 +98,6 @@
       ====================================================== -->
       <section id="panel-overview" class="panel card" role="tabpanel" aria-labelledby="tab-overview" data-panel="overview">
         <header class="panel-head">
-          <p class="kicker">ABOUT</p>
           <h2>선생님 소개</h2>
           <p class="lede">콩도쌤이 걸어온 길 · 핵심 지표 · 성적 궤적.</p>
         </header>
@@ -106,22 +105,40 @@
         <div class="dash" id="dash">
 
 
-          <!-- 2) 콩도쌤이 걸어온 길 (책을 차곡차곡 쌓는 모션) -->
+          <!-- 2) 콩도쌤이 걸어온 길 (수직 타임라인 드로잉 모션) -->
           <section class="road-section reveal" aria-labelledby="roadTitle">
             <div class="block-head">
               <h3 class="block-title" id="roadTitle">콩도쌤이 걸어온 길</h3>
               <div class="road-tools">
-                <span class="block-hint">한 칸씩 차곡차곡 쌓여 온 길</span>
+                <span class="block-hint">처음부터 지금까지 차근차근 이어 온 길</span>
               </div>
             </div>
             <div class="road-wrap">
-              <ol class="road-stack" aria-label="콩도쌤이 걸어온 길 — 아래에서 위로 차곡차곡 쌓인 순서">
-                <li class="rs-book" style="--d:.05s;--w:62%"><span class="rs-num">01</span><span class="rs-name">상명대학교 수학교육과</span></li>
-                <li class="rs-book" style="--d:.5s;--w:90%"><span class="rs-num">02</span><span class="rs-name">예비교원을 위한 AI디지털교과서 워크숍</span></li>
-                <li class="rs-book" style="--d:.95s;--w:100%"><span class="rs-num">03</span><span class="rs-name">수학예비교원을 위한 데이터과학 &amp; 머신러닝 워크숍</span></li>
-                <li class="rs-book" style="--d:1.4s;--w:70%"><span class="rs-num">04</span><span class="rs-name">염광고등학교 수학교육봉사</span></li>
-                <li class="rs-book" style="--d:1.85s;--w:80%"><span class="rs-num">05</span><span class="rs-name">이투스북 2026 연간검토단</span></li>
-                <li class="rs-book" style="--d:2.3s;--w:80%"><span class="rs-num">06</span><span class="rs-name">이투스북 2027 연간검토단</span><em class="rs-now">NOW</em></li>
+              <ol class="road-timeline" aria-label="콩도쌤이 걸어온 길 — 위에서 아래로 이어지는 경력 순서">
+                <li class="rt-item">
+                  <span class="rt-node" aria-hidden="true">01</span>
+                  <div class="rt-card"><span class="rt-name">상명대학교 수학교육과</span></div>
+                </li>
+                <li class="rt-item">
+                  <span class="rt-node" aria-hidden="true">02</span>
+                  <div class="rt-card"><span class="rt-name">예비교원을 위한 AI디지털교과서 워크숍</span></div>
+                </li>
+                <li class="rt-item">
+                  <span class="rt-node" aria-hidden="true">03</span>
+                  <div class="rt-card"><span class="rt-name">수학예비교원을 위한 데이터과학 &amp; 머신러닝 워크숍</span></div>
+                </li>
+                <li class="rt-item">
+                  <span class="rt-node" aria-hidden="true">04</span>
+                  <div class="rt-card"><span class="rt-name">염광고등학교 수학교육봉사</span></div>
+                </li>
+                <li class="rt-item">
+                  <span class="rt-node" aria-hidden="true">05</span>
+                  <div class="rt-card"><span class="rt-name">이투스북 2026 연간검토단</span></div>
+                </li>
+                <li class="rt-item">
+                  <span class="rt-node" aria-hidden="true">06</span>
+                  <div class="rt-card"><span class="rt-name">이투스북 2027 연간검토단</span><em class="rt-now">NOW</em></div>
+                </li>
               </ol>
             </div>
           </section>
@@ -157,7 +174,6 @@
           <!-- 성적 상승 궤적 (쌓이면 올라간다) -->
           <section class="growth-block reveal" aria-labelledby="growthTitle">
             <div class="growth-copy">
-              <p class="kicker">SCORE TRAJECTORY</p>
               <h3 class="growth-title" id="growthTitle">기초가 흔들려도,<br>순서를 잡으면 오릅니다.</h3>
               <p class="growth-desc">출발점은 달라도 순서는 같았습니다. <b>기초 진단 → 개념 구조화 → 오답 훈련 → 동형 모의고사</b>가 한 층씩 쌓이면 <b>성적 도약</b>까지. 12명 모두 올랐습니다.</p>
             </div>
@@ -229,7 +245,6 @@
       ====================================================== -->
       <section id="panel-method" class="panel card" role="tabpanel" aria-labelledby="tab-method" data-panel="method" hidden>
         <header class="panel-head">
-          <p class="kicker">LESSON METHOD</p>
           <h2>수업 방식</h2>
           <p class="lede">개념을 ‘아는’ 데서 끝내지 않고, 시험장에서 풀어낼 때까지 — 다섯 단계 순환 시스템.</p>
         </header>
@@ -370,7 +385,6 @@
       ====================================================== -->
       <section id="panel-videos" class="panel card" role="tabpanel" aria-labelledby="tab-videos" data-panel="videos" hidden>
         <header class="panel-head">
-          <p class="kicker">LESSON VIDEOS</p>
           <h2>수업 영상</h2>
           <p class="lede">판서로 풀어낸 콩도쌤의 개념 강의와 대표 문제풀이 — 유튜브 <strong>@kongdomath</strong> 채널의 영상을 바로 볼 수 있습니다.</p>
         </header>
@@ -465,7 +479,6 @@
       ====================================================== -->
       <section id="panel-cases" class="panel card" role="tabpanel" aria-labelledby="tab-cases" data-panel="cases" hidden>
         <header class="panel-head">
-          <p class="kicker">CASES &amp; STORIES</p>
           <h2>수업 사례</h2>
           <p class="lede">지도에서 구역이나 학교를 누르면 그 지역 학생 카드가 열립니다. 전체 보기에서는 수업 지역 지도만 보여 드립니다.</p>
         </header>
@@ -1030,7 +1043,6 @@
       ====================================================== -->
       <section id="panel-guide" class="panel card" role="tabpanel" aria-labelledby="tab-guide" data-panel="guide" hidden>
         <header class="panel-head">
-          <p class="kicker">GUIDE &amp; CONTACT</p>
           <h2>수업 안내</h2>
           <p class="lede">가격 · 진단 · 코스를 한눈에.</p>
         </header>
@@ -1038,7 +1050,6 @@
         <!-- 체크리스트 & 무료 1:1 학습 진단 -->
         <div class="convert-grid reveal">
           <section class="chk-block" aria-labelledby="chkTitle">
-            <p class="kicker">CHECKLIST</p>
             <h3 class="convert-title" id="chkTitle">우리 아이, 이런 부분이 있나요?</h3>
             <p class="convert-desc">눌러서 체크해 보세요</p>
             <ul class="chk-list">
@@ -1051,13 +1062,11 @@
           </section>
 
           <aside class="diag-spot" aria-labelledby="diagTitleGuide">
-            <p class="kicker">FREE 1:1 DIAGNOSIS</p>
-            <div class="diag-fig" aria-hidden="true"><b>1:1</b><span>진단</span><em>무료</em></div>
             <h3 class="convert-title" id="diagTitleGuide">무료 1:1 학습 진단 &amp; 커리큘럼 상담</h3>
             <ul class="diag-points">
-              <li><b>무료</b> 문자·전화 상담</li>
-              <li><b>1:1</b> 약점 진단</li>
-              <li><b>맞춤</b> 커리큘럼</li>
+              <li>1:1 맞춤 진단</li>
+              <li>비용 무료</li>
+              <li>부담 없는 상담</li>
             </ul>
             <p class="diag-hint">💬 오른쪽 아래 <b>상담 문의</b>로 신청</p>
           </aside>
@@ -1089,7 +1098,6 @@
           </article>
 
           <div class="density-band">
-            <p class="density-kicker">WHY DAILY</p>
             <h4 class="density-title">주 1회 과외 vs <em>매일 1:1 관리</em></h4>
             <div class="density-grid" role="img" aria-label="주 1회 과외는 일주일에 한 번만, 데일리 밀착 관리는 월요일부터 일요일까지 매일 관리합니다">
               <div class="density-col">
@@ -1125,7 +1133,7 @@
         <!-- 잘 맞는 학생 -->
         <div class="fit-grid reveal">
           <div class="fit fit-good">
-            <h3><span class="fit-mark" aria-hidden="true">✓</span> 잘 맞는 학생</h3>
+            <h3>잘 맞는 학생</h3>
             <ul>
               <li style="--i:0">기초부터 순서대로 잡고 싶은 학생</li>
               <li style="--i:1">매일 숙제·오답 관리를 원하는 학생</li>
@@ -1135,7 +1143,7 @@
             </ul>
           </div>
           <div class="fit fit-bad">
-            <h3><span class="fit-mark" aria-hidden="true">✕</span> 안 맞는 학생</h3>
+            <h3>안 맞는 학생</h3>
             <ul>
               <li style="--i:0">숙제·복습 없이 수업만 듣길 원하는 학생</li>
               <li style="--i:1">개념 이해 없이 문제만 기계적으로 푸는 학생</li>
@@ -1198,7 +1206,6 @@
     <button type="button" class="modal-close" id="modalClose" aria-label="닫기">✕</button>
 
     <div class="modal-head">
-      <p class="kicker">LESSON INQUIRY</p>
       <h2 id="inquiryTitle">상담 문의</h2>
       <p>아래 내용을 적어 주시면 도현 선생님께 바로 접수됩니다. 확인 후 남겨 주신 연락처로 연락드릴게요.</p>
     </div>
@@ -1281,6 +1288,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261219b"></script>
+<script src="app.js?v=20261219c"></script>
 </body>
 </html>

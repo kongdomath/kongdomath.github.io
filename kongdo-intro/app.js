@@ -409,10 +409,27 @@
     });
   }
 
-  /* ================= 탭1 · 콩도쌤이 걸어온 길 (책 쌓기 모션) ================= */
+  /* ================= 탭1 · 콩도쌤이 걸어온 길 (수직 타임라인 드로잉 모션) ================= */
+  const ROAD_LINE_MS = 1150;
   function playRoad() {
     const sec = $('.road-section');
     if (!sec) return;
+    const tl = $('.road-timeline', sec);
+    const items = $$('.rt-item', sec);
+    const reduce = reduceMotion();
+    if (tl && items.length) {
+      const tr = tl.getBoundingClientRect();
+      const inset = parseFloat(getComputedStyle(tl).getPropertyValue('--rt-inset')) || 0;
+      const span = tr.height - inset * 2;
+      items.forEach(function (li, i) {
+        const r = li.getBoundingClientRect();
+        const cy = r.top + r.height / 2;
+        const frac = span > 0
+          ? Math.min(1, Math.max(0, (cy - tr.top - inset) / span))
+          : (items.length > 1 ? i / (items.length - 1) : 0);
+        li.style.setProperty('--d', (reduce ? 0 : (frac * ROAD_LINE_MS / 1000)).toFixed(3) + 's');
+      });
+    }
     sec.classList.remove('is-play');
     void sec.offsetWidth;
     sec.classList.add('is-play');
