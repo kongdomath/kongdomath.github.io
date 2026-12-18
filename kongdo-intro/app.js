@@ -17,7 +17,8 @@
         { school: '경기기계공업고', period: '23.1 ~ 25.7', note: '공릉역 인근 · 예비고1~고3 · 내신 3년 연속 1등급·전교 1등' },
         { school: '불암중', period: '25.12 ~ 현재', note: '중계동 은행사거리 · 청원초6→불암중1 · 개념노트·오답 루틴' },
         { school: '한천중', period: '24.8 ~ 24.9', note: '공릉동 · 중3' },
-        { school: '선덕고 (예비)', period: '24.1', note: '하계동 · 예비고1' }
+        { school: '선덕고 (예비)', period: '24.1', note: '하계동 · 예비고1' },
+        { school: '염광고등학교', period: '2023.07 ~ 08', note: '월계동 · 수학교육봉사 60시간 (수업 보조·학습 지도)', vol: true }
       ]
     },
     {
@@ -136,7 +137,7 @@
       '<div class="rd-head"><strong>' + r.name + (r.volunteer ? '<em>교육봉사</em>' : '<em>' + r.count + '명</em>') + '</strong><span>' + headRight + '</span></div>' +
       '<ul class="rd-list">' +
         r.detail.map(function (d) {
-          return '<li' + (r.volunteer ? ' class="vol"' : '') + '>' +
+          return '<li' + ((r.volunteer || d.vol) ? ' class="vol"' : '') + '>' +
             '<div class="rd-top"><b>' + d.school + '</b><span>' + d.period + '</span></div>' +
             '<p>' + d.note + '</p>' +
           '</li>';
@@ -371,6 +372,16 @@
         p.classList.remove('is-active');
       }
     });
+
+    const tabsBox = $('.tabs');
+    const activeTab = $('.tab.is-active');
+    if (tabsBox && activeTab && tabsBox.scrollWidth > tabsBox.clientWidth) {
+      const tr = activeTab.getBoundingClientRect();
+      const br = tabsBox.getBoundingClientRect();
+      if (tr.left < br.left || tr.right > br.right + 1) {
+        tabsBox.scrollLeft += (tr.left - br.left) - (br.width - tr.width) / 2;
+      }
+    }
 
     if (key === 'overview') {
       buildRegions();

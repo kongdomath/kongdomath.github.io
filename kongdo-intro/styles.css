@@ -128,7 +128,7 @@ ul,ol{padding:0;list-style:none}
 @keyframes starPop{to{opacity:1;transform:scale(1)}}
 
 /* 지역 지도 + 분포 */
-.region-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:14px;align-items:start}
+.region-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px;align-items:start}
 .map-card{background:linear-gradient(180deg,#f8fbff,#edf4fe);border:1px solid #dfeafb;border-radius:18px;padding:10px 12px 8px;min-width:0}
 .map-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
 .map-chip{font-size:10px;font-weight:800;color:var(--blue-dark);background:#e6f0ff;border-radius:999px;padding:3px 9px;letter-spacing:.02em}
@@ -140,7 +140,7 @@ ul,ol{padding:0;list-style:none}
 .region-map .m-hi{fill:#bdd3f4}
 .region-map .m-hi.is-selected{fill:#7ba7ee}
 .region-map .m-hi.is-vol{fill:#c4e5d6}
-.map-labels text{fill:#8d9caf;font-size:15px;font-weight:800;letter-spacing:.18em;pointer-events:none}
+.map-labels text{fill:#8d9caf;font-size:19px;font-weight:800;letter-spacing:.18em;pointer-events:none}
 .region-map .ml.gyeonggi{letter-spacing:.22em;fill:#9aa8ba}
 .map-pin{cursor:pointer;outline:none}
 .pin-pulse{fill:none;stroke:var(--blue);stroke-width:2;opacity:.55;transform-box:fill-box;transform-origin:center;animation:pinPulse 2.4s ease-out infinite}
@@ -150,12 +150,12 @@ ul,ol{padding:0;list-style:none}
 @keyframes pinPulse{0%{transform:scale(.6);opacity:.6}70%{transform:scale(2.5);opacity:0}100%{transform:scale(2.5);opacity:0}}
 .map-pin:hover .pin-dot,.map-pin.is-active .pin-dot{fill:#0f3fb0}
 .map-pin.is-active .pin-pulse{stroke:#0f3fb0}
-.pin-label{font-size:14px;font-weight:800;fill:#1e293b;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;letter-spacing:-.02em}
+.pin-label{font-size:18px;font-weight:800;fill:#1e293b;paint-order:stroke;stroke:#fff;stroke-width:4.6px;stroke-linejoin:round;letter-spacing:-.02em}
 .pin-label.end{text-anchor:end}
-.pin-label.volunteer{fill:#0b7a56;font-size:12.5px}
-.pin-schools{font-size:10.5px;font-weight:700;fill:#41556e;paint-order:stroke;stroke:#fff;stroke-width:3.4px;stroke-linejoin:round;letter-spacing:-.02em}
+.pin-label.volunteer{fill:#0b7a56;font-size:14px}
+.pin-schools{font-size:15px;font-weight:700;fill:#41556e;paint-order:stroke;stroke:#fff;stroke-width:4.2px;stroke-linejoin:round;letter-spacing:-.02em}
 .pin-schools.end{text-anchor:end}
-.pin-schools.volunteer{fill:#0b7a56}
+.pin-schools.volunteer{fill:#0b7a56;font-size:12.5px}
 .map-pin.is-active .pin-label{fill:#0f3fb0}
 .map-pin.is-volunteer .pin-dot{fill:#0ea574;stroke:#fff}
 .map-pin.is-volunteer .pin-pulse{stroke:#0ea574}
@@ -177,7 +177,7 @@ ul,ol{padding:0;list-style:none}
 .rg-info{min-width:0;display:block}
 .rg-name{font-size:13px;font-weight:800;color:var(--ink);line-height:1.3;display:block}
 .rg-name small{font-size:10px;font-weight:600;color:#7c8ba0;margin-left:3px}
-.rg-schools{display:block;font-size:9.5px;font-weight:600;color:#7e8da2;line-height:1.35;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rg-schools{display:block;font-size:9.5px;font-weight:600;color:#7e8da2;line-height:1.4;margin-top:2px;white-space:normal;word-break:keep-all}
 .rg-bar{height:9px;border-radius:999px;background:#e6eef9;overflow:hidden;display:block}
 .rg-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#7fb2ff,#2563eb);transition:width 1.05s var(--ease);transition-delay:var(--d,0s)}
 .dash.is-play .rg-bar i{width:var(--w)}
@@ -518,6 +518,7 @@ ul,ol{padding:0;list-style:none}
   .hist-quote{flex:1 1 100%}
   .loop-wrap{grid-template-columns:1fr;gap:12px}
   #loopSvg{max-width:380px}
+  .region-grid{grid-template-columns:1fr;gap:12px}
   .loop-bubble::before{display:none}
   .dash-top{grid-template-columns:1fr}
   .hero-card{flex-direction:row;text-align:left;gap:18px;padding:16px 20px}
