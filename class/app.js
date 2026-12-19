@@ -497,7 +497,7 @@
           msg = '기초부터 순서를 다시 잡는 게 먼저예요. <b>무료 1:1 학습진단</b>으로 함께 점검해 보세요.';
         }
         fb.innerHTML = msg +
-          '<small>오른쪽 아래 💬 상담 문의로 신청</small>';
+          '<small>아래 시범수업 · 학습 상담 버튼으로 바로 신청해 보세요</small>';
         fb.hidden = false;
         if (!reduceMotion()) {
           fb.classList.remove('is-swap');
@@ -519,11 +519,11 @@
 
   /* ================= 탭2 · 5단계 순환 도식 ================= */
   const STEPS = [
-    { name: '이해', desc: '정의와 원리부터 설명합니다. 코넬식 개념노트와 ‘콩도쌤과 함께해요’ 질문으로 자기 말의 정리를 남깁니다.', tags: ['코넬식 개념노트', '콩도쌤과 함께해요', '자기 말로 정리'] },
-    { name: '연결', desc: '개념 → 조건 → 풀이. 정석 풀이를 기본으로, 상황에 따라 다른 풀이도 함께 봅니다.', tags: ['개념 → 조건 → 풀이', '정석 풀이', '상황별 풀이'] },
-    { name: '실전', desc: '학교별 동형 모의고사로 실제 시험과 같은 제한 시간, OMR 마킹, 서술형 답안까지 직접 연습합니다.', tags: ['동형 모의고사', 'OMR 마킹', '서술형 답안'] },
-    { name: '오답', desc: '틀린 문항은 정답 표시가 없는 백지 재시험지와 직접 만든 변형 문제로 다시 풉니다.', tags: ['백지 재시험지', '변형 문제', '20 → 5 → 1~2문항'] },
-    { name: '관리', desc: '네이버 밴드 1:1로 요일별 숙제·질문·보충 영상, 학교 수학 수행평가까지 함께 관리합니다.', tags: ['밴드 1:1', '요일별 숙제', '수행평가 관리'] }
+    { name: '이해', desc: '정의와 원리부터 설명합니다. 코넬식 개념노트와 ‘콩도쌤과 함께해요’ 질문으로 자기 말의 정리를 남깁니다.' },
+    { name: '연결', desc: '개념 → 조건 → 풀이. 정석 풀이를 기본으로, 상황에 따라 다른 풀이도 함께 봅니다.' },
+    { name: '실전', desc: '학교별 동형 모의고사로 실제 시험과 같은 제한 시간, OMR 마킹, 서술형 답안까지 직접 연습합니다.' },
+    { name: '오답', desc: '틀린 문항은 정답 표시가 없는 백지 재시험지와 직접 만든 변형 문제로 다시 풉니다.' },
+    { name: '관리', desc: '네이버 밴드 1:1로 요일별 숙제·질문·보충 영상, 학교 수학 수행평가까지 함께 관리합니다.' }
   ];
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const LOOP = { cx: 220, cy: 220, r: 132, nr: 40, delay: 4400, manualPause: 10000 };
@@ -765,10 +765,7 @@
       const key = TAB_KEYS.indexOf(ph) >= 0 ? ph : 'overview';
       const mi = $('#inquiryModal');
       if (mi && !mi.hidden) {
-        modalClosing = false;
-        mi.hidden = true;
-        mi.classList.remove('is-closing');
-        unlockBodyScroll();
+        hideInquiryModal();
       }
       showTab(key, false);
       scrollToInstant(0);
@@ -862,8 +859,10 @@
     const next = buildConcernAutofill();
     const cur = ta.value;
     if (cur.trim() === '' || cur === concernAutofill) {
+      const changed = ta.value !== next;
       ta.value = next;
       concernAutofill = next;
+      if (changed) saveInquiryDraft();
     }
   }
 
@@ -974,6 +973,22 @@
     const d = String(value || '').replace(/\D/g, '');
     return /^01[016789]\d{7,8}$/.test(d);
   }
+  function buildSmsHref(body) {
+    const isiOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    return 'sms:010-2948-1149' + (isiOS ? '&' : '?') + 'body=' + encodeURIComponent(body);
+  }
+  // 전송 실패 시 #formError 바로 아래에 '입력 내용 그대로 문자로 보내기' 링크를 띄운다(빈 값이면 숨김)
+  function setFormSmsFallback(body) {
+    const link = $('#formSmsFallback');
+    if (!link) return;
+    if (!body) {
+      link.hidden = true;
+      link.setAttribute('href', 'sms:010-2948-1149');
+      return;
+    }
+    link.setAttribute('href', buildSmsHref(body));
+    link.hidden = false;
+  }
 
   /* ================= 모달 공통: 모바일 스크롤 잠금 ================= */
   let modalLockCount = 0, lockedScrollY = 0;
@@ -1012,7 +1027,7 @@
       try { localStorage.removeItem(INQUIRY_DRAFT_KEY); } catch (e) {}
       return;
     }
-    const data = {};
+    const data = { concernAutofill: concernAutofill };
     Object.keys(INQUIRY_FIELDS).forEach(function (k) {
       const el = $(INQUIRY_FIELDS[k]);
       if (el) data[k] = el.value;
@@ -1027,19 +1042,54 @@
       const el = $(INQUIRY_FIELDS[k]);
       if (el && typeof data[k] === 'string') el.value = data[k];
     });
+    // 체크리스트가 자동으로 채운 문구였는지 함께 복원한다(기억하지 못하면 새로고침 뒤 체크를 해제해도 옛 문구가 남는다)
+    if (typeof data.concernAutofill === 'string') {
+      concernAutofill = data.concernAutofill;
+    } else if (typeof data.concern === 'string' && data.concern.indexOf('[아이 고민 체크]') === 0) {
+      // 이전 버전에서 저장된 임시저장에는 자동완성 표시가 없으니 문구 패턴으로 판별한다
+      concernAutofill = data.concern;
+    }
   }
   function clearInquiryDraft() {
     try { localStorage.removeItem(INQUIRY_DRAFT_KEY); } catch (e) {}
   }
 
   let modalClosing = false;
+  let closeTimer = null;
+  let inquiryLocked = false;
+
+  // 닫힘 애니메이션(250ms) 도중 탭 전환·뒤로가기·모달 재오픈이 겹쳐도 상태가 꼬이지 않게 한 곳에서 정리한다
+  function cancelModalClose() {
+    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+    modalClosing = false;
+    const m = $('#inquiryModal');
+    if (m) m.classList.remove('is-closing');
+  }
+  function releaseInquiryLock() {
+    if (!inquiryLocked) return;
+    inquiryLocked = false;
+    unlockBodyScroll();
+  }
+  function hideInquiryModal() {
+    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+    modalClosing = false;
+    const m = $('#inquiryModal');
+    if (!m) return;
+    m.hidden = true;
+    m.classList.remove('is-closing');
+    releaseInquiryLock();
+  }
+
   function openModal(type, opts) {
     const m = $('#inquiryModal');
     if (!m) return;
+    // 닫힘 애니메이션 중이면 취소하고 그대로 이어서 연다(늦게 도착한 닫힘 타이머가 모달을 닫거나 잠금을 풀지 않도록)
+    cancelModalClose();
     const nextType = (type === 'trial' || type === 'consult') ? type : inquiryType;
     // 다시 열면 지난번 검증 오류·접수 완료 화면은 거두고 새 신청서로 연다(임시저장 입력값은 그대로)
     const prevErr = $('#formError');
     if (prevErr) prevErr.hidden = true;
+    setFormSmsFallback('');
     const result = $('#inquiryResult'), form = $('#inquiryForm');
     if (result) result.hidden = true;
     if (form) { form.hidden = false; form.dataset.submitted = ''; }
@@ -1048,10 +1098,11 @@
     syncConcernFromChecklist();
     const wasHidden = m.hidden;
     if (wasHidden) {
-      modalClosing = false;
-      m.classList.remove('is-closing');
       lastFocus = document.activeElement;
       m.hidden = false;
+    }
+    if (!inquiryLocked) {
+      inquiryLocked = true;
       lockBodyScroll();
     }
     if (!opts || opts.hash !== false) {
@@ -1067,10 +1118,11 @@
       try { history.replaceState({ tab: currentTab || 'guide' }, '', '#' + (currentTab || 'guide')); } catch (e) {}
     }
     const restore = function () {
+      closeTimer = null;
       modalClosing = false;
       m.hidden = true;
       m.classList.remove('is-closing');
-      unlockBodyScroll();
+      releaseInquiryLock();
       if (lastFocus && lastFocus.focus) {
         try { lastFocus.focus({ preventScroll: true }); } catch (e) { lastFocus.focus(); }
       }
@@ -1079,7 +1131,7 @@
     if (reduceMotion()) { restore(); return; }
     modalClosing = true;
     m.classList.add('is-closing');
-    setTimeout(restore, 250);
+    closeTimer = setTimeout(restore, 250);
   }
   // FAB: 모달을 바로 띄우지 않고 '수업 안내' 탭의 시범수업 · 학습 상담 구역으로 안내한다
   function goToLessonPick() {
@@ -1142,6 +1194,7 @@
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         if (form.dataset.sending === '1') return;
+        setFormSmsFallback('');
         const grade = $('#fGrade').value.trim();
         const school = $('#fSchool').value.trim();
         const region = $('#fRegion').value.trim();
@@ -1177,11 +1230,6 @@
           $('#fPhone').focus();
           return;
         }
-        if (navigator.onLine === false) {
-          error.textContent = '인터넷에 연결되어 있지 않아요. 연결을 확인한 뒤 다시 시도하시거나, 아래 전화·문자로 바로 문의해 주세요.';
-          error.hidden = false;
-          return;
-        }
         error.hidden = true;
         const typeLabel = inquiryType === 'trial' ? '1:1 시범수업' : '1:1 학습 상담';
         const referral = getReferral();
@@ -1199,6 +1247,12 @@
         ];
         if (referral) lines.push('- 유입 경로: ' + referral);
         const summary = lines.join('\n');
+        if (navigator.onLine === false) {
+          error.textContent = '인터넷에 연결되어 있지 않아요. 연결을 확인한 뒤 다시 시도하시거나, 아래 전화·문자로 바로 문의해 주세요.';
+          error.hidden = false;
+          setFormSmsFallback(summary);
+          return;
+        }
 
         // Google Forms 접수 (formResponse · no-cors)
         // 기존 폼 구조(질문 6개)와 알림 액션 호환을 위해 추가 항목은 고민/목표 항목에 함께 담는다
@@ -1216,8 +1270,13 @@
         payload.append(INQUIRY_FORM.entries.phone, phone);
 
         const btn = $('#submitBtn');
+        const idleLabel = btn ? btn.textContent : '';
         form.dataset.sending = '1';
-        if (btn) { btn.disabled = true; btn.textContent = '접수 중…'; }
+        if (btn) {
+          btn.disabled = true;
+          btn.setAttribute('aria-busy', 'true');
+          btn.textContent = '보내는 중...';
+        }
 
         // 8초 안에 응답이 없으면 실패로 안내한다(no-cors라 서버 오류는 구분할 수 없음)
         let timedOut = false;
@@ -1237,10 +1296,9 @@
         Promise.race([fetch(INQUIRY_FORM.endpoint, opts), timeoutPromise]).then(function () {
           clearTimeout(timer);
           $('#resultSummary').textContent = summary;
-          const isiOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-          const smsBody = encodeURIComponent(summary);
           const sms = $('#smsSend');
-          if (sms) sms.setAttribute('href', 'sms:010-2948-1149' + (isiOS ? '&' : '?') + 'body=' + smsBody);
+          if (sms) sms.setAttribute('href', buildSmsHref(summary));
+          setFormSmsFallback('');
           form.hidden = true;
           result.hidden = false;
           if (m) m.classList.add('is-result');
@@ -1254,9 +1312,14 @@
             ? '접수 응답이 늦어지고 있어요. 잠시 후 다시 시도하시거나, 아래 전화·문자로 바로 문의해 주세요.'
             : '접수에 실패했어요. 인터넷 연결을 확인한 뒤 다시 시도하시거나, 아래 전화·문자로 바로 문의해 주세요.';
           error.hidden = false;
+          setFormSmsFallback(summary);
         }).then(function () {
           form.dataset.sending = '';
-          if (btn) { btn.disabled = false; btn.textContent = INQUIRY_TYPE_COPY[inquiryType].submit; }
+          if (btn) {
+            btn.disabled = false;
+            btn.removeAttribute('aria-busy');
+            btn.textContent = (INQUIRY_TYPE_COPY[inquiryType] && INQUIRY_TYPE_COPY[inquiryType].submit) || idleLabel;
+          }
         });
       });
     }
