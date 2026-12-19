@@ -663,6 +663,7 @@
   function showTab(key, historyMode) {
     if (TAB_KEYS.indexOf(key) < 0) key = 'overview';
     currentTab = key;
+    document.body.classList.toggle('on-guide', key === 'guide');
 
     $$('.tab').forEach(function (t) {
       const on = t.getAttribute('data-tab') === key;
@@ -746,13 +747,29 @@
       });
     });
     const h = (location.hash || '').replace('#', '');
-    const initial = TAB_KEYS.indexOf(h) >= 0 ? h : 'overview';
+    const isInquiryHash = h === 'trial' || h === 'consult';
+    const initial = TAB_KEYS.indexOf(h) >= 0 ? h : (isInquiryHash ? 'guide' : 'overview');
     showTab(initial, false);
-    try { history.replaceState({ tab: initial }, '', '#' + initial); } catch (e) {}
-    // 브라우저 뒤로가기/앞으로가기(popstate)로 해시에 맞는 탭으로 돌아간다
+    try { history.replaceState({ tab: initial }, '', '#' + (TAB_KEYS.indexOf(h) >= 0 || isInquiryHash ? h : initial)); } catch (e) {}
+    // #trial · #consult 로 바로 들어오면 수업 안내 탭 위에 해당 전용 신청 화면을 바로 띄운다
+    if (isInquiryHash) setTimeout(function () { openModal(h, { hash: false }); }, 0);
+    // 브라우저 뒤로가기/앞으로가기(popstate)로 해시에 맞는 탭·신청 화면으로 돌아간다
     window.addEventListener('popstate', function () {
       const ph = (location.hash || '').replace('#', '');
+      if (ph === 'trial' || ph === 'consult') {
+        showTab('guide', false);
+        scrollToInstant(0);
+        openModal(ph, { hash: false });
+        return;
+      }
       const key = TAB_KEYS.indexOf(ph) >= 0 ? ph : 'overview';
+      const mi = $('#inquiryModal');
+      if (mi && !mi.hidden) {
+        modalClosing = false;
+        mi.hidden = true;
+        mi.classList.remove('is-closing');
+        unlockBodyScroll();
+      }
       showTab(key, false);
       scrollToInstant(0);
     });
@@ -801,8 +818,6 @@
   }
 
   /* ================= 시범수업 · 학습 상담 신청 카드 ================= */
-  // 마지막으로 신청하기 버튼을 누른 유형(trial · consult)을 기억해 둔다
-  let pickedType = 'trial';
 
   /* ================= 토스트 ================= */
   let toastTimer = null;
@@ -891,38 +906,45 @@
     try { return sessionStorage.getItem(REFERRAL_KEY) || ''; } catch (e) { return ''; }
   }
 
-  // 문의 유형별로 보여 주는 안내 문구·라벨·placeholder만 바꾼다(전송되는 값과 entry 매핑은 그대로)
+  // 문의 유형별 전용 화면: 제목·안내 문구·라벨·placeholder·버튼 문구만 바꾼다(전송되는 값과 entry 매핑은 그대로)
   const INQUIRY_TYPE_COPY = {
     trial: {
+      title: '📝 1:1 수학 시범수업 신청',
       sub: '60분 1:1 대면 시범수업(3만 원) 일정을 조율합니다.',
       progressLabel: '최근 배운 단원 · 교재',
       progressPh: '예) 일차함수, 쎈 중2-1 풀고 있어요',
       hopeLabel: '시범수업 희망 요일 · 시간대',
       hopePh: '예) 평일 저녁 7시 이후 / 주말 오후',
       concernLabel: '선생님이 미리 참고할 점',
-      concernPh: '예) 개념은 아는데 응용에서 자주 막혀요'
+      concernPh: '예) 개념은 아는데 응용에서 자주 막혀요',
+      submit: '시범수업 신청 보내기',
+      resultTitle: '시범수업 신청이 접수되었어요'
     },
     consult: {
+      title: '💬 1:1 학습 상담 신청',
       sub: '학년·성적·고민을 바탕으로 맞는 수업 방향을 안내해 드립니다.',
       progressLabel: '현재 진도 · 성적대',
       progressPh: '예) 중2 선행 중, 학교 시험 70점대',
       hopeLabel: '희망 수업 방향',
       hopePh: '예) 내신 대비, 개념부터 다시 잡고 싶어요',
       concernLabel: '가장 큰 고민 · 궁금한 점',
-      concernPh: '예) 혼자 숙제를 안 해요, 데일리 관리 방식이 궁금해요'
+      concernPh: '예) 혼자 숙제를 안 해요, 데일리 관리 방식이 궁금해요',
+      submit: '학습 상담 신청 보내기',
+      resultTitle: '학습 상담 신청이 접수되었어요'
     }
   };
   function setInquiryType(type) {
     if (type !== 'trial' && type !== 'consult') return;
     inquiryType = type;
-    $$('.inq-type-opt').forEach(function (b) {
-      const on = b.getAttribute('data-inq-type') === type;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-checked', on ? 'true' : 'false');
-    });
     const copy = INQUIRY_TYPE_COPY[type];
+    const title = $('#inquiryTitle');
+    if (title) title.textContent = copy.title;
     const sub = $('#inquirySub');
     if (sub) sub.textContent = copy.sub;
+    const btn = $('#submitBtn');
+    if (btn && !btn.disabled) btn.textContent = copy.submit;
+    const rTitle = $('#resultTitle');
+    if (rTitle) rTitle.textContent = copy.resultTitle;
     const labels = [
       ['#lblProgress', '#fProgress', copy.progressLabel, copy.progressPh],
       ['#lblHopeStudy', '#fHopeStudy', copy.hopeLabel, copy.hopePh],
@@ -1010,39 +1032,74 @@
     try { localStorage.removeItem(INQUIRY_DRAFT_KEY); } catch (e) {}
   }
 
-  function openModal(type) {
+  let modalClosing = false;
+  function openModal(type, opts) {
     const m = $('#inquiryModal');
     if (!m) return;
-    // 다시 열면 지난번 검증 오류 문구는 지운다(임시저장 입력값과 결과 화면 상태는 그대로)
+    const nextType = (type === 'trial' || type === 'consult') ? type : inquiryType;
+    // 다시 열면 지난번 검증 오류·접수 완료 화면은 거두고 새 신청서로 연다(임시저장 입력값은 그대로)
     const prevErr = $('#formError');
     if (prevErr) prevErr.hidden = true;
-    if (type === 'trial' || type === 'consult') pickedType = type;
-    setInquiryType(type === 'trial' || type === 'consult' ? type : pickedType);
+    const result = $('#inquiryResult'), form = $('#inquiryForm');
+    if (result) result.hidden = true;
+    if (form) { form.hidden = false; form.dataset.submitted = ''; }
+    m.classList.remove('is-result');
+    setInquiryType(nextType);
     syncConcernFromChecklist();
-    lastFocus = document.activeElement;
-    m.hidden = false;
-    lockBodyScroll();
-    const f = $('#fGrade'); if (f) setTimeout(function () { f.focus(); }, 30);
+    const wasHidden = m.hidden;
+    if (wasHidden) {
+      modalClosing = false;
+      m.classList.remove('is-closing');
+      lastFocus = document.activeElement;
+      m.hidden = false;
+      lockBodyScroll();
+    }
+    if (!opts || opts.hash !== false) {
+      try { history.pushState({ inquiry: nextType }, '', '#' + nextType); } catch (e) {}
+    }
+    const f = $('#fGrade'); if (f && wasHidden) setTimeout(function () { f.focus(); }, 30);
   }
   function closeModal() {
     const m = $('#inquiryModal');
-    if (!m) return;
-    m.hidden = true;
+    if (!m || m.hidden || modalClosing) return;
     const y = lockedScrollY;
-    unlockBodyScroll();
-    if (lastFocus && lastFocus.focus) {
-      try { lastFocus.focus({ preventScroll: true }); } catch (e) { lastFocus.focus(); }
+    if (location.hash === '#trial' || location.hash === '#consult') {
+      try { history.replaceState({ tab: currentTab || 'guide' }, '', '#' + (currentTab || 'guide')); } catch (e) {}
     }
-    scrollToInstant(y);
+    const restore = function () {
+      modalClosing = false;
+      m.hidden = true;
+      m.classList.remove('is-closing');
+      unlockBodyScroll();
+      if (lastFocus && lastFocus.focus) {
+        try { lastFocus.focus({ preventScroll: true }); } catch (e) { lastFocus.focus(); }
+      }
+      scrollToInstant(y);
+    };
+    if (reduceMotion()) { restore(); return; }
+    modalClosing = true;
+    m.classList.add('is-closing');
+    setTimeout(restore, 250);
+  }
+  // FAB: 모달을 바로 띄우지 않고 '수업 안내' 탭의 시범수업 · 학습 상담 구역으로 안내한다
+  function goToLessonPick() {
+    const tab = $('.tab[data-tab="guide"]');
+    if (tab && currentTab !== 'guide') tab.click();
+    const target = $('.lesson-pick');
+    if (!target) return;
+    setTimeout(function () {
+      const bar = $('.tabbar');
+      const off = (bar ? bar.getBoundingClientRect().height : 0) + 16;
+      const y = window.scrollY + target.getBoundingClientRect().top - off;
+      window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion() ? 'auto' : 'smooth' });
+      flashTarget(target);
+    }, 120);
   }
   function initModal() {
     $$('[data-open-inquiry]').forEach(function (b) {
       b.addEventListener('click', function () { openModal(b.getAttribute('data-inquiry-type')); });
     });
-    const fab = $('#fabInquiry'); if (fab) fab.addEventListener('click', function () { openModal(null); });
-    $$('.inq-type-opt').forEach(function (b) {
-      b.addEventListener('click', function () { setInquiryType(b.getAttribute('data-inq-type')); });
-    });
+    const fab = $('#fabInquiry'); if (fab) fab.addEventListener('click', goToLessonPick);
     const m = $('#inquiryModal');
     const close = $('#modalClose'); if (close) close.addEventListener('click', closeModal);
     // 입력 중 실수로 바깥을 눌러도 작성 내용이 날아가지 않게: 내용이 있을 때는 닫기 동작으로만 닫는다
@@ -1050,89 +1107,12 @@
       if (e.target !== m) return;
       const f = $('#inquiryForm');
       if (f && !f.hidden && inquiryFormHasContent()) {
-        toast('작성 중인 내용은 아래로 쓸어내리거나 ESC를 누를 때까지 유지됩니다.');
+        toast('작성 중인 내용은 ✕ 버튼이나 ESC를 누를 때까지 유지됩니다.');
         return;
       }
       closeModal();
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m && !m.hidden) closeModal(); });
-
-    // 모바일 바텀시트: 상단 핸들·헤더를 터치하거나 맨 위에서 아래로 쓸어내리면 닫기
-    if (m) {
-      const sheet = $('.modal-sheet', m);
-      if (sheet) {
-        const DRAG_CLOSE = 80;
-        let startY = 0, lastY = 0, lastT = 0, dragY = 0, velocity = 0, dragging = false;
-        const resetDrag = function () {
-          dragging = false;
-          sheet.style.transition = '';
-          sheet.style.transform = '';
-          m.style.transition = '';
-          m.style.background = '';
-          sheet.classList.remove('is-dragging');
-        };
-        const isHeaderZone = function (t) {
-          const r = sheet.getBoundingClientRect();
-          if (t.clientY - r.top <= 40) return true;
-          const el = document.elementFromPoint(t.clientX, t.clientY);
-          return !!(el && el.closest && el.closest('.modal-head'));
-        };
-        sheet.addEventListener('touchstart', function (e) {
-          if (e.touches.length !== 1) return;
-          const t = e.touches[0];
-          const header = isHeaderZone(t);
-          // 내부 스크롤 중에는 간섭하지 않는다(핸들·헤더를 잡았을 때만 허용)
-          if (!header && sheet.scrollTop > 0) return;
-          dragging = true;
-          startY = lastY = t.clientY;
-          lastT = performance.now();
-          dragY = 0;
-          velocity = 0;
-          sheet.style.transition = 'none';
-          m.style.transition = 'none';
-        }, { passive: true });
-        sheet.addEventListener('touchmove', function (e) {
-          if (!dragging || e.touches.length !== 1) return;
-          const t = e.touches[0];
-          dragY = t.clientY - startY;
-          const now = performance.now();
-          if (now - lastT > 0) velocity = (t.clientY - lastY) / (now - lastT);
-          lastY = t.clientY;
-          lastT = now;
-          if (dragY <= 0) {
-            if (dragY < 0 && !isHeaderZone(t)) { resetDrag(); return; }
-            dragY = 0;
-            return;
-          }
-          if (e.cancelable) e.preventDefault();
-          sheet.classList.add('is-dragging');
-          sheet.style.transform = 'translateY(' + dragY + 'px)';
-          m.style.background = 'rgba(22,27,22,' + Math.max(0.12, 0.48 - dragY / 420).toFixed(3) + ')';
-        }, { passive: false });
-        const endDrag = function () {
-          if (!dragging) return;
-          dragging = false;
-          const shouldClose = dragY > DRAG_CLOSE || (dragY > 28 && velocity > 0.55);
-          if (shouldClose) {
-            if (reduceMotion()) { resetDrag(); closeModal(); return; }
-            sheet.style.transition = 'transform .2s cubic-bezier(.4,0,1,1)';
-            sheet.style.transform = 'translateY(100%)';
-            m.style.transition = 'background .2s';
-            m.style.background = 'rgba(22,27,22,0)';
-            void sheet.offsetHeight;
-            setTimeout(function () { resetDrag(); closeModal(); }, 190);
-          } else {
-            sheet.style.transition = 'transform .22s cubic-bezier(.22,1,.36,1)';
-            sheet.style.transform = '';
-            m.style.transition = 'background .22s';
-            m.style.background = '';
-            setTimeout(resetDrag, 240);
-          }
-        };
-        sheet.addEventListener('touchend', endDrag);
-        sheet.addEventListener('touchcancel', function () { if (dragging) resetDrag(); });
-      }
-    }
 
     const form = $('#inquiryForm');
     loadInquiryDraft();
@@ -1276,7 +1256,7 @@
           error.hidden = false;
         }).then(function () {
           form.dataset.sending = '';
-          if (btn) { btn.disabled = false; btn.textContent = '문의 보내기'; }
+          if (btn) { btn.disabled = false; btn.textContent = INQUIRY_TYPE_COPY[inquiryType].submit; }
         });
       });
     }
