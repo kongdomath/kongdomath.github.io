@@ -27,7 +27,7 @@ body{
              radial-gradient(900px 520px at -12% 108%,#F8F5EE 0,rgba(245,241,231,0) 60%),var(--bg);
   -webkit-font-smoothing:antialiased;
 }
-body.modal-open{overflow:hidden}
+body.modal-open{overflow:hidden;position:fixed;left:0;right:0;width:100%;touch-action:none}
 a{color:var(--blue);text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
 img{display:block;max-width:100%}
@@ -599,8 +599,8 @@ ul,ol{padding:0;list-style:none}
 .fab-ico{font-size:15px;line-height:1}
 
 /* ---------- 모달 ---------- */
-.modal-backdrop{position:fixed;inset:0;z-index:120;background:rgba(22,27,22,.48);display:flex;align-items:flex-end;justify-content:center;padding:0;backdrop-filter:blur(2px)}
-.modal-sheet{position:relative;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;background:#fff;border-radius:22px 22px 0 0;padding:20px 18px 18px;box-shadow:0 -10px 40px rgba(22,27,22,.22);animation:sheetUp .24s var(--ease) both}
+.modal-backdrop{position:fixed;inset:0;z-index:120;background:rgba(22,27,22,.48);display:flex;align-items:flex-end;justify-content:center;padding:0;backdrop-filter:blur(2px);overscroll-behavior:contain}
+.modal-sheet{position:relative;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#fff;border-radius:22px 22px 0 0;padding:20px 18px 18px;box-shadow:0 -10px 40px rgba(22,27,22,.22);animation:sheetUp .24s var(--ease) both}
 @keyframes sheetUp{from{transform:translateY(24px);opacity:.5}to{transform:none;opacity:1}}
 .modal-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:#F7F6F4;color:#313B37;font-size:13px;font-weight:700;display:grid;place-items:center}
 .modal-head{margin-bottom:12px;padding-right:28px}
@@ -1772,4 +1772,70 @@ ul,ol{padding:0;list-style:none}
 }
 @media (max-width:360px){
   .md-txt b{font-size:10.5px}
+}
+
+/* ================= 2차 개선 (v=20261219g) ================= */
+
+/* 수업 안내 코스: 모집 인원 구체화 · 납부/변경 기준 · 미리보기 점프 */
+.cm-seat-note{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;margin-top:10px;padding:8px 11px;border-radius:12px;background:#FBF6EA;border:1px solid #EBDCC0;color:#5C4214;font-size:11px;font-weight:700;line-height:1.45;letter-spacing:-.01em}
+.cm-seat-note b{flex:none;display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:#8A6118;color:#fff;font-size:10px;font-weight:800;line-height:1.4}
+.cm-policy{display:flex;align-items:flex-start;gap:6px;margin-top:7px;padding:8px 10px;border-radius:11px;background:#F2F8F4;border:1px solid #D3E5DA;font-size:11.5px;font-weight:700;color:#1F4636;line-height:1.5;letter-spacing:-.01em}
+.cm-jump{display:inline-flex;align-items:center;gap:4px;padding:0;background:none;border:0;font:inherit;color:inherit;text-align:left;line-height:inherit;cursor:pointer;border-radius:4px}
+.cm-jump strong{color:#1F332A}
+.cm-jump-arr{display:inline-block;margin-left:2px;font-size:10.5px;font-weight:800;color:#2A6A4E;transition:transform .18s var(--ease)}
+.cm-jump:hover{color:var(--blue-dark);text-decoration:underline;text-underline-offset:2px}
+.cm-jump:hover .cm-jump-arr{transform:translateX(2px)}
+.cm-jump:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* 수업 사례: 지금도 꾸준히 지도·관리 중 안내 */
+.map-now-note{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:10px;padding-top:9px;border-top:1px dashed #E7E0D2;font-size:11.5px;font-weight:600;color:#3B4641;line-height:1.45;text-align:center}
+.map-now-note b{color:#1F5A43;font-weight:800}
+.map-now-dot{flex:none;width:7px;height:7px;border-radius:50%;background:#2A7A57;box-shadow:0 0 0 3px rgba(42,122,87,.16);animation:nowPulse 2.4s ease-in-out infinite}
+@keyframes nowPulse{0%,100%{box-shadow:0 0 0 3px rgba(42,122,87,.16)}50%{box-shadow:0 0 0 5px rgba(42,122,87,.07)}}
+
+/* 대표 영상: 추천 대상 한 줄 · 버튼 카드 */
+.video-card{width:100%;padding:0;text-align:left;font:inherit;appearance:none;-webkit-appearance:none}
+.v-for{align-self:flex-start;display:inline-flex;align-items:center;margin-top:4px;padding:3px 8px;border-radius:999px;background:#F2F8F4;border:1px solid #D3E5DA;color:#1F4636;font-size:10.5px;font-weight:800;line-height:1.4;letter-spacing:-.01em}
+.video-body .v-meta{margin-top:6px}
+.video-card .v-meta .go{display:inline-flex;align-items:center;gap:3px;padding:4px 9px;border-radius:999px;background:#1F5A43;color:#fff;font-size:10.5px;font-weight:800;margin-left:auto;line-height:1.3}
+
+/* 수업 안내 → 수업 방식 미리보기 카드로 이동했을 때 잠깐 강조 */
+.preview-card.is-flash{animation:previewFlash 1.5s var(--ease)}
+@keyframes previewFlash{0%{box-shadow:0 0 0 0 rgba(31,90,67,.38),0 10px 26px rgba(31,90,67,.12)}35%{box-shadow:0 0 0 5px rgba(31,90,67,.22),0 14px 30px rgba(31,90,67,.18)}100%{box-shadow:0 0 0 0 rgba(31,90,67,0),0 10px 26px rgba(31,90,67,.12)}}
+
+/* 대표 영상 인앱 재생 모달 */
+.video-backdrop{align-items:center;padding:14px;z-index:130}
+.video-modal{position:relative;width:100%;max-width:780px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(15,30,24,.35);animation:sheetUp .24s var(--ease) both;overscroll-behavior:contain}
+.vm-head{padding:16px 56px 10px 18px}
+.vm-eyebrow{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--blue);line-height:1.3}
+.vm-head h2{margin-top:2px;font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:#143E2E}
+.vm-close{top:12px;right:12px;background:#F3F7F4;z-index:2}
+.vm-frame{position:relative;width:100%;aspect-ratio:16/9;background:#0E1F18}
+.vm-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.vm-foot{display:flex;justify-content:flex-end;padding:9px 16px 12px}
+.vm-open{font-size:11.5px;font-weight:700;color:#3B5A4C;text-decoration:underline;text-underline-offset:2px}
+.vm-open:hover{color:var(--blue-dark)}
+
+/* 수업 미리보기 사진: 세로로 긴 캡처의 핵심이 잘 보이도록 크롭 위치 미세 조정 */
+.preview-media img.pos-bandw{object-position:center 24%}
+.preview-media img.pos-bandh{object-position:center 18%}
+.preview-media img.pos-sol{object-position:left top}
+.preview-media img.pos-center{object-position:center 42%}
+
+@media (max-width:760px){
+  .cm-seat-note{margin-top:8px;padding:7px 9px;font-size:10.5px;gap:4px 6px}
+  .cm-seat-note b{font-size:9.5px;padding:2px 7px}
+  .cm-policy{margin-top:6px;padding:7px 9px;font-size:10.5px;gap:5px}
+  .map-now-note{font-size:10.5px;margin-top:8px;padding-top:8px}
+  .v-for{font-size:10px;padding:2px 7px}
+  .video-backdrop{padding:10px}
+  .video-modal{border-radius:16px}
+  .vm-head{padding:13px 46px 8px 14px}
+  .vm-head h2{font-size:14px}
+  .vm-foot{padding:8px 12px 10px}
+  .vm-open{font-size:10.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .map-now-dot{animation:none}
+  .preview-card.is-flash{animation:none}
 }

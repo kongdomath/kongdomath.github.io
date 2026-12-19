@@ -12,16 +12,18 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kongdomath.github.io/class/">
 <meta property="og:site_name" content="콩도쌤 수학과외">
-<meta property="og:image" content="https://kongdomath.github.io/class/assets/og-card.png">
+<meta property="og:image" content="https://kongdomath.github.io/class/assets/og-card.png?v=20261219g">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="콩도쌤 수학과외 · 홍도현">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="콩도쌤 수학과외 · 홍도현">
 <meta name="twitter:description" content="상명대학교 수학교육과 수석 홍도현(콩도쌤)의 중고등 수학 1:1 과외 — 데일리 밀착 관리, 5단계 학습 시스템, 수업 영상, 수업 사례, 수업 안내.">
-<meta name="twitter:image" content="https://kongdomath.github.io/class/assets/og-card.png">
+<meta name="twitter:image" content="https://kongdomath.github.io/class/assets/og-card.png?v=20261219g">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="styles.css?v=20261219f">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles.css?v=20261219g">
 </head>
 <body>
 
@@ -263,7 +265,7 @@
               <p class="lb-text" id="lbText">정의와 원리부터 설명합니다. 코넬식 개념노트와 ‘콩도쌤과 함께해요’ 질문으로 자기 말의 정리를 남깁니다.</p>
             </div>
             <div class="loop-controls">
-              <span class="loop-note">잠시 두면 자동으로 순환합니다</span>
+              <span class="loop-note">잠시 두면 자동 순환 · 직접 누르면 10초 멈춘 뒤 재개</span>
             </div>
           </div>
         </div>
@@ -293,16 +295,16 @@
             </div>
           </article>
 
-          <article class="preview-card reveal">
+          <article class="preview-card reveal" data-preview="band" id="previewBand">
             <div class="preview-tab">02 · 밴드 1:1 관리</div>
             <div class="preview-sheet">
               <div class="preview-media">
                 <figure>
-                  <img src="assets/band-handwrite.jpg" alt="학생이 밴드에 올린 손글씨 풀이에 콩도쌤이 답글을 단 화면" loading="lazy" class="pos-top">
+                  <img src="assets/band-handwrite.jpg" alt="학생이 밴드에 올린 손글씨 풀이에 콩도쌤이 답글을 단 화면" loading="lazy" class="pos-bandw">
                   <figcaption>밴드 손글씨 풀이·질답</figcaption>
                 </figure>
                 <figure>
-                  <img src="assets/band-homework.jpg" alt="네이버 밴드 요일별 숙제 할 일 목록" loading="lazy" class="pos-top">
+                  <img src="assets/band-homework.jpg" alt="네이버 밴드 요일별 숙제 할 일 목록" loading="lazy" class="pos-bandh">
                   <figcaption>요일별 숙제 To-Do</figcaption>
                 </figure>
               </div>
@@ -322,7 +324,7 @@
                   <figcaption>동형 모의고사(좌) · 실제 시험지(우)</figcaption>
                 </figure>
                 <figure>
-                  <img src="assets/writing-solution.jpg" alt="수행평가 서술형 손글씨 해설지" loading="lazy" class="pos-top">
+                  <img src="assets/writing-solution.jpg" alt="수행평가 서술형 손글씨 해설지" loading="lazy" class="pos-sol">
                   <figcaption>서술형 손글씨 해설지</figcaption>
                 </figure>
               </div>
@@ -333,7 +335,7 @@
             </div>
           </article>
 
-          <article class="preview-card reveal">
+          <article class="preview-card reveal" data-preview="retest" id="previewRetest">
             <div class="preview-tab">04 · 백지 오답</div>
             <div class="preview-sheet">
               <div class="preview-media single">
@@ -352,7 +354,7 @@
             </div>
           </article>
 
-          <article class="preview-card reveal">
+          <article class="preview-card reveal" data-preview="perf" id="previewPerf">
             <div class="preview-tab">05 · 수행평가 관리</div>
             <div class="preview-sheet">
               <div class="preview-media single">
@@ -399,7 +401,7 @@
         <h3 class="section-title">대표 수업 영상 <span>고등 · 중등 · 문제풀이</span></h3>
 
         <div class="video-grid">
-          <a class="video-card reveal" href="https://youtu.be/HmyKVdmkxWc" target="_blank" rel="noopener">
+          <button type="button" class="video-card reveal" data-video-id="HmyKVdmkxWc" data-video-title="무리함수 10분으로 끝내기" aria-label="무리함수 10분으로 끝내기 영상 여기서 재생">
             <span class="video-tab">공통수학2 · 무리함수</span>
             <div class="video-sheet">
               <div class="video-thumb">
@@ -409,12 +411,13 @@
               <div class="video-body">
                 <h4>무리함수 10분으로 끝내기</h4>
                 <p>무리함수 그래프의 평행이동·대칭이동과 정의역·치역을 판서로 정리합니다.</p>
-                <span class="v-meta"><span class="go">영상 보기 ↗</span></span>
+                <span class="v-for">추천 · 고1 내신 직전 개념 정리용</span>
+                <span class="v-meta"><span class="go">▶ 여기서 재생</span></span>
               </div>
             </div>
-          </a>
+          </button>
 
-          <a class="video-card reveal" href="https://youtu.be/FzOD8txGssY" target="_blank" rel="noopener">
+          <button type="button" class="video-card reveal" data-video-id="FzOD8txGssY" data-video-title="반비례 — 좌표평면과 그래프" aria-label="반비례 좌표평면과 그래프 영상 여기서 재생">
             <span class="video-tab">중1 · 반비례</span>
             <div class="video-sheet">
               <div class="video-thumb">
@@ -424,12 +427,13 @@
               <div class="video-body">
                 <h4>반비례 — 좌표평면과 그래프</h4>
                 <p>x가 2배, 3배 커질수록 y는 1/2, 1/3로 작아지는 관계를 표와 그래프로 이해합니다.</p>
-                <span class="v-meta"><span class="go">영상 보기 ↗</span></span>
+                <span class="v-for">추천 · 중1 함수 기초 입문용</span>
+                <span class="v-meta"><span class="go">▶ 여기서 재생</span></span>
               </div>
             </div>
-          </a>
+          </button>
 
-          <a class="video-card reveal" href="https://youtu.be/mpOOf--Excs" target="_blank" rel="noopener">
+          <button type="button" class="video-card reveal" data-video-id="mpOOf--Excs" data-video-title="사인법칙과 코사인법칙의 적용" aria-label="사인법칙과 코사인법칙의 적용 영상 여기서 재생">
             <span class="video-tab">대수 · 사인법칙과 코사인법칙</span>
             <div class="video-sheet">
               <div class="video-thumb">
@@ -439,12 +443,13 @@
               <div class="video-body">
                 <h4>사인법칙과 코사인법칙의 적용</h4>
                 <p>삼각형의 변과 각이 주어졌을 때 사인법칙·코사인법칙 중 무엇을 써야 하는지 판별합니다.</p>
-                <span class="v-meta"><span class="go">영상 보기 ↗</span></span>
+                <span class="v-for">추천 · 대수 실전 판별력 정리용</span>
+                <span class="v-meta"><span class="go">▶ 여기서 재생</span></span>
               </div>
             </div>
-          </a>
+          </button>
 
-          <a class="video-card reveal" href="https://youtu.be/faTRBhZDD_Y" target="_blank" rel="noopener">
+          <button type="button" class="video-card reveal" data-video-id="faTRBhZDD_Y" data-video-title="시험에 꼭 나오는 ‘경우의 수’ 대표 유형 (1/2)" aria-label="경우의 수 대표 유형 영상 여기서 재생">
             <span class="video-tab">문제풀이 · 경우의 수</span>
             <div class="video-sheet">
               <div class="video-thumb">
@@ -454,10 +459,11 @@
               <div class="video-body">
                 <h4>시험에 꼭 나오는 ‘경우의 수’ 대표 유형 (1/2)</h4>
                 <p>합의법칙·곱의법칙부터 시험에 자주 나오는 경우의 수 대표 유형을 판서로 풀어냅니다.</p>
-                <span class="v-meta"><span class="go">영상 보기 ↗</span></span>
+                <span class="v-for">추천 · 내신 빈출 유형 집중 풀이</span>
+                <span class="v-meta"><span class="go">▶ 여기서 재생</span></span>
               </div>
             </div>
-          </a>
+          </button>
         </div>
 
         <a class="yt-channel-banner reveal" href="https://www.youtube.com/@kongdomath" target="_blank" rel="noopener">
@@ -785,6 +791,7 @@
           <button type="button" class="map-dist-chip" data-region="gangnam" aria-pressed="false">강남구</button>
           <button type="button" class="map-dist-chip" data-region="namyangju" aria-pressed="false">남양주시</button>
         </div>
+        <p class="map-now-note"><span class="map-now-dot" aria-hidden="true"></span>2023년부터 지금까지 · <b>지금도 꾸준히 지도·관리 중</b></p>
       </div>
         </section>
 
@@ -878,7 +885,7 @@
 
                       <blockquote class="quote">
                         <p>“평소 수학에 흥미가 없고 시험마다 불안했는데, 선생님과 공부하면서 점점 수학이 재밌어졌고 시험 당일에도 긴장하지 않고 실력을 발휘할 수 있었습니다. 자체 제작 교재가 실제 학교 시험과 비슷해서 시험장에서 익숙한 문제처럼 느껴졌습니다.”</p>
-                        <cite>학생 후기 발췌 · <a href="https://m.blog.naver.com/kongdomath/224064354223" target="_blank" rel="noopener">후기 전문 보기 ↗</a></cite>
+                        <cite>학생 후기 발췌</cite>
                       </blockquote>
                     </div>
                   
@@ -902,14 +909,14 @@
           <article class="stu-card reveal" data-region="gangdong" data-school="배재고등학교" data-schools="배재고등학교">
             <div class="stu-top"><span class="stu-lv lv-high">고</span><span class="stu-period">25.07</span></div>
             <h4><strong>이OO</strong> <span>배재고등학교</span></h4>
-            <p class="stu-meta">군자역 인근 · 고1</p>
+            <p class="stu-meta">고덕동 · 고1</p>
             <p class="stu-story">1학기 기말 대비 약점(경우의 수·순열/조합·여러 가지 방정식) <b>집중 보완</b>.</p>
           </article>
 
           <article class="stu-card reveal" data-region="dobong" data-school="선덕고등학교" data-schools="선덕고등학교">
             <div class="stu-top"><span class="stu-lv lv-high">고</span><span class="stu-period">24.01</span></div>
             <h4><strong>황OO</strong> <span>선덕고등학교</span></h4>
-            <p class="stu-meta">하계동 · 예비고1</p>
+            <p class="stu-meta">쌍문동 · 예비고1</p>
             <p class="stu-story"><b>예비고1 단기 지도</b>.</p>
           </article>
 
@@ -920,7 +927,7 @@
                       <img src="assets/case-sh.jpg" alt="선화예고 학생이 직접 정리한 수학 개념노트" loading="lazy">
                       <div class="case-person">
                         <h3>이OO <span>선화예술고등학교 · 미술과</span></h3>
-                        <p>선화예고 앞 · 고2 · 주 1회 1:1</p>
+                        <p>선화예고 앞 · 고2 · 주 1회 대면 + 밴드 관리</p>
                       </div>
                     </div>
                     <div class="case-body">
@@ -957,7 +964,7 @@
 
                       <blockquote class="quote">
                         <p>“학교에서 나눠주는 유인물들을 하나하나 분석해 주시고, 학교 문제들과 비슷한 문제, 교과서 등 자료를 탄탄하게 구성해 주셔서 부족한 부분을 채울 수 있었습니다. 질문을 하면 영상까지 만들어서 이해 쉽게 설명해 주셨습니다.”</p>
-                        <cite>학생 후기 발췌 · <a href="https://m.blog.naver.com/kongdomath/224025693236" target="_blank" rel="noopener">후기 전문 보기 ↗</a></cite>
+                        <cite>학생 후기 발췌</cite>
                       </blockquote>
                     </div>
                   
@@ -967,7 +974,7 @@
           <article class="stu-card reveal" data-region="nowon" data-school="한국삼육고등학교" data-schools="한국삼육고등학교">
             <div class="stu-top"><span class="stu-lv lv-high">고</span></div>
             <h4><strong>김OO</strong> <span>한국삼육고등학교</span></h4>
-            <p class="stu-meta">남양주 평내동 · 고3</p>
+            <p class="stu-meta">공릉동 · 고3</p>
             <p class="stu-story">수능 수학 1번도 못 풀던 기초에서 개념부터 다시 잡아 <b>수능 기초를 다진 사례</b>.</p>
           </article>
 
@@ -1021,14 +1028,16 @@
                 <strong><s class="cm-was">월 35만 원</s><em class="cm-now">월 30만 원</em></strong>
               </div>
             </div>
+            <p class="cm-seat-note"><b>수업 2자리 남음</b><span>중·고등 상관없이 2자리 선착순 · 마감 시 대기 예약 가능</span></p>
             <p class="cm-discount"><span class="cm-discount-badge">채널 문의 할인</span><span>블로그 · 유튜브 · 인스타 · 당근을 보고 직접 문의 시 적용</span></p>
             <ul class="cm-includes">
-              <li><strong>매일</strong> 밴드 1:1 숙제·질문 피드백</li>
+              <li><button type="button" class="cm-jump" data-jump-preview="band"><strong>매일</strong> 밴드 1:1 숙제·질문 피드백<span class="cm-jump-arr" aria-hidden="true">→</span></button></li>
               <li><strong>월 1회</strong> 3시간 1:1 대면수업</li>
-              <li><strong>오답</strong> 재시험지·변형 문제</li>
-              <li><strong>수행평가</strong> 탐구·보고서·서술형</li>
+              <li><button type="button" class="cm-jump" data-jump-preview="retest"><strong>오답</strong> 재시험지·변형 문제<span class="cm-jump-arr" aria-hidden="true">→</span></button></li>
+              <li><button type="button" class="cm-jump" data-jump-preview="perf"><strong>수행평가</strong> 탐구·보고서·서술형<span class="cm-jump-arr" aria-hidden="true">→</span></button></li>
             </ul>
             <p class="cm-schedule"><span class="cm-schedule-ico" aria-hidden="true">📅</span>대면 일정은 평일·주말 상관없이 서로 가능한 날로 조율합니다.</p>
+            <p class="cm-policy"><span class="cm-schedule-ico" aria-hidden="true">💳</span>수강료 월초 납부 (월초 별도 안내) · 대면 수업 날짜 변경은 최소 3일 전 말씀 시 조율 가능</p>
           </article>
 
           <div class="density-band reveal">
@@ -1169,27 +1178,27 @@
           </select>
         </label>
         <label class="field">
-          <span>학교</span>
-          <input id="fSchool" name="school" type="text" placeholder="예) 불암중" autocomplete="off">
+          <span>학교 <em>*</em></span>
+          <input id="fSchool" name="school" type="text" placeholder="예) 불암중" autocomplete="off" required>
         </label>
         <label class="field">
-          <span>희망 지역(동네) <small class="field-opt">선택</small></span>
-          <input id="fRegion" name="region" type="text" placeholder="예) 노원구 중계동" autocomplete="off">
+          <span>희망 지역 <em>*</em></span>
+          <input id="fRegion" name="region" type="text" placeholder="예) 노원구 중계동" autocomplete="off" required>
         </label>
         <label class="field">
-          <span>현재 성적</span>
-          <input id="fScore" name="score" type="text" placeholder="예) 내신 3등급 · 모의 4등급" autocomplete="off">
-        </label>
-        <label class="field">
-          <span>진도 현황</span>
-          <input id="fProgress" name="progress" type="text" placeholder="예) 공통수학1 방정식까지 진행" autocomplete="off">
-        </label>
-        <label class="field">
-          <span>희망 진도 · 수업 내용</span>
-          <input id="fHopeStudy" name="hopeStudy" type="text" placeholder="예) 내신 대비 + 여름방학 선행 희망" autocomplete="off">
+          <span>현재 성적 <em>*</em></span>
+          <input id="fScore" name="score" type="text" placeholder="예) 내신 3등급 · 모의 4등급" autocomplete="off" required>
         </label>
         <label class="field full">
-          <span>연락처 <em>*</em></span>
+          <span>진도 현황 <em>*</em></span>
+          <textarea id="fProgress" name="progress" rows="2" placeholder="예) 쎈 공통수학1 방정식까지 풀었고, 개념원리는 1회독 끝냈어요." required></textarea>
+        </label>
+        <label class="field full">
+          <span>희망 진도 · 수업 내용 <em>*</em></span>
+          <textarea id="fHopeStudy" name="hopeStudy" rows="2" placeholder="예) 이번 중간고사 내신 대비와 방학 중 공통수학2 선행을 함께 진행하고 싶어요." required></textarea>
+        </label>
+        <label class="field full">
+          <span>상담 받으실 연락처 <em>*</em></span>
           <input id="fPhone" name="phone" type="tel" inputmode="tel" maxlength="13" placeholder="010-0000-0000" autocomplete="tel" required>
         </label>
         <label class="field full">
@@ -1229,8 +1238,24 @@
   </div>
 </div>
 
+<div class="modal-backdrop video-backdrop" id="videoModal" hidden>
+  <div class="video-modal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+    <div class="vm-head">
+      <p class="vm-eyebrow">수업 영상</p>
+      <h2 id="videoModalTitle"></h2>
+    </div>
+    <button type="button" class="modal-close vm-close" id="videoModalClose" aria-label="영상 닫기">✕</button>
+    <div class="vm-frame">
+      <iframe id="videoFrame" title="" src="about:blank" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    </div>
+    <div class="vm-foot">
+      <a class="vm-open" id="videoOpenLink" href="https://www.youtube.com/@kongdomath" target="_blank" rel="noopener">유튜브 앱에서 보기 ↗</a>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261219f"></script>
+<script src="app.js?v=20261219g"></script>
 </body>
 </html>

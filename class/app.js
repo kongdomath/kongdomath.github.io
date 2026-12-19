@@ -7,6 +7,15 @@
   const reduceMotion = function () {
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   };
+  // html{scroll-behavior:smooth} 때문에 behavior:'auto'도 애니메이션되는 것을 막고 즉시 이동한다
+  const scrollToInstant = function (y) {
+    const root = document.documentElement;
+    const prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    try { window.scrollTo({ top: Math.max(0, y), left: 0, behavior: 'instant' }); }
+    catch (e) { window.scrollTo(0, Math.max(0, y)); }
+    root.style.scrollBehavior = prev;
+  };
 
   /* ================= 지역 데이터 (2023 ~ 현재, 실제 지도 기록) ================= */
   const REGIONS = [
@@ -513,7 +522,7 @@
     { name: '관리', desc: '네이버 밴드 1:1로 요일별 숙제·질문·보충 영상, 학교 수학 수행평가까지 함께 관리합니다.', tags: ['밴드 1:1', '요일별 숙제', '수행평가 관리'] }
   ];
   const SVG_NS = 'http://www.w3.org/2000/svg';
-  const LOOP = { cx: 220, cy: 220, r: 132, nr: 40, delay: 4400 };
+  const LOOP = { cx: 220, cy: 220, r: 132, nr: 40, delay: 4400, manualPause: 12000 };
   let loopBuilt = false, loopNodes = [], loopDots = [], loopIndex = 0, loopTimer = null;
 
   function svgEl(tag, attrs) {
@@ -610,13 +619,13 @@
   function stopLoopTimer() {
     if (loopTimer) { clearTimeout(loopTimer); loopTimer = null; }
   }
-  function scheduleLoopNext() {
+  function scheduleLoopNext(delay) {
     stopLoopTimer();
     if (reduceMotion() || !methodVisible()) return;
     loopTimer = setTimeout(function () {
+      loopTimer = null;
       selectStep((loopIndex + 1) % STEPS.length, true);
-      scheduleLoopNext();
-    }, LOOP.delay);
+    }, typeof delay === 'number' ? delay : LOOP.delay);
   }
 
   function selectStep(i, fromAuto) {
@@ -639,14 +648,15 @@
       }
     }
 
-    if (!fromAuto) scheduleLoopNext();
+    // 자동 순환 중에는 기본 간격(4.4초)으로, 사용자가 직접 단계를 골랐을 때는 12초간 멈췄다가 재개한다
+    scheduleLoopNext(fromAuto ? LOOP.delay : LOOP.manualPause);
   }
 
   /* ================= 탭 전환 ================= */
   const TAB_KEYS = ['overview', 'method', 'videos', 'cases', 'guide'];
   let currentTab = null;
 
-  function showTab(key, pushHash) {
+  function showTab(key, historyMode) {
     if (TAB_KEYS.indexOf(key) < 0) key = 'overview';
     currentTab = key;
 
@@ -694,8 +704,10 @@
       stopLoopTimer();
     }
 
-    if (pushHash) {
-      try { history.replaceState(null, '', '#' + key); } catch (e) {}
+    if (historyMode === 'push') {
+      try { history.pushState({ tab: key }, '', '#' + key); } catch (e) {}
+    } else if (historyMode === 'replace') {
+      try { history.replaceState({ tab: key }, '', '#' + key); } catch (e) {}
     }
   }
 
@@ -703,17 +715,10 @@
     $$('.tab').forEach(function (t) {
       t.addEventListener('click', function () {
         const key = t.getAttribute('data-tab');
-        showTab(key, true);
-        const bar = $('.tabbar');
-        const panels = $('.panels');
-        if (panels) {
-          const fixed = bar && getComputedStyle(bar).position === 'fixed';
-          const off = fixed ? 6 : ((bar ? bar.getBoundingClientRect().height : 0) + 10);
-          const top = window.scrollY + panels.getBoundingClientRect().top - off;
-          if (window.scrollY > top + 4) {
-            window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-          }
-        }
+        const changed = key !== currentTab;
+        showTab(key, changed ? 'push' : false);
+        // 탭을 바꾸면 이전 탭의 스크롤 위치가 남지 않도록 맨 위로 바로 맞춘다
+        scrollToInstant(0);
       });
       t.addEventListener('keydown', function (e) {
         const idx = TAB_KEYS.indexOf(t.getAttribute('data-tab'));
@@ -737,7 +742,58 @@
       });
     });
     const h = (location.hash || '').replace('#', '');
-    showTab(TAB_KEYS.indexOf(h) >= 0 ? h : 'overview', false);
+    const initial = TAB_KEYS.indexOf(h) >= 0 ? h : 'overview';
+    showTab(initial, false);
+    try { history.replaceState({ tab: initial }, '', '#' + initial); } catch (e) {}
+    // 브라우저 뒤로가기/앞으로가기(popstate)로 해시에 맞는 탭으로 돌아간다
+    window.addEventListener('popstate', function () {
+      const ph = (location.hash || '').replace('#', '');
+      const key = TAB_KEYS.indexOf(ph) >= 0 ? ph : 'overview';
+      showTab(key, false);
+      scrollToInstant(0);
+    });
+  }
+
+  /* ================= 수업 안내 코스 항목 → 수업 방식 미리보기 점프 ================= */
+  function scrollToTabTarget(target) {
+    if (!target) return;
+    const bar = $('.tabbar');
+    // 모바일은 탭바가 하단 고정(fixed), 데스크톱은 상단 sticky(top:24px)라 가림 방지 여백을 다르게 잡는다
+    let off = 36;
+    if (bar) {
+      const cs = getComputedStyle(bar);
+      if (cs.position !== 'fixed') {
+        const top = parseFloat(cs.top) || 0;
+        // 패널 진입(8px)·스크롤 리빌(16px) 이동분까지 감안해 상단 탭바 아래로 여유 있게 둔다
+        off = top + bar.getBoundingClientRect().height + 40;
+      }
+    }
+    const y = window.scrollY + target.getBoundingClientRect().top - off;
+    window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion() ? 'auto' : 'smooth' });
+  }
+  function flashTarget(el) {
+    if (!el || reduceMotion()) return;
+    el.classList.remove('is-flash');
+    void el.offsetWidth;
+    el.classList.add('is-flash');
+    setTimeout(function () { el.classList.remove('is-flash'); }, 1500);
+  }
+  function initGuideJumps() {
+    $$('[data-jump-preview]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const key = btn.getAttribute('data-jump-preview');
+        const card = $('.preview-card[data-preview="' + key + '"]');
+        showTab('method', 'push');
+        if (!card) return;
+        // 패널이 펼쳐진 뒤 해당 미리보기 카드로 부드럽게 스크롤
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            scrollToTabTarget(card);
+            flashTarget(card);
+          });
+        });
+      });
+    });
   }
 
   /* ================= 시범수업 · 학습 상담 선택 카드 ================= */
@@ -872,6 +928,63 @@
     return /^01[016789]\d{7,8}$/.test(d);
   }
 
+  /* ================= 모달 공통: 모바일 스크롤 잠금 ================= */
+  let modalLockCount = 0, lockedScrollY = 0;
+  function lockBodyScroll() {
+    if (modalLockCount === 0) {
+      lockedScrollY = window.scrollY || window.pageYOffset || 0;
+      document.body.style.top = (-lockedScrollY) + 'px';
+      document.body.classList.add('modal-open');
+    }
+    modalLockCount += 1;
+  }
+  function unlockBodyScroll() {
+    modalLockCount = Math.max(0, modalLockCount - 1);
+    if (modalLockCount > 0) return;
+    document.body.classList.remove('modal-open');
+    document.body.style.top = '';
+    scrollToInstant(lockedScrollY);
+  }
+
+  /* ================= 상담 문의 입력 임시저장 (localStorage) ================= */
+  const INQUIRY_DRAFT_KEY = 'kongdoInquiryDraft_v1';
+  const INQUIRY_FIELDS = {
+    grade: '#fGrade', school: '#fSchool', region: '#fRegion', score: '#fScore',
+    progress: '#fProgress', hopeStudy: '#fHopeStudy', concern: '#fConcern', phone: '#fPhone'
+  };
+  function inquiryFormHasContent() {
+    return Object.keys(INQUIRY_FIELDS).some(function (k) {
+      const el = $(INQUIRY_FIELDS[k]);
+      return el && String(el.value || '').trim() !== '';
+    });
+  }
+  function saveInquiryDraft() {
+    const form = $('#inquiryForm');
+    if (!form || form.hidden || form.dataset.submitted === '1') return;
+    if (!inquiryFormHasContent()) {
+      try { localStorage.removeItem(INQUIRY_DRAFT_KEY); } catch (e) {}
+      return;
+    }
+    const data = {};
+    Object.keys(INQUIRY_FIELDS).forEach(function (k) {
+      const el = $(INQUIRY_FIELDS[k]);
+      if (el) data[k] = el.value;
+    });
+    try { localStorage.setItem(INQUIRY_DRAFT_KEY, JSON.stringify(data)); } catch (e) {}
+  }
+  function loadInquiryDraft() {
+    let data = null;
+    try { data = JSON.parse(localStorage.getItem(INQUIRY_DRAFT_KEY) || 'null'); } catch (e) {}
+    if (!data || typeof data !== 'object') return;
+    Object.keys(INQUIRY_FIELDS).forEach(function (k) {
+      const el = $(INQUIRY_FIELDS[k]);
+      if (el && typeof data[k] === 'string') el.value = data[k];
+    });
+  }
+  function clearInquiryDraft() {
+    try { localStorage.removeItem(INQUIRY_DRAFT_KEY); } catch (e) {}
+  }
+
   function openModal(type) {
     const m = $('#inquiryModal');
     if (!m) return;
@@ -879,15 +992,19 @@
     syncConcernFromChecklist();
     lastFocus = document.activeElement;
     m.hidden = false;
-    document.body.classList.add('modal-open');
+    lockBodyScroll();
     const f = $('#fGrade'); if (f) setTimeout(function () { f.focus(); }, 30);
   }
   function closeModal() {
     const m = $('#inquiryModal');
     if (!m) return;
     m.hidden = true;
-    document.body.classList.remove('modal-open');
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    const y = lockedScrollY;
+    unlockBodyScroll();
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) { lastFocus.focus(); }
+    }
+    scrollToInstant(y);
   }
   function initModal() {
     $$('[data-open-inquiry]').forEach(function (b) {
@@ -899,22 +1016,43 @@
     });
     const m = $('#inquiryModal');
     const close = $('#modalClose'); if (close) close.addEventListener('click', closeModal);
-    if (m) m.addEventListener('click', function (e) { if (e.target === m) closeModal(); });
+    // 입력 중 실수로 바깥을 눌러도 작성 내용이 날아가지 않게: 내용이 있을 때는 ✕·ESC로만 닫는다
+    if (m) m.addEventListener('click', function (e) {
+      if (e.target !== m) return;
+      const f = $('#inquiryForm');
+      if (f && !f.hidden && inquiryFormHasContent()) {
+        toast('작성 중인 내용은 ✕ 버튼이나 ESC로 닫을 때까지 유지됩니다.');
+        return;
+      }
+      closeModal();
+    });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m && !m.hidden) closeModal(); });
+
+    const form = $('#inquiryForm');
+    loadInquiryDraft();
 
     // 연락처 자동 하이픈 포맷팅
     const phoneInput = $('#fPhone');
     if (phoneInput) {
+      if (phoneInput.value) phoneInput.value = formatPhoneNumber(phoneInput.value);
       phoneInput.addEventListener('input', function () {
         const formatted = formatPhoneNumber(phoneInput.value);
         if (phoneInput.value !== formatted) phoneInput.value = formatted;
       });
     }
 
-    const form = $('#inquiryForm');
     const result = $('#inquiryResult');
     const error = $('#formError');
     if (form) {
+      // 입력할 때마다 localStorage에 임시저장 (새로고침해도 복구)
+      form.addEventListener('input', saveInquiryDraft);
+      form.addEventListener('change', saveInquiryDraft);
+      // 입력칸에서 Enter를 눌러도 바로 제출되지 않게 (textarea 줄바꿈은 허용)
+      form.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter') return;
+        const t = e.target;
+        if (t && t.tagName === 'INPUT') e.preventDefault();
+      });
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         if (form.dataset.sending === '1') return;
@@ -926,10 +1064,20 @@
         const hopeStudy = $('#fHopeStudy').value.trim();
         const phone = $('#fPhone').value.trim();
         const concern = $('#fConcern').value.trim();
-        if (!grade || !concern) {
-          error.textContent = '학년과 고민/목표를 입력해 주세요.';
+        if (!grade || !school || !region || !score || !progress || !hopeStudy || !phone || !concern) {
+          const required = [
+            ['학생 학년', '#fGrade', grade],
+            ['학교', '#fSchool', school],
+            ['희망 지역', '#fRegion', region],
+            ['현재 성적', '#fScore', score],
+            ['진도 현황', '#fProgress', progress],
+            ['희망 진도 · 수업 내용', '#fHopeStudy', hopeStudy],
+            ['상담 받으실 연락처', '#fPhone', phone],
+            ['고민 / 목표', '#fConcern', concern]
+          ].filter(function (item) { return !item[2]; });
+          error.textContent = '필수 항목을 모두 입력해 주세요: ' + required.map(function (item) { return item[0]; }).join(', ');
           error.hidden = false;
-          if (!grade) $('#fGrade').focus(); else $('#fConcern').focus();
+          const first = $(required[0][1]); if (first) first.focus();
           return;
         }
         if (!isValidPhone(phone)) {
@@ -1002,6 +1150,8 @@
           form.hidden = true;
           result.hidden = false;
           if (m) m.classList.add('is-result');
+          form.dataset.submitted = '1';
+          clearInquiryDraft();
           const copyResult = $('#copyResult');
           copyResult.onclick = function () { copyText(summary, '문의 내용을 복사했습니다.'); };
         }).catch(function () {
@@ -1020,7 +1170,55 @@
     if (edit) edit.addEventListener('click', function () {
       if (result) result.hidden = true;
       if (m) m.classList.remove('is-result');
-      if (form) { form.hidden = false; $('#fConcern').focus(); }
+      if (form) { form.dataset.submitted = ''; form.hidden = false; $('#fConcern').focus(); }
+    });
+  }
+
+  /* ================= 대표 영상 인앱 재생 모달 ================= */
+  function initVideoModal() {
+    const modal = $('#videoModal');
+    if (!modal) return;
+    const frame = $('#videoFrame');
+    const title = $('#videoModalTitle');
+    const openLink = $('#videoOpenLink');
+    const closeBtn = $('#videoModalClose');
+    let lastVideoFocus = null;
+
+    function openVideo(id, name) {
+      if (!id) return;
+      lastVideoFocus = document.activeElement;
+      if (title) title.textContent = name || '수업 영상';
+      if (openLink) openLink.href = 'https://youtu.be/' + encodeURIComponent(id);
+      if (frame) {
+        frame.title = (name || '수업 영상') + ' — 콩도쌤 수학과외';
+        frame.src = 'https://www.youtube.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&playsinline=1';
+      }
+      modal.hidden = false;
+      lockBodyScroll();
+      if (closeBtn) setTimeout(function () { closeBtn.focus(); }, 30);
+    }
+    function closeVideo() {
+      if (modal.hidden) return;
+      modal.hidden = true;
+      if (frame) { frame.src = 'about:blank'; frame.title = ''; }
+      const y = lockedScrollY;
+      unlockBodyScroll();
+      if (lastVideoFocus && lastVideoFocus.focus) {
+        try { lastVideoFocus.focus({ preventScroll: true }); } catch (e) { lastVideoFocus.focus(); }
+      }
+      scrollToInstant(y);
+    }
+    $$('.video-card').forEach(function (card) {
+      const id = card.getAttribute('data-video-id');
+      if (!id) return;
+      card.addEventListener('click', function () {
+        openVideo(id, card.getAttribute('data-video-title') || '');
+      });
+    });
+    if (closeBtn) closeBtn.addEventListener('click', closeVideo);
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeVideo(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.hidden) closeVideo();
     });
   }
 
@@ -1053,9 +1251,11 @@
     initDashMotion();
     initScrollReveal();
     initTabs();
+    initGuideJumps();
     initPicker();
     initChecklist();
     initHeaderChecklist();
     initModal();
+    initVideoModal();
   });
 })();
