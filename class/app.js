@@ -10,7 +10,7 @@
 
   /* ================= 지역 데이터 (2023 ~ 현재, 실제 지도 기록) ================= */
   const REGIONS = [
-    { id: 'nowon', name: '노원구', sub: '중계 · 공릉 · 하계 · 월계', count: 4, view: { cx: 347.1, cy: 167.5, w: 140 } },
+    { id: 'nowon', name: '노원구', sub: '중계 · 공릉 · 하계 · 월계', count: 5, view: { cx: 347.1, cy: 167.5, w: 140 } },
     { id: 'dobong', name: '도봉구', sub: '쌍문 · 방학', count: 1, view: { cx: 301.7, cy: 154, w: 122 } },
     { id: 'gangdong', name: '강동구', sub: '고덕 · 명일', count: 4, view: { cx: 416.3, cy: 301.5, w: 116 } },
     { id: 'gwangjin', name: '광진구', sub: '군자 · 선화예고 앞', count: 1, view: { cx: 355.8, cy: 302.6, w: 104 } },
@@ -227,6 +227,9 @@
     });
 
     if (mapSvg) mapSvg.classList.add('is-zoomed');
+    // 선택한 구의 외곽선이 이웃한 수업 지역(도봉↔노원, 광진↔강동)의 흰 테두리 위에 그려지도록 맨 뒤로 옮긴다
+    const selShape = $('#shape-' + id);
+    if (selShape && selShape.parentNode) selShape.parentNode.appendChild(selShape);
     const stage = $('.map-stage');
     if (stage) stage.classList.add('is-zoomed');
     const back = $('#mapBack');
@@ -493,7 +496,12 @@
         fb.innerHTML = '';
       }
     }
-    boxes.forEach(function (b) { b.addEventListener('change', sync); });
+    boxes.forEach(function (b) {
+      b.addEventListener('change', function () {
+        sync();
+        syncConcernFromChecklist();
+      });
+    });
   }
 
   /* ================= 탭2 · 5단계 순환 도식 ================= */
@@ -733,10 +741,14 @@
   }
 
   /* ================= 시범수업 · 학습 상담 선택 카드 ================= */
+  // 수업 안내에서 고른 카드(trial · consult)를 상담 모달의 문의 유형 기본값으로 연동한다
+  let pickedType = 'trial';
   function initPicker() {
     const cards = $$('.pick-card');
     if (!cards.length) return;
     function pick(type) {
+      if (type !== 'trial' && type !== 'consult') return;
+      pickedType = type;
       cards.forEach(function (c) {
         const on = c.getAttribute('data-pick') === type;
         c.classList.toggle('is-active', on);
@@ -751,6 +763,10 @@
           p.classList.add('is-swap');
         }
       });
+      // 모달을 이미 연 상태라면 문의 유형도 바로 따라간다
+      const m = $('#inquiryModal');
+      const f = $('#inquiryForm');
+      if (m && !m.hidden && f && !f.hidden) setInquiryType(pickedType);
     }
     cards.forEach(function (c, i) {
       c.addEventListener('click', function () { pick(c.getAttribute('data-pick')); });
@@ -787,6 +803,31 @@
     } else fallback();
   }
 
+  /* ================= 체크리스트 ↔ 상담 모달 연동 ================= */
+  let concernAutofill = '';
+  function checkedConcernLabels() {
+    return $$('.chk-list input[type="checkbox"]').filter(function (b) { return b.checked; }).map(function (b) {
+      const item = b.closest('.chk-item');
+      return item ? item.textContent.replace(/\s+/g, ' ').trim() : '';
+    }).filter(function (t) { return !!t; });
+  }
+  function buildConcernAutofill() {
+    const items = checkedConcernLabels();
+    if (!items.length) return '';
+    return '[아이 고민 체크]\n' + items.map(function (t) { return '· ' + t; }).join('\n');
+  }
+  // 사용자가 직접 쓴 글이 있으면 그대로 두고, 비어 있거나 자동으로 채운 글일 때만 고친다
+  function syncConcernFromChecklist() {
+    const ta = $('#fConcern');
+    if (!ta) return;
+    const next = buildConcernAutofill();
+    const cur = ta.value;
+    if (cur.trim() === '' || cur === concernAutofill) {
+      ta.value = next;
+      concernAutofill = next;
+    }
+  }
+
   /* ================= 상담 모달 ================= */
   // 도현 님 Google Forms '콩도쌤 수학과외 상담 문의 접수' (2026-12-18 생성)
   const INQUIRY_FORM = {
@@ -813,10 +854,29 @@
     });
   }
 
+  // 010-1234-5678 형태 자동 하이픈 포맷팅
+  function formatPhoneNumber(raw) {
+    let d = String(raw || '').replace(/\D/g, '').slice(0, 11);
+    if (!d) return '';
+    if (d.length <= 3) return d;
+    if (d.slice(0, 3) === '010') {
+      if (d.length <= 7) return '010-' + d.slice(3);
+      return '010-' + d.slice(3, 7) + (d.length > 7 ? '-' + d.slice(7) : '');
+    }
+    if (d.length <= 6) return d.slice(0, 3) + '-' + d.slice(3);
+    if (d.length <= 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  }
+  function isValidPhone(value) {
+    const d = String(value || '').replace(/\D/g, '');
+    return /^01[016789]\d{7,8}$/.test(d);
+  }
+
   function openModal(type) {
     const m = $('#inquiryModal');
     if (!m) return;
-    if (type) setInquiryType(type);
+    setInquiryType(type === 'trial' || type === 'consult' ? type : pickedType);
+    syncConcernFromChecklist();
     lastFocus = document.activeElement;
     m.hidden = false;
     document.body.classList.add('modal-open');
@@ -842,6 +902,15 @@
     if (m) m.addEventListener('click', function (e) { if (e.target === m) closeModal(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m && !m.hidden) closeModal(); });
 
+    // 연락처 자동 하이픈 포맷팅
+    const phoneInput = $('#fPhone');
+    if (phoneInput) {
+      phoneInput.addEventListener('input', function () {
+        const formatted = formatPhoneNumber(phoneInput.value);
+        if (phoneInput.value !== formatted) phoneInput.value = formatted;
+      });
+    }
+
     const form = $('#inquiryForm');
     const result = $('#inquiryResult');
     const error = $('#formError');
@@ -851,13 +920,25 @@
         if (form.dataset.sending === '1') return;
         const grade = $('#fGrade').value.trim();
         const school = $('#fSchool').value.trim();
+        const region = $('#fRegion').value.trim();
         const score = $('#fScore').value.trim();
         const phone = $('#fPhone').value.trim();
         const concern = $('#fConcern').value.trim();
-        if (!grade || !phone || !concern) {
-          error.textContent = '학년, 고민/목표, 연락처를 입력해 주세요.';
+        if (!grade || !concern) {
+          error.textContent = '학년과 고민/목표를 입력해 주세요.';
           error.hidden = false;
-          if (!grade) $('#fGrade').focus(); else if (!concern) $('#fConcern').focus(); else $('#fPhone').focus();
+          if (!grade) $('#fGrade').focus(); else $('#fConcern').focus();
+          return;
+        }
+        if (!isValidPhone(phone)) {
+          error.textContent = '연락처를 휴대폰 번호 10~11자리(010-1234-5678) 형식으로 입력해 주세요.';
+          error.hidden = false;
+          $('#fPhone').focus();
+          return;
+        }
+        if (navigator.onLine === false) {
+          error.textContent = '인터넷에 연결되어 있지 않아요. 연결을 확인한 뒤 다시 시도하시거나, 아래 전화·문자로 바로 문의해 주세요.';
+          error.hidden = false;
           return;
         }
         error.hidden = true;
@@ -867,6 +948,7 @@
           '- 문의 유형: ' + typeLabel,
           '- 학생 학년: ' + grade,
           '- 학교: ' + (school || '미입력'),
+          '- 희망 지역: ' + (region || '미입력'),
           '- 현재 성적: ' + (score || '미입력'),
           '- 고민/목표: ' + concern,
           '- 연락처: ' + phone
@@ -874,24 +956,36 @@
         const summary = lines.join('\n');
 
         // Google Forms 접수 (formResponse · no-cors)
+        // 기존 폼 구조(질문 6개)와 알림 액션 호환을 위해 희망 지역은 고민/목표 항목에 함께 담는다
         const payload = new URLSearchParams();
         payload.append(INQUIRY_FORM.entries.type, typeLabel);
         payload.append(INQUIRY_FORM.entries.grade, grade);
         payload.append(INQUIRY_FORM.entries.school, school || '-');
         payload.append(INQUIRY_FORM.entries.score, score || '-');
-        payload.append(INQUIRY_FORM.entries.concern, concern);
+        payload.append(INQUIRY_FORM.entries.concern, concern + (region ? '\n[희망 지역: ' + region + ']' : ''));
         payload.append(INQUIRY_FORM.entries.phone, phone);
 
         const btn = $('#submitBtn');
         form.dataset.sending = '1';
         if (btn) { btn.disabled = true; btn.textContent = '접수 중…'; }
 
-        fetch(INQUIRY_FORM.endpoint, {
+        // 8초 안에 응답이 없으면 실패로 안내한다(no-cors라 서버 오류는 구분할 수 없음)
+        let timedOut = false;
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        let timer = null;
+        const timeoutPromise = new Promise(function (_, reject) {
+          timer = setTimeout(function () { timedOut = true; if (ctrl) ctrl.abort(); reject(new Error('timeout')); }, 8000);
+        });
+        const opts = {
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: payload.toString()
-        }).then(function () {
+        };
+        if (ctrl) opts.signal = ctrl.signal;
+
+        Promise.race([fetch(INQUIRY_FORM.endpoint, opts), timeoutPromise]).then(function () {
+          clearTimeout(timer);
           $('#resultSummary').textContent = summary;
           const isiOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
           const smsBody = encodeURIComponent(summary);
@@ -899,10 +993,14 @@
           if (sms) sms.setAttribute('href', 'sms:010-2948-1149' + (isiOS ? '&' : '?') + 'body=' + smsBody);
           form.hidden = true;
           result.hidden = false;
+          if (m) m.classList.add('is-result');
           const copyResult = $('#copyResult');
           copyResult.onclick = function () { copyText(summary, '문의 내용을 복사했습니다.'); };
         }).catch(function () {
-          error.textContent = '접수에 실패했어요. 인터넷 연결을 확인한 뒤 다시 시도하시거나 전화·문자로 문의해 주세요.';
+          clearTimeout(timer);
+          error.textContent = timedOut
+            ? '접수 응답이 늦어지고 있어요. 잠시 후 다시 시도하시거나, 아래 전화·문자로 바로 문의해 주세요.'
+            : '접수에 실패했어요. 인터넷 연결을 확인한 뒤 다시 시도하시거나, 아래 전화·문자로 바로 문의해 주세요.';
           error.hidden = false;
         }).then(function () {
           form.dataset.sending = '';
@@ -913,29 +1011,8 @@
     const edit = $('#editInquiry');
     if (edit) edit.addEventListener('click', function () {
       if (result) result.hidden = true;
+      if (m) m.classList.remove('is-result');
       if (form) { form.hidden = false; $('#fConcern').focus(); }
-    });
-  }
-
-  function initTemplate() {
-    const btn = $('#copyTemplate');
-    const tpl = $('#inqTemplate');
-    if (btn && tpl) btn.addEventListener('click', function () {
-      copyText(tpl.textContent.replace(/\s+$/, ''), '문의 양식을 복사했습니다.');
-    });
-  }
-
-  /* ================= 위촉장 라이트박스 ================= */
-  function initCertModal() {
-    const btn = $('#roadCertBtn');
-    const modal = $('#certModal');
-    if (!btn || !modal) return;
-    btn.addEventListener('click', function () { modal.hidden = false; });
-    modal.addEventListener('click', function (e) {
-      if (e.target === modal || (e.target.closest && e.target.closest('.cert-modal-close'))) modal.hidden = true;
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !modal.hidden) modal.hidden = true;
     });
   }
 
@@ -972,7 +1049,5 @@
     initChecklist();
     initHeaderChecklist();
     initModal();
-    initTemplate();
-    initCertModal();
   });
 })();
