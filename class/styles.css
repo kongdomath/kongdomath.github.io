@@ -572,7 +572,6 @@ ul,ol{padding:0;list-style:none}
 .submit-btn:hover{background:var(--blue-dark)}
 .form-privacy{margin-top:6px;font-size:9.5px;color:#5F6A63;text-align:center;line-height:1.45}
 .inquiry-result{text-align:center}
-.result-icon{width:44px;height:44px;margin:2px auto 8px;border-radius:50%;background:#F7F2E8;color:#885D15;display:grid;place-items:center;font-size:20px;font-weight:800}
 .inquiry-result h3{font-size:16px;font-weight:800;letter-spacing:-.02em}
 .result-desc{font-size:11.5px;color:var(--ink2);margin-top:3px}
 #resultSummary{margin:10px 0;padding:11px 12px;background:#FDFCFA;border:1px solid #F3F0E9;border-radius:12px;font-family:inherit;font-size:11.5px;line-height:1.6;color:#334A3F;text-align:left;white-space:pre-wrap}
@@ -2256,3 +2255,33 @@ body.on-guide .fab,body.modal-open .fab{opacity:0;visibility:hidden;pointer-even
   .inquiry-result .result-actions .contact-btn{padding:10px 9px;font-size:11.5px;border-radius:11px}
 }
 
+
+/* ================= 18차 개편 (v=20261219t) — 수업 안내 비교 섹션 분리 · 접수 완료 체크 아이콘 ================= */
+
+/* 수업 코스와 분리한 '일반 과외 vs 콩도쌤 과외' 독립 섹션: 다른 수업 안내 섹션과 같은 카드 경계·간격 */
+#panel-guide .density-section{margin-top:36px;border:1px solid #E9E2D2;border-radius:24px;background:#FBF8F0;padding:24px 22px 22px}
+.density-headline{margin:0 0 14px;font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.34;color:#203B2E;word-break:keep-all}
+#panel-guide .density-section .density-band{margin-top:0;padding:15px 14px 14px;border-radius:18px;background:linear-gradient(160deg,#FFFEFB,#FCFAF5);border:1px solid #E7E0CF;box-shadow:0 6px 16px rgba(31,90,67,.06)}
+#panel-guide .density-section .density-title{margin:0 0 10px;font-size:18px}
+#panel-guide .density-section .density-copy{margin-top:14px;padding-top:0;border-top:0}
+@media (max-width:760px){
+  #panel-guide .density-section{margin-top:24px;padding:16px 13px 15px;border-radius:19px}
+  .density-headline{font-size:17px;margin-bottom:11px}
+  #panel-guide .density-section .density-band{padding:12px 11px 11px;border-radius:15px}
+  #panel-guide .density-section .density-title{font-size:15.5px;margin-bottom:9px}
+  #panel-guide .density-section .density-copy{margin-top:11px;padding-top:0}
+}
+
+/* 접수 완료: 딥 포레스트 그린 이중 링(연두 아우라 + 딥그린 원) + 둥근 끝선 SVG 체크 드로잉 */
+.result-check{position:relative;width:66px;height:66px;margin:4px auto 12px;display:grid;place-items:center}
+.rc-aura{position:absolute;inset:-3px;border-radius:50%;background:radial-gradient(circle,rgba(205,235,215,.66) 0%,rgba(196,229,210,.42) 42%,rgba(196,229,210,.16) 60%,rgba(196,229,210,0) 74%);animation:rcAura .7s var(--ease) both}
+.rc-disc{position:relative;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 34% 26%,#317558 0%,#1F5A43 56%,#143E2E 100%);box-shadow:0 0 0 3px #FBFAF5,0 0 0 4.5px rgba(31,90,67,.2),0 8px 18px rgba(20,62,46,.26),inset 0 1px 1px rgba(255,255,255,.24);animation:rcPop .52s cubic-bezier(.34,1.56,.64,1) both}
+.rc-mark{width:26px;height:26px;display:block;overflow:visible}
+.rc-mark path{fill:none;stroke:#fff;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:rcDraw .42s .24s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes rcAura{from{opacity:0;transform:scale(.62)}to{opacity:1;transform:scale(1)}}
+@keyframes rcPop{0%{opacity:0;transform:scale(.42)}62%{opacity:1;transform:scale(1.07)}100%{opacity:1;transform:scale(1)}}
+@keyframes rcDraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){
+  .rc-aura,.rc-disc{animation:none}
+  .rc-mark path{animation:none;stroke-dashoffset:0}
+}
