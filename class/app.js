@@ -908,7 +908,8 @@
   // 문의 유형별 전용 화면: 제목·안내 문구·라벨·placeholder·버튼 문구만 바꾼다(전송되는 값과 entry 매핑은 그대로)
   const INQUIRY_TYPE_COPY = {
     trial: {
-      title: '📝 1:1 수학 시범수업 신청',
+      badge: '시범수업',
+      title: '1:1 수학 시범수업 신청',
       sub: '60분 1:1 대면 시범수업(3만 원) 일정을 조율합니다.',
       progressLabel: '최근 배운 단원 · 교재',
       progressPh: '예) 일차함수, 쎈 중2-1 풀고 있어요',
@@ -920,7 +921,8 @@
       resultTitle: '시범수업 신청이 접수되었어요'
     },
     consult: {
-      title: '💬 1:1 학습 상담 신청',
+      badge: '학습 상담',
+      title: '1:1 학습 상담 신청',
       sub: '학년·성적·고민을 바탕으로 맞는 수업 방향을 안내해 드립니다.',
       progressLabel: '현재 진도 · 성적대',
       progressPh: '예) 중2 선행 중, 학교 시험 70점대',
@@ -936,6 +938,8 @@
     if (type !== 'trial' && type !== 'consult') return;
     inquiryType = type;
     const copy = INQUIRY_TYPE_COPY[type];
+    const badge = $('#inquiryBadge');
+    if (badge) badge.textContent = copy.badge;
     const title = $('#inquiryTitle');
     if (title) title.textContent = copy.title;
     const sub = $('#inquirySub');

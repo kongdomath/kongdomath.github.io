@@ -2147,3 +2147,112 @@ body.on-guide .fab,body.modal-open .fab{opacity:0;visibility:hidden;pointer-even
   .profile .pf-dot{width:6px;height:6px}
   .profile h1.pf-slogan{margin:9px 14px 0;font-size:21px;letter-spacing:-.03em;line-height:1.34}
 }
+
+/* ================= 17차 개편 (v=20261219s) — 모달 신청 폼 카드형 리디자인 · iOS 입력 확대 방지 · 접수 완료 화면 정리 ================= */
+
+/* 모달 시트: 은은한 웜 아이보리 바탕 */
+#inquiryModal .modal-sheet{padding:22px 20px 20px;background:#FAF8F3;border-radius:26px 26px 0 0;box-shadow:0 -18px 46px rgba(22,27,22,.26)}
+@media (min-width:761px){
+  #inquiryModal .modal-sheet{border-radius:26px;max-height:88vh}
+}
+
+/* 헤더: 타입 배지 + 큰 제목 + 또렷한 부제 + 구분선 */
+#inquiryModal .modal-head{margin:0 0 16px;padding:0 34px 15px 0;border-bottom:1px solid #E6E0D2}
+#inquiryModal .inq-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:#E7F0EA;border:1px solid #D2E2D8;color:#1F5A43;font-size:10.5px;font-weight:800;letter-spacing:.02em;line-height:1.4}
+#inquiryModal .inq-badge::before{content:"";width:5px;height:5px;border-radius:50%;background:#1F5A43}
+#inquiryModal .modal-head h2{display:block;margin-top:9px;font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1.3;color:#163B2C}
+#inquiryModal .modal-head h2::before{display:none}
+#inquiryModal .modal-head p.inq-sub{display:block;margin-top:7px;padding:0;border:0;border-radius:0;background:none;color:#525D56;font-size:14px;font-weight:600;line-height:1.5;letter-spacing:-.01em;word-break:keep-all}
+#inquiryModal .modal-head p.inq-sub::before{display:none}
+#inquiryModal .modal-close{top:14px;right:14px;width:34px;height:34px;background:#FFFEFB;border:1px solid #E2DDD2;color:#3B4A42;font-size:12px}
+#inquiryModal .modal-close:hover{background:#F3EFE4;border-color:#D5CEBB}
+
+/* 접수 완료 화면에서는 헤더(배지·제목·부제)를 숨기고 결과 내용만 */
+#inquiryModal.is-result .modal-head{display:none}
+#inquiryModal.is-result .inq-badge,
+#inquiryModal.is-result .modal-head p.inq-sub{display:none}
+#inquiryModal.is-result .inquiry-result{padding-top:6px}
+
+/* 섹션 카드: 학생 기본 정보 · 수업/학습 내용 · 연락처 */
+#inquiryModal .form-card{margin-top:11px;padding:13px 13px 14px;border:1px solid #E9E3D5;border-radius:18px;background:#F4F0E6}
+#inquiryModal .form-card-title{display:flex;align-items:center;gap:7px;margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:-.01em;color:#1F4636}
+#inquiryModal .fc-idx{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:18px;padding:0 5px;border-radius:6px;background:#1F5A43;color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.02em}
+
+/* 입력칸: 깨끗한 흰색 + 얇은 웜 베이지 테두리 · 글자 16px(iOS 자동 확대 방지) */
+#inquiryModal .form-grid{gap:10px 8px}
+#inquiryModal .field{gap:6px;font-size:11.5px;font-weight:800;letter-spacing:-.005em;color:#3A4A42}
+#inquiryModal .field > span{display:block;line-height:1.3;padding-left:2px}
+#inquiryModal .field em{color:#C03A3A;margin-left:1px}
+#inquiryModal .field select,
+#inquiryModal .field input,
+#inquiryModal .field textarea{width:100%;font-family:inherit;font-size:16px;line-height:1.45;color:#1F2A24;background:#FFFFFF;border:1px solid #E2DDD2;border-radius:12px;padding:11px 12px;outline:none;box-shadow:none;transition:border-color .18s,box-shadow .18s,background-color .18s}
+#inquiryModal .field input,
+#inquiryModal .field select{height:48px}
+#inquiryModal .field select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%231F5A43' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-size:11px 7px;padding:11px 34px 11px 12px}
+#inquiryModal .field textarea{min-height:78px;line-height:1.55;padding:10px 12px;resize:vertical}
+#inquiryModal .field select:hover,
+#inquiryModal .field input:hover,
+#inquiryModal .field textarea:hover{border-color:#CFC7B6}
+#inquiryModal .field input:focus,
+#inquiryModal .field textarea:focus,
+#inquiryModal .field input:focus-visible,
+#inquiryModal .field textarea:focus-visible{border-color:#2A6349;background:#FFFFFF;box-shadow:0 0 0 3px rgba(31,90,67,.12)}
+#inquiryModal .field select:focus,
+#inquiryModal .field select:focus-visible{border-color:#2A6349;box-shadow:0 0 0 3px rgba(31,90,67,.12);background:#FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%231F5A43' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 13px center/11px 7px}
+#inquiryModal .field input::placeholder,
+#inquiryModal .field textarea::placeholder{color:#A6AA9F}
+
+/* 제출 버튼: 그라데이션·입체 그림자 없이 단색 딥 포레스트 그린 플랫 버튼 */
+#inquiryModal .submit-btn{margin-top:14px;width:100%;padding:15px 16px;border-radius:14px;background:#1F5A43;border:0;color:#fff;font-size:15px;font-weight:800;letter-spacing:-.01em;box-shadow:none;transition:background .18s,transform .15s var(--ease)}
+#inquiryModal .submit-btn:hover{background:#164432;transform:translateY(-1px);box-shadow:none}
+#inquiryModal .submit-btn:active{transform:translateY(0)}
+#inquiryModal .submit-btn:disabled{opacity:.65;transform:none}
+#inquiryModal .form-privacy{max-width:430px;margin:10px auto 0;font-size:10.5px;color:#7A837C;line-height:1.55}
+
+/* 하단 직접 연락: 미니멀한 2열 아웃라인 카드 */
+#inquiryModal .modal-direct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px;padding:0;border:0;border-radius:0;background:none}
+#inquiryModal .md-link{min-width:0;padding:11px;gap:9px;border:1px solid #E2DDD2;border-radius:14px;background:#FFFEFB;box-shadow:none;transition:border-color .2s,background .2s}
+#inquiryModal .md-link:hover{border-color:#BFD8C9;background:#fff;transform:none;box-shadow:none}
+#inquiryModal .md-ico{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#EAF2EC;border:1px solid #DAE8DF;font-size:13px}
+#inquiryModal .md-txt b{font-size:12px;font-weight:800;letter-spacing:-.01em;color:#1F3D30}
+#inquiryModal .md-txt small{margin-top:1px;font-size:9.5px;font-weight:600;color:#7A8780}
+
+/* 접수 완료 화면 */
+.result-desc{font-size:12px;line-height:1.65;margin-top:6px;word-break:keep-all}
+.inquiry-result h3{font-size:18px;font-weight:800;letter-spacing:-.02em;color:#163B2C}
+#resultSummary{margin:12px 0 0;padding:12px 13px;background:#FFFFFF;border:1px solid #E2DDD2;border-radius:14px;font-size:12px;line-height:1.65;color:#334A3F}
+.inquiry-result .result-copy{display:flex;width:100%;margin:12px 0 0;padding:13px 14px;border-radius:13px;background:#1F5A43;border-color:#1F5A43;color:#fff;font-size:13.5px;font-weight:800;letter-spacing:-.01em;box-shadow:none;transition:background .18s,transform .15s var(--ease)}
+.inquiry-result .result-copy:hover{background:#164432;transform:translateY(-1px)}
+.inquiry-result .result-copy:active{transform:translateY(0)}
+.inquiry-result .result-note{margin-top:8px;padding:9px 11px;font-size:11.5px;line-height:1.5;background:#EFF5F1;border:1px solid #D9E7DE;color:#3B564A;word-break:keep-all}
+.inquiry-result .result-actions{margin-top:8px;gap:6px}
+.inquiry-result .result-actions .contact-btn{padding:11px 12px;font-size:12px;border-radius:12px;border-color:#E2DDD2;background:#FFFEFB;color:#1F4636}
+.inquiry-result .result-actions .contact-btn:hover{background:#F3F8F5;border-color:#BFD8C9}
+
+@media (max-width:760px){
+  #inquiryModal .modal-sheet{padding:20px 15px calc(16px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0}
+  #inquiryModal .modal-head{padding:0 34px 13px 0;margin-bottom:14px}
+  #inquiryModal .modal-head h2{font-size:19.5px;margin-top:8px}
+  #inquiryModal .modal-head p.inq-sub{font-size:13.5px;margin-top:6px}
+  #inquiryModal .form-card{margin-top:10px;padding:12px 11px 13px;border-radius:16px}
+  #inquiryModal .form-card-title{font-size:11.5px;margin-bottom:9px}
+  #inquiryModal .form-grid{gap:9px 7px}
+  #inquiryModal .field{gap:5px;font-size:11px}
+  #inquiryModal .field select,
+  #inquiryModal .field input,
+  #inquiryModal .field textarea{font-size:16px;padding:10px 11px}
+  #inquiryModal .field input,
+  #inquiryModal .field select{height:46px}
+  #inquiryModal .field select{padding:10px 34px 10px 11px}
+  #inquiryModal .field textarea{min-height:74px}
+  #inquiryModal .submit-btn{padding:14px;font-size:14.5px}
+  #inquiryModal .modal-direct{gap:7px;margin-top:12px}
+  #inquiryModal .md-link{padding:9px;gap:8px;border-radius:12px}
+  #inquiryModal .md-ico{width:28px;height:28px;border-radius:9px;font-size:12px}
+  #inquiryModal .md-txt b{font-size:11.5px}
+  #inquiryModal .md-txt small{font-size:9px}
+  .result-desc{font-size:11.5px;line-height:1.62}
+  .inquiry-result .result-copy{padding:12px;font-size:13px;border-radius:12px}
+  .inquiry-result .result-actions .contact-btn{padding:10px 9px;font-size:11.5px;border-radius:11px}
+}
+

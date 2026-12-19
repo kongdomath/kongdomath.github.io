@@ -12,18 +12,18 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kongdomath.github.io/class/">
 <meta property="og:site_name" content="콩도쌤 수학과외">
-<meta property="og:image" content="https://kongdomath.github.io/class/assets/og-card.png?v=20261219r">
+<meta property="og:image" content="https://kongdomath.github.io/class/assets/og-card.png?v=20261219s">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="콩도쌤 수학과외 · 홍도현">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="콩도쌤 수학과외 · 홍도현">
 <meta name="twitter:description" content="상명대학교 수학교육과 수석 홍도현(콩도쌤)의 중고등 수학 1:1 과외 — 데일리 관리, 5단계 학습 시스템, 수업 영상, 수업 사례, 수업 안내.">
-<meta name="twitter:image" content="https://kongdomath.github.io/class/assets/og-card.png?v=20261219r">
+<meta name="twitter:image" content="https://kongdomath.github.io/class/assets/og-card.png?v=20261219s">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261219r">
+<link rel="stylesheet" href="styles.css?v=20261219s">
 </head>
 <body>
 
@@ -1189,56 +1189,72 @@
     <button type="button" class="modal-close" id="modalClose" aria-label="닫기">✕</button>
 
     <div class="modal-head">
-      <h2 id="inquiryTitle">💬 1:1 학습 상담 신청</h2>
+      <span class="inq-badge" id="inquiryBadge">학습 상담</span>
+      <h2 id="inquiryTitle">1:1 학습 상담 신청</h2>
       <p class="inq-sub" id="inquirySub">학년·성적·고민을 바탕으로 맞는 수업 방향을 안내해 드립니다.</p>
     </div>
 
     <form id="inquiryForm" novalidate>
-      <div class="form-grid">
-        <label class="field">
-          <span>학생 학년 <em>*</em></span>
-          <select id="fGrade" name="grade" required>
-            <option value="">학년 선택</option>
-            <option>예비중1</option>
-            <option>중1</option>
-            <option>중2</option>
-            <option>중3</option>
-            <option>예비고1</option>
-            <option>고1</option>
-            <option>고2</option>
-            <option>고3</option>
-            <option>재수·N수</option>
-          </select>
-        </label>
-        <label class="field">
-          <span>학교 <em>*</em></span>
-          <input id="fSchool" name="school" type="text" placeholder="예) 불암중" autocomplete="off" required>
-        </label>
-        <label class="field">
-          <span>희망 지역 <em>*</em></span>
-          <input id="fRegion" name="region" type="text" placeholder="예) 노원구 중계동" autocomplete="off" required>
-        </label>
-        <label class="field">
-          <span>현재 성적 <em>*</em></span>
-          <input id="fScore" name="score" type="text" placeholder="예) 내신 3등급 · 모의 4등급" autocomplete="off" required>
-        </label>
-        <label class="field full">
-          <span><span id="lblProgress">현재 진도 · 성적대</span> <em>*</em></span>
-          <textarea id="fProgress" name="progress" rows="2" placeholder="예) 중2 선행 중, 학교 시험 70점대" required></textarea>
-        </label>
-        <label class="field full">
-          <span><span id="lblHopeStudy">희망 수업 방향</span> <em>*</em></span>
-          <textarea id="fHopeStudy" name="hopeStudy" rows="2" placeholder="예) 내신 대비, 개념부터 다시 잡고 싶어요" required></textarea>
-        </label>
-        <label class="field full">
-          <span>상담 받으실 연락처 <em>*</em></span>
-          <input id="fPhone" name="phone" type="tel" inputmode="tel" maxlength="13" placeholder="010-0000-0000" autocomplete="tel" required>
-        </label>
-        <label class="field full">
-          <span><span id="lblConcern">가장 큰 고민 · 궁금한 점</span> <em>*</em></span>
-          <textarea id="fConcern" name="concern" rows="3" placeholder="예) 혼자 숙제를 안 해요, 데일리 관리 방식이 궁금해요" required></textarea>
-        </label>
-      </div>
+      <section class="form-card">
+        <h3 class="form-card-title"><span class="fc-idx" aria-hidden="true">01</span>학생 기본 정보</h3>
+        <div class="form-grid">
+          <label class="field">
+            <span>학생 학년 <em>*</em></span>
+            <select id="fGrade" name="grade" required>
+              <option value="">학년 선택</option>
+              <option>예비중1</option>
+              <option>중1</option>
+              <option>중2</option>
+              <option>중3</option>
+              <option>예비고1</option>
+              <option>고1</option>
+              <option>고2</option>
+              <option>고3</option>
+              <option>재수·N수</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>학교 <em>*</em></span>
+            <input id="fSchool" name="school" type="text" placeholder="예) 불암중" autocomplete="off" required>
+          </label>
+          <label class="field full">
+            <span>희망 지역 <em>*</em></span>
+            <input id="fRegion" name="region" type="text" placeholder="예) 노원구 중계동" autocomplete="off" required>
+          </label>
+          <label class="field full">
+            <span>현재 성적 <em>*</em></span>
+            <input id="fScore" name="score" type="text" placeholder="예) 내신 3등급 · 모의 4등급" autocomplete="off" required>
+          </label>
+        </div>
+      </section>
+
+      <section class="form-card">
+        <h3 class="form-card-title"><span class="fc-idx" aria-hidden="true">02</span>수업 · 학습 내용</h3>
+        <div class="form-grid">
+          <label class="field full">
+            <span><span id="lblProgress">현재 진도 · 성적대</span> <em>*</em></span>
+            <textarea id="fProgress" name="progress" rows="2" placeholder="예) 중2 선행 중, 학교 시험 70점대" required></textarea>
+          </label>
+          <label class="field full">
+            <span><span id="lblHopeStudy">희망 수업 방향</span> <em>*</em></span>
+            <textarea id="fHopeStudy" name="hopeStudy" rows="2" placeholder="예) 내신 대비, 개념부터 다시 잡고 싶어요" required></textarea>
+          </label>
+          <label class="field full">
+            <span><span id="lblConcern">가장 큰 고민 · 궁금한 점</span> <em>*</em></span>
+            <textarea id="fConcern" name="concern" rows="3" placeholder="예) 혼자 숙제를 안 해요, 데일리 관리 방식이 궁금해요" required></textarea>
+          </label>
+        </div>
+      </section>
+
+      <section class="form-card">
+        <h3 class="form-card-title"><span class="fc-idx" aria-hidden="true">03</span>연락처</h3>
+        <div class="form-grid">
+          <label class="field full">
+            <span>상담 받으실 연락처 <em>*</em></span>
+            <input id="fPhone" name="phone" type="tel" inputmode="tel" maxlength="13" placeholder="010-0000-0000" autocomplete="tel" required>
+          </label>
+        </div>
+      </section>
       <p class="form-error" id="formError" role="alert" hidden>학년, 고민/목표, 연락처를 입력해 주세요.</p>
       <a class="form-sms-fallback" id="formSmsFallback" href="sms:010-2948-1149" hidden>입력 내용 그대로 문자로 보내기</a>
       <button type="submit" class="submit-btn" id="submitBtn">학습 상담 신청 보내기</button>
@@ -1248,12 +1264,12 @@
     <div class="inquiry-result" id="inquiryResult" hidden>
       <div class="result-icon" aria-hidden="true">✓</div>
       <h3 id="resultTitle">학습 상담 신청이 접수되었어요</h3>
-      <p class="result-desc">콩도쌤께 바로 전달되었습니다. 보통 당일~다음 날 안으로 남겨 주신 연락처로 연락드리며, 최근 시험지나 풀던 교재 사진을 미리 찍어 두시면 더 정확한 상담이 가능합니다.</p>
+      <p class="result-desc">콩도쌤께 바로 전달되었습니다.<br>보통 당일~다음 날 안으로 남겨 주신 연락처로 연락드립니다.<br>최근 시험지나 풀던 교재 사진을 미리 찍어 두시면 더 정확한 상담이 가능합니다.</p>
       <pre id="resultSummary"></pre>
-      <p class="result-note">더 빠른 답변을 원하시면 아래 내용으로 문자를 바로 보내 주세요.</p>
+      <button type="button" class="contact-btn result-copy" id="copyResult">📋 내용 복사하기</button>
+      <p class="result-note">아래 내용을 복사해 문자로 보내주시면 더 빠르게 답변드릴 수&nbsp;있어요.</p>
       <div class="result-actions">
-        <a class="contact-btn primary" id="smsSend" href="sms:010-2948-1149">💬 문자로 바로 보내기</a>
-        <button type="button" class="contact-btn" id="copyResult">📋 내용 복사</button>
+        <a class="contact-btn" id="smsSend" href="sms:010-2948-1149">💬 문자로 바로 보내기</a>
         <a class="contact-btn" href="tel:010-2948-1149">📞 바로 전화 상담하기</a>
       </div>
       <button type="button" class="link-btn" id="editInquiry">← 내용 수정하기</button>
@@ -1290,6 +1306,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261219r"></script>
+<script src="app.js?v=20261219s"></script>
 </body>
 </html>
