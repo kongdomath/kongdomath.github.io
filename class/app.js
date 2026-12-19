@@ -922,6 +922,8 @@
         const school = $('#fSchool').value.trim();
         const region = $('#fRegion').value.trim();
         const score = $('#fScore').value.trim();
+        const progress = $('#fProgress').value.trim();
+        const hopeStudy = $('#fHopeStudy').value.trim();
         const phone = $('#fPhone').value.trim();
         const concern = $('#fConcern').value.trim();
         if (!grade || !concern) {
@@ -950,19 +952,25 @@
           '- 학교: ' + (school || '미입력'),
           '- 희망 지역: ' + (region || '미입력'),
           '- 현재 성적: ' + (score || '미입력'),
+          '- 진도 현황: ' + (progress || '미입력'),
+          '- 희망 진도·수업 내용: ' + (hopeStudy || '미입력'),
           '- 고민/목표: ' + concern,
           '- 연락처: ' + phone
         ];
         const summary = lines.join('\n');
 
         // Google Forms 접수 (formResponse · no-cors)
-        // 기존 폼 구조(질문 6개)와 알림 액션 호환을 위해 희망 지역은 고민/목표 항목에 함께 담는다
+        // 기존 폼 구조(질문 6개)와 알림 액션 호환을 위해 추가 항목은 고민/목표 항목에 함께 담는다
+        let concernPayload = concern;
+        if (region) concernPayload += '\n[희망 지역: ' + region + ']';
+        if (progress) concernPayload += '\n[진도 현황: ' + progress + ']';
+        if (hopeStudy) concernPayload += '\n[희망 진도·수업 내용: ' + hopeStudy + ']';
         const payload = new URLSearchParams();
         payload.append(INQUIRY_FORM.entries.type, typeLabel);
         payload.append(INQUIRY_FORM.entries.grade, grade);
         payload.append(INQUIRY_FORM.entries.school, school || '-');
         payload.append(INQUIRY_FORM.entries.score, score || '-');
-        payload.append(INQUIRY_FORM.entries.concern, concern + (region ? '\n[희망 지역: ' + region + ']' : ''));
+        payload.append(INQUIRY_FORM.entries.concern, concernPayload);
         payload.append(INQUIRY_FORM.entries.phone, phone);
 
         const btn = $('#submitBtn');
