@@ -31,7 +31,8 @@
   REGIONS.forEach(function (r) { REGION_MAP[r.id] = r; });
 
   /* ================= 지도: 전체 보기 ↔ 구역 줌인 ================= */
-  const MAP_RATIO = 499 / 640;
+  // index.html #regionMap viewBox(-73.00 38.18 640.00 499.04)와 정확히 일치시켜 초기화 때 화면이 튀지 않게 한다
+  const MAP_RATIO = 499.04 / 640;
   const MAP_FULL = { cx: 247, cy: 287.7, w: 640 };
   let mapSvg = null, mapVB = null, mapPins = [], mapDongLabels = [], mapAnim = null, mapBuilt = false, mapRegion = null, mapSchool = null;
 
@@ -171,9 +172,12 @@
     $$('.map-pin').forEach(function (pin) {
       const id = pin.getAttribute('data-region');
       const school = pin.getAttribute('data-school');
-      pin.addEventListener('click', function () { selectRegion(id, true, school); });
+      pin.addEventListener('click', function (e) {
+        e.stopPropagation();
+        selectRegion(id, true, school);
+      });
       pin.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectRegion(id, true, school); }
+        if (e.key === 'Enter' || e.key === ' ') { e.stopPropagation(); e.preventDefault(); selectRegion(id, true, school); }
       });
     });
 
@@ -522,7 +526,7 @@
     { name: '관리', desc: '네이버 밴드 1:1로 요일별 숙제·질문·보충 영상, 학교 수학 수행평가까지 함께 관리합니다.', tags: ['밴드 1:1', '요일별 숙제', '수행평가 관리'] }
   ];
   const SVG_NS = 'http://www.w3.org/2000/svg';
-  const LOOP = { cx: 220, cy: 220, r: 132, nr: 40, delay: 4400, manualPause: 12000 };
+  const LOOP = { cx: 220, cy: 220, r: 132, nr: 40, delay: 4400, manualPause: 10000 };
   let loopBuilt = false, loopNodes = [], loopDots = [], loopIndex = 0, loopTimer = null;
 
   function svgEl(tag, attrs) {
@@ -648,7 +652,7 @@
       }
     }
 
-    // 자동 순환 중에는 기본 간격(4.4초)으로, 사용자가 직접 단계를 골랐을 때는 12초간 멈췄다가 재개한다
+    // 자동 순환 중에는 기본 간격(4.4초)으로, 사용자가 직접 단계를 골랐을 때는 10초간 멈췄다가 재개한다
     scheduleLoopNext(fromAuto ? LOOP.delay : LOOP.manualPause);
   }
 
@@ -900,6 +904,29 @@
   let lastFocus = null;
   let inquiryType = 'consult';
 
+  /* ================= 유입 경로(채널 할인 판별) ================= */
+  const REFERRAL_KEY = 'kongdoInquiryFrom_v1';
+  const REFERRAL_LABELS = { blog: '네이버 블로그', insta: '인스타그램', yt: '유튜브', youtube: '유튜브', daangn: '당근' };
+  function normalizeReferral(raw) {
+    const v = String(raw || '').trim();
+    if (!v) return '';
+    return REFERRAL_LABELS[v.toLowerCase()] || v;
+  }
+  // ?from= 또는 ?utm_source= 가 있으면 이 세션 동안 기억해 둔다(없으면 이전에 기억한 값 유지)
+  function captureReferral() {
+    let raw = '';
+    try {
+      const q = new URLSearchParams(location.search);
+      raw = q.get('from') || q.get('utm_source') || '';
+    } catch (e) {}
+    const label = normalizeReferral(raw);
+    if (!label) return;
+    try { sessionStorage.setItem(REFERRAL_KEY, label); } catch (e) {}
+  }
+  function getReferral() {
+    try { return sessionStorage.getItem(REFERRAL_KEY) || ''; } catch (e) { return ''; }
+  }
+
   function setInquiryType(type) {
     if (type !== 'trial' && type !== 'consult') return;
     inquiryType = type;
@@ -988,6 +1015,9 @@
   function openModal(type) {
     const m = $('#inquiryModal');
     if (!m) return;
+    // 다시 열면 지난번 검증 오류 문구는 지운다(임시저장 입력값과 결과 화면 상태는 그대로)
+    const prevErr = $('#formError');
+    if (prevErr) prevErr.hidden = true;
     setInquiryType(type === 'trial' || type === 'consult' ? type : pickedType);
     syncConcernFromChecklist();
     lastFocus = document.activeElement;
@@ -1093,6 +1123,7 @@
         }
         error.hidden = true;
         const typeLabel = inquiryType === 'trial' ? '1:1 시범수업' : '1:1 학습 상담';
+        const referral = getReferral();
         const lines = [
           '[콩도쌤 수학과외 상담 문의]',
           '- 문의 유형: ' + typeLabel,
@@ -1105,6 +1136,7 @@
           '- 고민/목표: ' + concern,
           '- 연락처: ' + phone
         ];
+        if (referral) lines.push('- 유입 경로: ' + referral);
         const summary = lines.join('\n');
 
         // Google Forms 접수 (formResponse · no-cors)
@@ -1113,6 +1145,7 @@
         if (region) concernPayload += '\n[희망 지역: ' + region + ']';
         if (progress) concernPayload += '\n[진도 현황: ' + progress + ']';
         if (hopeStudy) concernPayload += '\n[희망 진도·수업 내용: ' + hopeStudy + ']';
+        if (referral) concernPayload += '\n[유입 경로: ' + referral + ']';
         const payload = new URLSearchParams();
         payload.append(INQUIRY_FORM.entries.type, typeLabel);
         payload.append(INQUIRY_FORM.entries.grade, grade);
@@ -1171,6 +1204,36 @@
       if (result) result.hidden = true;
       if (m) m.classList.remove('is-result');
       if (form) { form.dataset.submitted = ''; form.hidden = false; $('#fConcern').focus(); }
+    });
+  }
+
+  /* ================= 수업 안내 · 자주 묻는 질문 아코디언 ================= */
+  function initFaq() {
+    const items = $$('.faq-item');
+    if (!items.length) return;
+    items.forEach(function (item) {
+      const btn = $('.faq-q', item);
+      const panel = $('.faq-a', item);
+      if (!btn || !panel) return;
+      panel.style.height = '0px';
+      panel.addEventListener('transitionend', function (e) {
+        if (e.target !== panel || e.propertyName !== 'height') return;
+        if (item.classList.contains('is-open')) panel.style.height = 'auto';
+      });
+      btn.addEventListener('click', function () {
+        const open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        item.classList.toggle('is-open', open);
+        if (reduceMotion()) {
+          panel.style.height = open ? 'auto' : '0px';
+          return;
+        }
+        const from = panel.getBoundingClientRect().height;
+        const to = open ? panel.scrollHeight : 0;
+        panel.style.height = from + 'px';
+        void panel.offsetHeight;
+        panel.style.height = to + 'px';
+      });
     });
   }
 
@@ -1248,6 +1311,7 @@
 
   /* ================= 초기화 ================= */
   document.addEventListener('DOMContentLoaded', function () {
+    captureReferral();
     initDashMotion();
     initScrollReveal();
     initTabs();
@@ -1255,6 +1319,7 @@
     initPicker();
     initChecklist();
     initHeaderChecklist();
+    initFaq();
     initModal();
     initVideoModal();
   });
