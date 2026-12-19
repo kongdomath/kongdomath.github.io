@@ -12,18 +12,18 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kongdomath.github.io/class/">
 <meta property="og:site_name" content="콩도쌤 수학과외">
-<meta property="og:image" content="https://kongdomath.github.io/class/assets/og-card.png?v=20261219n">
+<meta property="og:image" content="https://kongdomath.github.io/class/assets/og-card.png?v=20261219o">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="콩도쌤 수학과외 · 홍도현">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="콩도쌤 수학과외 · 홍도현">
 <meta name="twitter:description" content="상명대학교 수학교육과 수석 홍도현(콩도쌤)의 중고등 수학 1:1 과외 — 데일리 관리, 5단계 학습 시스템, 수업 영상, 수업 사례, 수업 안내.">
-<meta name="twitter:image" content="https://kongdomath.github.io/class/assets/og-card.png?v=20261219n">
+<meta name="twitter:image" content="https://kongdomath.github.io/class/assets/og-card.png?v=20261219o">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261219n">
+<link rel="stylesheet" href="styles.css?v=20261219o">
 </head>
 <body>
 
@@ -115,19 +115,16 @@
       <section id="panel-overview" class="panel card" role="tabpanel" aria-labelledby="tab-overview" data-panel="overview">
         <div class="dash" id="dash">
 
-          <!-- 1) 실제 수업 현장 -->
-          <figure class="lecture-figure reveal">
-            <div class="lecture-media">
-              <img src="assets/lecture.jpg" alt="칠판과 화면 앞에서 산점도와 상관관계를 설명하는 콩도쌤의 실제 수업 모습" width="1012" height="569">
-            </div>
-            <figcaption class="lecture-cap"><span class="lecture-cap-tag">실제 수업 현장</span>산점도로 상관관계를 설명하는 확률과 통계 수업</figcaption>
-          </figure>
-
-          <!-- 2) 콩도쌤이 걸어온 길 (수직 타임라인 드로잉 모션) -->
+          <!-- 1) 콩도쌤이 걸어온 길 (수직 타임라인 드로잉 모션) -->
           <section class="road-section reveal" aria-labelledby="roadTitle">
             <div class="block-head">
               <h3 class="block-title ed" id="roadTitle">수학 교육의 한 길,<br>직접 걸어온 시간입니다.</h3>
             </div>
+            <figure class="lecture-figure">
+              <div class="lecture-media">
+                <img src="assets/lecture.jpg" alt="칠판과 화면 앞에서 산점도와 상관관계를 설명하는 콩도쌤의 실제 수업 모습" width="1012" height="569">
+              </div>
+            </figure>
             <div class="road-wrap">
               <ol class="road-timeline" aria-label="콩도쌤이 걸어온 길 — 위에서 아래로 이어지는 경력 순서">
                 <li class="rt-item">
@@ -1090,7 +1087,7 @@
               </div>
             </div>
             <div class="density-copy">
-              <p class="density-core">수업 횟수가 아니라, <em>혼자 공부하는 6일</em>이 성적을 바꿉니다.</p>
+              <p class="density-core">수업 횟수가 아니라, <em>수업 없는 날</em>을 어떻게 채우느냐가 성적을 바꿉니다.</p>
               <p class="density-core-sub">매일 숙제를 확인하고 피드백이 바로 이어져야 아이가 공부 리듬을 놓치지 않습니다.</p>
             </div>
           </div>
@@ -1194,7 +1191,7 @@
 
     <div class="modal-head">
       <h2 id="inquiryTitle">상담 문의</h2>
-      <p>아래 내용을 적어 주시면 도현 선생님께 바로 접수됩니다. 확인 후 남겨 주신 연락처로 연락드릴게요.</p>
+      <p class="inq-sub" id="inquirySub">학년·성적·고민을 바탕으로 맞는 수업 방향을 안내해 드립니다.</p>
     </div>
 
     <form id="inquiryForm" novalidate>
@@ -1234,31 +1231,31 @@
           <input id="fScore" name="score" type="text" placeholder="예) 내신 3등급 · 모의 4등급" autocomplete="off" required>
         </label>
         <label class="field full">
-          <span>진도 현황 <em>*</em></span>
-          <textarea id="fProgress" name="progress" rows="2" placeholder="예) 쎈 공통수학1 방정식까지 풀었고, 개념원리는 1회독 끝냈어요." required></textarea>
+          <span><span id="lblProgress">현재 진도 · 성적대</span> <em>*</em></span>
+          <textarea id="fProgress" name="progress" rows="2" placeholder="예) 중2 선행 중, 학교 시험 70점대" required></textarea>
         </label>
         <label class="field full">
-          <span>희망 진도 · 수업 내용 <em>*</em></span>
-          <textarea id="fHopeStudy" name="hopeStudy" rows="2" placeholder="예) 이번 중간고사 내신 대비와 방학 중 공통수학2 선행을 함께 진행하고 싶어요." required></textarea>
+          <span><span id="lblHopeStudy">희망 수업 방향</span> <em>*</em></span>
+          <textarea id="fHopeStudy" name="hopeStudy" rows="2" placeholder="예) 내신 대비, 개념부터 다시 잡고 싶어요" required></textarea>
         </label>
         <label class="field full">
           <span>상담 받으실 연락처 <em>*</em></span>
           <input id="fPhone" name="phone" type="tel" inputmode="tel" maxlength="13" placeholder="010-0000-0000" autocomplete="tel" required>
         </label>
         <label class="field full">
-          <span>고민 / 목표 <em>*</em></span>
-          <textarea id="fConcern" name="concern" rows="3" placeholder="예) 개념은 아는데 시험에서 안 풀려요. 내신 2등급이 목표입니다." required></textarea>
+          <span><span id="lblConcern">가장 큰 고민 · 궁금한 점</span> <em>*</em></span>
+          <textarea id="fConcern" name="concern" rows="3" placeholder="예) 혼자 숙제를 안 해요, 데일리 관리 방식이 궁금해요" required></textarea>
         </label>
       </div>
       <p class="form-error" id="formError" role="alert" hidden>학년, 고민/목표, 연락처를 입력해 주세요.</p>
-      <button type="submit" class="submit-btn" id="submitBtn">문의 접수하기</button>
-      <p class="form-privacy">입력하신 내용은 도현 선생님께 문의 접수용으로 전달되며, 상담 목적으로만 사용합니다.</p>
+      <button type="submit" class="submit-btn" id="submitBtn">문의 보내기</button>
+      <p class="form-privacy">입력하신 내용은 콩도쌤께 문의 접수용으로 전달되며, 상담 목적으로만 사용합니다.</p>
     </form>
 
     <div class="inquiry-result" id="inquiryResult" hidden>
       <div class="result-icon" aria-hidden="true">✓</div>
       <h3>문의가 접수되었어요</h3>
-      <p class="result-desc">도현 선생님께 바로 전달되었습니다. 보통 당일~다음 날 안으로 남겨 주신 연락처로 연락드리며, 최근 시험지나 풀던 교재 사진을 미리 찍어 두시면 더 정확한 상담이 가능합니다.</p>
+      <p class="result-desc">콩도쌤께 바로 전달되었습니다. 보통 당일~다음 날 안으로 남겨 주신 연락처로 연락드리며, 최근 시험지나 풀던 교재 사진을 미리 찍어 두시면 더 정확한 상담이 가능합니다.</p>
       <pre id="resultSummary"></pre>
       <p class="result-note">더 빠른 답변을 원하시면 아래 내용으로 문자를 바로 보내 주세요.</p>
       <div class="result-actions">
@@ -1300,6 +1297,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261219n"></script>
+<script src="app.js?v=20261219o"></script>
 </body>
 </html>

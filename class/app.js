@@ -891,6 +891,27 @@
     try { return sessionStorage.getItem(REFERRAL_KEY) || ''; } catch (e) { return ''; }
   }
 
+  // 문의 유형별로 보여 주는 안내 문구·라벨·placeholder만 바꾼다(전송되는 값과 entry 매핑은 그대로)
+  const INQUIRY_TYPE_COPY = {
+    trial: {
+      sub: '60분 1:1 대면 시범수업(3만 원) 일정을 조율합니다.',
+      progressLabel: '최근 배운 단원 · 교재',
+      progressPh: '예) 일차함수, 쎈 중2-1 풀고 있어요',
+      hopeLabel: '시범수업 희망 요일 · 시간대',
+      hopePh: '예) 평일 저녁 7시 이후 / 주말 오후',
+      concernLabel: '선생님이 미리 참고할 점',
+      concernPh: '예) 개념은 아는데 응용에서 자주 막혀요'
+    },
+    consult: {
+      sub: '학년·성적·고민을 바탕으로 맞는 수업 방향을 안내해 드립니다.',
+      progressLabel: '현재 진도 · 성적대',
+      progressPh: '예) 중2 선행 중, 학교 시험 70점대',
+      hopeLabel: '희망 수업 방향',
+      hopePh: '예) 내신 대비, 개념부터 다시 잡고 싶어요',
+      concernLabel: '가장 큰 고민 · 궁금한 점',
+      concernPh: '예) 혼자 숙제를 안 해요, 데일리 관리 방식이 궁금해요'
+    }
+  };
   function setInquiryType(type) {
     if (type !== 'trial' && type !== 'consult') return;
     inquiryType = type;
@@ -898,6 +919,19 @@
       const on = b.getAttribute('data-inq-type') === type;
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    const copy = INQUIRY_TYPE_COPY[type];
+    const sub = $('#inquirySub');
+    if (sub) sub.textContent = copy.sub;
+    const labels = [
+      ['#lblProgress', '#fProgress', copy.progressLabel, copy.progressPh],
+      ['#lblHopeStudy', '#fHopeStudy', copy.hopeLabel, copy.hopePh],
+      ['#lblConcern', '#fConcern', copy.concernLabel, copy.concernPh]
+    ];
+    labels.forEach(function (it) {
+      const label = $(it[0]), field = $(it[1]);
+      if (label) label.textContent = it[2];
+      if (field) field.setAttribute('placeholder', it[3]);
     });
   }
 
@@ -1060,15 +1094,20 @@
         const phone = $('#fPhone').value.trim();
         const concern = $('#fConcern').value.trim();
         if (!grade || !school || !region || !score || !progress || !hopeStudy || !phone || !concern) {
+          const labelOf = function (sel, fallback) {
+            const el = $(sel);
+            const t = el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+            return t || fallback;
+          };
           const required = [
             ['학생 학년', '#fGrade', grade],
             ['학교', '#fSchool', school],
             ['희망 지역', '#fRegion', region],
             ['현재 성적', '#fScore', score],
-            ['진도 현황', '#fProgress', progress],
-            ['희망 진도 · 수업 내용', '#fHopeStudy', hopeStudy],
+            [labelOf('#lblProgress', '진도 현황'), '#fProgress', progress],
+            [labelOf('#lblHopeStudy', '희망 진도 · 수업 내용'), '#fHopeStudy', hopeStudy],
             ['상담 받으실 연락처', '#fPhone', phone],
-            ['고민 / 목표', '#fConcern', concern]
+            [labelOf('#lblConcern', '고민 / 목표'), '#fConcern', concern]
           ].filter(function (item) { return !item[2]; });
           error.textContent = '필수 항목을 모두 입력해 주세요: ' + required.map(function (item) { return item[0]; }).join(', ');
           error.hidden = false;
@@ -1160,7 +1199,7 @@
           error.hidden = false;
         }).then(function () {
           form.dataset.sending = '';
-          if (btn) { btn.disabled = false; btn.textContent = '문의 접수하기'; }
+          if (btn) { btn.disabled = false; btn.textContent = '문의 보내기'; }
         });
       });
     }

@@ -558,6 +558,8 @@ ul,ol{padding:0;list-style:none}
 .modal-head{margin-bottom:12px;padding-right:28px}
 .modal-head h2{font-size:20px;font-weight:800;letter-spacing:-.025em}
 .modal-head p{font-size:11.5px;color:var(--ink2);margin-top:3px;line-height:1.5}
+.modal-head p.inq-sub{display:flex;align-items:flex-start;gap:6px;margin-top:6px;padding:7px 10px;border-radius:10px;background:var(--blue-soft);border:1px solid #D9E6DC;color:#284F3E;font-weight:600}
+.modal-head p.inq-sub::before{content:'';flex:none;width:5px;height:5px;margin-top:5px;border-radius:50%;background:var(--blue)}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .field{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:700;color:#2C3531}
 .field.full{grid-column:1/-1}
@@ -1915,14 +1917,12 @@ ul,ol{padding:0;list-style:none}
 
 /* ================= 10차 개편 (v=20261219l) — 선생님 소개: 실제 수업 현장 사진 카드 ================= */
 .lecture-figure{margin:0;border-radius:18px;overflow:hidden;border:1px solid #E6DFCD;background:#FBF8F1;box-shadow:0 10px 26px rgba(31,90,67,.10)}
+.road-section .lecture-figure{margin:0 0 14px}
 .lecture-media{position:relative;aspect-ratio:16/9;background:#E9E4D8;overflow:hidden}
 .lecture-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%}
-.lecture-cap{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:0;padding:10px 15px 11px;font-size:11.5px;font-weight:600;color:#3C4A43;line-height:1.5;letter-spacing:-.01em;background:linear-gradient(180deg,#FCFAF4,#F7F2E7);border-top:1px solid #EEE7D7}
-.lecture-cap-tag{flex:none;display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:#1F5A43;color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.01em;line-height:1.4}
 @media (max-width:760px){
   .lecture-figure{border-radius:14px}
-  .lecture-cap{padding:8px 11px 9px;font-size:10.5px;gap:3px 6px}
-  .lecture-cap-tag{font-size:9px;padding:2px 7px}
+  .road-section .lecture-figure{margin:0 0 11px}
 }
 
 /* ================= 11차 개편 (v=20261219l) — 수업 미리보기 정정 · 대표 영상 재생 버튼 딥 포레스트 그린 ================= */
@@ -1939,4 +1939,91 @@ ul,ol{padding:0;list-style:none}
   .density-copy{margin-top:10px;padding-top:10px}
   .density-core{font-size:15.5px}
   .density-core-sub{font-size:12.5px;margin-top:4px}
+}
+
+/* ================= 13차 개편 (v=20261219o) — 상담 문의 모달 에디토리얼 리디자인 ================= */
+#inquiryModal .modal-sheet{padding:24px 22px 22px;background:linear-gradient(180deg,#FFFEFA 0%,#FCF9F2 100%);border-radius:26px 26px 0 0;box-shadow:0 -18px 46px rgba(22,27,22,.26)}
+#inquiryModal .modal-head{margin-bottom:14px;padding-right:30px}
+#inquiryModal .modal-head h2{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:800;letter-spacing:-.03em;color:#163B2C}
+#inquiryModal .modal-head h2::before{content:"";flex:none;width:4px;height:1em;border-radius:999px;background:var(--blue)}
+#inquiryModal .modal-head p.inq-sub{display:flex;align-items:flex-start;gap:7px;margin-top:8px;padding:9px 12px;border-radius:12px;background:#F1F7F3;border:1px solid #DCEAE1;color:#2A5240;font-size:11.5px;font-weight:600;line-height:1.55;letter-spacing:-.005em}
+#inquiryModal .modal-head p.inq-sub::before{content:"";flex:none;width:5px;height:5px;margin-top:6px;border-radius:50%;background:#2A6349}
+#inquiryModal .modal-close{top:14px;right:14px;width:34px;height:34px;background:#F4F1E9;border:1px solid #E9E3D5;color:#3B4A42;font-size:12px;transition:background .2s,border-color .2s}
+#inquiryModal .modal-close:hover{background:#ECE7DA;border-color:#DCD5C3}
+
+/* 유형 전환: 세그먼트 탭 */
+#inquiryModal .inq-type{margin-bottom:14px}
+#inquiryModal .inq-type-label{display:block;margin:0 0 6px 2px;font-size:10.5px;font-weight:800;letter-spacing:.05em;color:#6A756E}
+#inquiryModal .inq-type-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:15px;background:#F1EDE3;border:1px solid #E9E3D4}
+#inquiryModal .inq-type-opt{padding:10px 8px;border-radius:11px;border:1px solid transparent;background:transparent;color:#4C5851;font-size:12px;font-weight:800;letter-spacing:-.01em;line-height:1.3;text-align:center;transition:background .22s,color .22s,border-color .22s,box-shadow .22s}
+#inquiryModal .inq-type-opt:hover{background:rgba(255,253,248,.75);color:#1E4434}
+#inquiryModal .inq-type-opt.is-active{background:linear-gradient(180deg,#2C674C 0%,#1B4A36 100%);border-color:#17402F;color:#fff;box-shadow:0 5px 12px rgba(20,62,46,.26),inset 0 1px 0 rgba(255,255,255,.16)}
+#inquiryModal .inq-type-opt:focus-visible{outline:2px solid #2A6349;outline-offset:2px}
+
+/* 입력칸: 웜 화이트 · 정돈된 라벨 · 포레스트 포커스 */
+#inquiryModal .form-grid{gap:9px 8px}
+#inquiryModal .field{gap:5px;font-size:11px;font-weight:800;letter-spacing:-.005em;color:#35443C}
+#inquiryModal .field > span{display:block;line-height:1.35;padding-left:1px}
+#inquiryModal .field em{color:#C03A3A;margin-left:1px}
+#inquiryModal .field select,
+#inquiryModal .field input,
+#inquiryModal .field textarea{background:#FCFBF8;border:1px solid #E6E0D1;border-radius:12px;padding:11px 12px;font-size:13px;color:#1F2A24;box-shadow:inset 0 1px 2px rgba(59,54,38,.03);transition:border-color .18s,box-shadow .18s,background .18s}
+#inquiryModal .field select:hover,
+#inquiryModal .field input:hover,
+#inquiryModal .field textarea:hover{border-color:#D5CEBB}
+#inquiryModal .field select:focus,
+#inquiryModal .field input:focus,
+#inquiryModal .field textarea:focus,
+#inquiryModal .field select:focus-visible,
+#inquiryModal .field input:focus-visible,
+#inquiryModal .field textarea:focus-visible{outline:none;border-color:#2A6349;background:#fff;box-shadow:0 0 0 3px rgba(31,90,67,.13)}
+#inquiryModal .field textarea{min-height:74px;line-height:1.55}
+#inquiryModal .field input::placeholder,
+#inquiryModal .field textarea::placeholder{color:#999C91}
+
+/* CTA · 안내 */
+#inquiryModal .submit-btn{margin-top:14px;padding:15px 16px;border-radius:14px;background:linear-gradient(180deg,#2B654B 0%,#1B4A36 100%);font-size:14.5px;font-weight:800;letter-spacing:-.01em;box-shadow:0 10px 22px rgba(20,62,46,.24),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .15s var(--ease),box-shadow .2s,background .2s}
+#inquiryModal .submit-btn:hover{background:linear-gradient(180deg,#2F6F53 0%,#1E513B 100%);transform:translateY(-1px);box-shadow:0 12px 24px rgba(20,62,46,.28)}
+#inquiryModal .submit-btn:active{transform:translateY(0)}
+#inquiryModal .submit-btn:focus-visible{outline:2px solid #1F5A43;outline-offset:2px}
+#inquiryModal .form-privacy{max-width:430px;margin:9px auto 0;font-size:10px;color:#6B756E;line-height:1.55;letter-spacing:-.005em}
+#inquiryModal .form-error{margin-top:9px;padding:8px 11px;border-radius:10px;background:#FBF1F0;border:1px solid #F0D6D3;font-size:11px;font-weight:700;color:#A63232;line-height:1.5}
+
+/* 하단 직접 연락 카드 */
+#inquiryModal .modal-direct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px;padding:10px;border:1px solid #EAE3D3;border-radius:18px;background:rgba(244,241,232,.72)}
+#inquiryModal .md-link{min-width:0;padding:10px 11px;gap:9px;border:1px solid #E8E2D2;border-radius:13px;background:#FFFDF8;box-shadow:0 3px 9px rgba(45,50,35,.04);transition:border-color .2s,box-shadow .2s,transform .15s var(--ease)}
+#inquiryModal .md-link:hover{border-color:#BFD8C9;background:#fff;transform:translateY(-1px);box-shadow:0 6px 14px rgba(31,90,67,.10)}
+#inquiryModal .md-link:focus-visible{outline:2px solid #1F5A43;outline-offset:2px}
+#inquiryModal .md-ico{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#EAF2EC;border:1px solid #DAE8DF;font-size:14px}
+#inquiryModal .md-txt{min-width:0;line-height:1.35}
+#inquiryModal .md-txt b{font-size:12px;font-weight:800;letter-spacing:-.01em;color:#143E2E}
+#inquiryModal .md-txt small{margin-top:1px;font-size:9.5px;font-weight:600;color:#73817A;white-space:nowrap}
+
+/* 접수 완료 화면에서는 유형 안내·직접 연락 영역 숨김 */
+#inquiryModal.is-result .modal-head p{display:none}
+#inquiryModal.is-result .modal-direct{display:none}
+
+@media (min-width:761px){
+  #inquiryModal{align-items:center;padding:24px}
+  #inquiryModal .modal-sheet{border-radius:26px;max-height:88vh}
+}
+@media (max-width:760px){
+  #inquiryModal .modal-sheet{padding:24px 16px calc(16px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0}
+  #inquiryModal .modal-head h2{font-size:19px}
+  #inquiryModal .inq-type-opt{padding:10px 6px;font-size:11.5px}
+  #inquiryModal .form-grid{gap:8px 7px}
+  #inquiryModal .field{font-size:10.5px}
+  #inquiryModal .field select,
+  #inquiryModal .field input,
+  #inquiryModal .field textarea{padding:10px 11px;font-size:12.5px;border-radius:11px}
+  #inquiryModal .field textarea{min-height:70px}
+  #inquiryModal .submit-btn{padding:14px;font-size:14px}
+  #inquiryModal .modal-direct{margin-top:14px;padding:8px;gap:7px;border-radius:16px}
+  #inquiryModal .md-link{padding:9px;gap:8px;border-radius:12px}
+  #inquiryModal .md-ico{width:28px;height:28px;border-radius:9px;font-size:13px}
+  #inquiryModal .md-txt b{font-size:11.5px}
+  #inquiryModal .md-txt small{font-size:9px}
+}
+@media (max-width:360px){
+  #inquiryModal .md-txt b{font-size:10.5px}
 }
