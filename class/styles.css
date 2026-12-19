@@ -492,25 +492,25 @@ ul,ol{padding:0;list-style:none}
 .info-card h3{font-size:13.5px;font-weight:800;letter-spacing:-.02em;margin-bottom:3px}
 .info-card p{font-size:11px;color:var(--ink2);line-height:1.55}
 
-/* 시범수업 · 학습 상담 선택 카드 */
+/* 시범수업 · 학습 상담 신청 카드 (전환형 2카드) */
 .lesson-pick{margin-top:20px}
 .lesson-pick .section-title{margin:0 0 10px}
-.pick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.pick-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;border-radius:15px;border:1.5px solid #F1EEE7;background:#FEFDFC;text-align:left;color:var(--ink);transition:border-color .2s,background .2s,box-shadow .2s,transform .2s var(--ease);min-width:0}
-.pick-card:hover{border-color:#C9E6D8;transform:translateY(-1px)}
-.pick-card.is-active{border-color:var(--blue);background:linear-gradient(150deg,#FCFAF6,#F8F5EF);box-shadow:0 8px 20px rgba(31,90,67,.14)}
-.pick-card.is-active::after{content:"✓";position:absolute;top:10px;right:11px;width:18px;height:18px;border-radius:50%;background:var(--blue);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center}
-.pick-top{display:flex;align-items:center;gap:6px;margin-bottom:3px}
-.pick-ico{font-size:17px;line-height:1}
-.pick-card strong{font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.3;padding-right:16px}
-.pick-meta{font-size:10.5px;font-weight:700;color:var(--blue-dark)}
-.pick-card small{font-size:10.5px;color:#343C39;font-weight:600;line-height:1.45;margin-top:1px}
-.pick-detail{margin-top:8px}
-.pick-panel{border:1px solid #F0ECE3;border-radius:15px;background:#FDFCFA;padding:13px 14px}
-.pick-panel.is-swap{animation:swapIn .26s var(--ease) both}
-.pick-panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}
-.pick-panel-head h4{font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:#244435}
-.pick-panel p{font-size:11.5px;color:#28322E;line-height:1.65}
+.pick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+.pick-card{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:18px 18px 16px;border-radius:18px;border:1px solid #E7E0CF;background:#FFFDF8;min-width:0;box-shadow:0 6px 16px rgba(31,90,67,.06);transition:transform .2s var(--ease),box-shadow .2s}
+.pick-card:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(31,90,67,.11)}
+.pick-card.pick-trial{background:linear-gradient(160deg,#FFFDF8,#FBF4E6);border-color:#E7D8BC}
+.pick-card.pick-consult{background:linear-gradient(160deg,#FFFDF8,#F2F8F1);border-color:#CEE2D2}
+.pick-top{display:flex;align-items:center;gap:7px;margin-bottom:3px}
+.pick-ico{font-size:18px;line-height:1}
+.pick-card h4{font-size:16.5px;font-weight:800;letter-spacing:-.025em;line-height:1.3;color:#143E2E}
+.pick-meta{font-size:11.5px;font-weight:700;color:#1F5A43;letter-spacing:-.005em;line-height:1.4}
+.pick-desc{margin-top:5px;margin-bottom:14px;font-size:12.5px;font-weight:500;color:#3F4A43;line-height:1.62;letter-spacing:-.005em}
+.pick-go{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:100%;margin-top:auto;padding:11px 14px;border-radius:12px;background:#1F5A43;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1.2;transition:background .2s,transform .15s var(--ease),box-shadow .2s}
+.pick-go:hover{background:#174633;box-shadow:0 6px 14px rgba(31,90,67,.22)}
+.pick-go:active{transform:translateY(1px)}
+.pick-go:focus-visible{outline:2px solid #1F5A43;outline-offset:2px}
+.pick-card.pick-consult .pick-go{background:#2A6349}
+.pick-card.pick-consult .pick-go:hover{background:#1E4935}
 .pick-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .area-pill{font-size:11px;font-weight:800;color:var(--blue-dark);background:#F8F4ED;border-radius:999px;padding:4px 11px;letter-spacing:.01em}
 .area-link{font:inherit;font-size:11px;font-weight:800;color:var(--blue-dark);text-decoration:underline;text-underline-offset:2px;padding:0}
@@ -527,14 +527,6 @@ ul,ol{padding:0;list-style:none}
 .area-chips{display:flex;gap:4px;flex-wrap:wrap}
 .area-chips span{font-size:10.5px;font-weight:700;background:#F9F6F0;color:var(--blue-dark);border-radius:999px;padding:3px 9px}
 .area-card p{font-size:11px;color:var(--ink2)}
-.fit-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:10px;margin-top:14px}
-.fit{border-radius:15px;padding:13px 14px}
-.fit-good{background:#F5F1EA;border:1px solid #EFE9E0}
-.fit-bad{background:#FBF7F4;border:1px solid #F0E2D8}
-.fit h3{font-size:12.5px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px;line-height:1.4}
-.fit ul{display:flex;flex-direction:column;gap:4px}
-.fit li{position:relative;padding-left:11px;font-size:11px;color:#3C5449;line-height:1.55}
-.fit li::before{content:"·";position:absolute;left:1px;top:-1px;font-weight:800;color:#97ABA2}
 .inquiry-template{margin-top:16px}
 .inq-items{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
 .inq-items li{counter-increment:inq;font-size:11px;font-weight:700;color:#3C5449;background:#FAF8F4;border:1px solid #F3F0E9;border-radius:999px;padding:4px 10px}
@@ -815,16 +807,13 @@ ul,ol{padding:0;list-style:none}
   .course-secondary{grid-template-columns:1fr;gap:7px}
   .lesson-info{grid-template-columns:1fr;gap:7px;margin-top:10px}
   .lesson-pick{margin-top:16px}
-  .pick-grid{gap:6px}
-  .pick-card{padding:10px 10px;border-radius:13px}
-  .pick-card strong{font-size:13px;padding-right:14px}
-  .pick-meta{font-size:9.5px}
-  .pick-card small{font-size:9.5px}
-  .pick-card.is-active::after{top:8px;right:8px;width:16px;height:16px;font-size:9px}
-  .pick-ico{font-size:15px}
-  .pick-panel{padding:11px 11px;border-radius:13px}
-  .pick-panel-head h4{font-size:13.5px}
-  .pick-panel p{font-size:11px}
+  .pick-grid{grid-template-columns:1fr;gap:10px}
+  .pick-card{padding:14px 14px 13px;border-radius:16px}
+  .pick-card h4{font-size:15px}
+  .pick-meta{font-size:11px}
+  .pick-desc{font-size:12px;margin-bottom:12px;line-height:1.6}
+  .pick-ico{font-size:16px}
+  .pick-go{padding:11px 12px;font-size:12.5px}
   .pick-actions{gap:5px;margin-top:9px}
   .area-pill{font-size:10px;padding:3px 9px}
   .inq-type-opt{font-size:11px;padding:8px 6px}
@@ -832,10 +821,6 @@ ul,ol{padding:0;list-style:none}
   .info-card p{font-size:10.5px}
   .area-card{padding:10px 11px;margin-top:8px}
   .area-card p{font-size:10.5px}
-  .fit-grid{grid-template-columns:1fr;gap:7px;margin-top:10px}
-  .fit{padding:10px 11px}
-  .fit h3{font-size:11.5px;margin-bottom:4px}
-  .fit li{font-size:10.5px;line-height:1.48}
   .inq-items li{font-size:10px;padding:3px 8px}
   .template-box{padding:9px 10px}
   .template-box pre{font-size:10.5px}
@@ -949,7 +934,6 @@ ul,ol{padding:0;list-style:none}
 .stu-card{box-shadow:none}
 .more-students{gap:0 18px}
 .more-students li{border:0;border-bottom:1px solid var(--line2);border-radius:0;background:none;padding:8px 0}
-.pick-panel{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:12px 2px 0}
 .area-card{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:12px 2px 0;margin-top:14px}
 .inq-needs{font-size:11.5px;font-weight:700;color:#3C5449;margin-bottom:8px;line-height:1.5}
 .inq-needs::before{content:"· ";color:var(--blue)}
@@ -985,7 +969,6 @@ ul,ol{padding:0;list-style:none}
   .quote{padding:2px 0 2px 10px}
   .more-students{gap:0}
   .more-students li{padding:8px 0}
-  .pick-panel{padding:11px 0 0}
   .area-card{padding:10px 0 0}
   .inq-needs{font-size:10.5px}
 }
@@ -1109,7 +1092,6 @@ ul,ol{padding:0;list-style:none}
 #panel-guide .course-section,
 #panel-guide .lesson-pick,
 #panel-guide .area-card,
-#panel-guide .fit-grid,
 #panel-guide .inquiry-template{
   margin-top:36px;border:1px solid #E9E2D2;border-radius:24px;background:#FBF8F0;padding:24px 22px 22px;
 }
@@ -1120,10 +1102,6 @@ ul,ol{padding:0;list-style:none}
 #panel-guide .area-head{margin-bottom:8px}
 #panel-guide .area-head h3{font-size:20px}
 #panel-guide .area-card p{font-size:12.5px;line-height:1.65}
-#panel-guide .fit-grid{gap:12px;padding:20px 20px 20px}
-#panel-guide .fit{padding:14px 15px}
-#panel-guide .fit h3{font-size:13.5px}
-#panel-guide .fit li{font-size:12px}
 #panel-guide .course-main{margin-top:0}
 #panel-guide .course-section .section-title,
 #panel-guide .lesson-pick .section-title{font-size:23px;letter-spacing:-.03em}
@@ -1169,14 +1147,11 @@ ul,ol{padding:0;list-style:none}
   #panel-guide .course-section,
   #panel-guide .lesson-pick,
   #panel-guide .area-card,
-  #panel-guide .fit-grid,
   #panel-guide .inquiry-template{margin-top:24px;padding:16px 13px 15px;border-radius:19px}
   #panel-guide .course-section .section-title,
   #panel-guide .lesson-pick .section-title,
   #panel-guide .inquiry-template .section-title{font-size:17.5px;margin-bottom:11px}
   #panel-guide .area-head h3{font-size:16px}
-  #panel-guide .fit-grid{padding:14px 12px}
-  #panel-guide .fit{padding:12px 12px}
 }
 
 
@@ -1242,22 +1217,6 @@ ul,ol{padding:0;list-style:none}
 .density-col p{font-size:11.5px;font-weight:700;color:#2B3630;line-height:1.45;margin-top:2px}
 .density-col.is-ours p{color:#143E2E}
 
-/* 잘 맞는 학생 / 안 맞는 학생: 아이콘 + 짧은 키워드 + 순차 체크 모션 */
-#panel-guide .fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;padding:0;border:0;background:none;border-radius:0}
-#panel-guide .fit{border-radius:18px;padding:16px 15px 14px}
-#panel-guide .fit-good{background:#F3F8F1;border:1px solid #CFE3D3}
-#panel-guide .fit-bad{background:#FBF5EF;border:1px solid #EBD9CB}
-#panel-guide .fit h3{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;margin-bottom:10px;color:#1F332A}
-#panel-guide .fit h3::before{content:"";flex:none;width:4px;height:.92em;border-radius:999px;background:#1F5A43}
-#panel-guide .fit-bad h3::before{background:#B46B3A}
-#panel-guide .fit ul{gap:6px}
-#panel-guide .fit li{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.86);border:1px solid rgba(31,90,67,.10);font-size:12.5px;font-weight:700;color:#1F332A;line-height:1.4}
-#panel-guide .fit-bad li{border-color:rgba(180,107,58,.16);color:#4A3A2E}
-#panel-guide .fit li::before{content:"✓";position:static;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#1F5A43;color:#fff;font-size:10px;font-weight:800;flex:none;transform:none}
-#panel-guide .fit-bad li::before{content:"✕";background:#B46B3A}
-.panel.is-active .fit li{animation:fitIn .5s var(--ease) both;animation-delay:calc(.2s + var(--i,0)*.09s)}
-@keyframes fitIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
-
 @media (max-width:760px){
   .stu-head{margin:20px 0 8px}
   .stu-filter-chip{font-size:10.5px;padding:3px 9px}
@@ -1271,15 +1230,9 @@ ul,ol{padding:0;list-style:none}
   .wd b{font-size:8.5px}
   .density-col{padding:10px 9px 9px}
   .density-col p{font-size:10.5px}
-  #panel-guide .fit-grid{grid-template-columns:1fr;gap:10px;margin-top:22px;padding:0}
-  #panel-guide .fit{padding:13px 12px 12px;border-radius:16px}
-  #panel-guide .fit h3{font-size:13px;margin-bottom:8px}
-  #panel-guide .fit li{font-size:11.5px;padding:8px 9px;gap:7px;border-radius:10px}
-  #panel-guide .fit li::before{width:16px;height:16px;font-size:9px}
 }
 @media (prefers-reduced-motion:reduce){
   .is-daily .wd i{opacity:1 !important;transform:none !important}
-  .fit li{opacity:1 !important;transform:none !important;animation:none !important}
 }
 
 /* ================= 5차 개편 (2026-12-18g) — 지도 구역 버튼 · 대표 사례 카드 ================= */
@@ -1574,7 +1527,7 @@ ul,ol{padding:0;list-style:none}
 
 /* --- 8. 제목 위계 개편 (2026-12-19e): 세로 바(|) 전부 제거 · 탭 이름 대제목 없음 · 에디토리얼 톤 --- */
 /* 세로 막대(::before) 전부 제거 */
-.panel-head h2::before,.section-title::before,.block-title::before,.convert-title::before,.density-title::before,.sub-title::before,#panel-guide .fit h3::before,#panel-guide .fit-bad h3::before,.section-title.ed::before,.block-title.ed::before,.panel-head h2.ed::before{content:none!important;display:none!important}
+.panel-head h2::before,.section-title::before,.block-title::before,.convert-title::before,.density-title::before,.sub-title::before,.section-title.ed::before,.block-title.ed::before,.panel-head h2.ed::before{content:none!important;display:none!important}
 /* 탭 첫 에디토리얼 멘트 제목 — 모든 탭에서 같은 크기(20px) */
 .panel-head h2.ed,.section-title.ed,.block-title.ed{font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.34}
 /* 탭 첫 제목 아래 얇은 구분선 */
@@ -1976,3 +1929,14 @@ ul,ol{padding:0;list-style:none}
 .preview-media img.pos-paper{object-position:center 30%}
 .v-play{background:#2A6349;color:#fff;box-shadow:0 4px 12px rgba(20,62,46,.32)}
 .video-card:hover .v-play,.video-card:focus-visible .v-play{background:#1E4935}
+
+/* ================= 12차 개편 (v=20261219m) — 수업 안내 비교표 아래 핵심 부연 ================= */
+.density-copy{margin-top:12px;padding-top:12px;border-top:1px dashed #E1D8C4}
+.density-core{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.025em;line-height:1.42;color:#143E2E;text-wrap:balance}
+.density-core em{font-style:normal;color:var(--blue-dark);background:linear-gradient(transparent 62%,#EFE4CF 62%);padding:0 2px}
+.density-core-sub{margin:5px 0 0;font-size:13.5px;font-weight:500;letter-spacing:-.01em;line-height:1.62;color:#3F4A43}
+@media (max-width:760px){
+  .density-copy{margin-top:10px;padding-top:10px}
+  .density-core{font-size:15.5px}
+  .density-core-sub{font-size:12.5px;margin-top:4px}
+}

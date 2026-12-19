@@ -800,45 +800,9 @@
     });
   }
 
-  /* ================= 시범수업 · 학습 상담 선택 카드 ================= */
-  // 수업 안내에서 고른 카드(trial · consult)를 상담 모달의 문의 유형 기본값으로 연동한다
+  /* ================= 시범수업 · 학습 상담 신청 카드 ================= */
+  // 마지막으로 신청하기 버튼을 누른 유형(trial · consult)을 기억해 둔다
   let pickedType = 'trial';
-  function initPicker() {
-    const cards = $$('.pick-card');
-    if (!cards.length) return;
-    function pick(type) {
-      if (type !== 'trial' && type !== 'consult') return;
-      pickedType = type;
-      cards.forEach(function (c) {
-        const on = c.getAttribute('data-pick') === type;
-        c.classList.toggle('is-active', on);
-        c.setAttribute('aria-checked', on ? 'true' : 'false');
-      });
-      $$('.pick-panel').forEach(function (p) {
-        const on = p.getAttribute('data-pick-panel') === type;
-        p.hidden = !on;
-        if (on && !reduceMotion()) {
-          p.classList.remove('is-swap');
-          void p.offsetWidth;
-          p.classList.add('is-swap');
-        }
-      });
-      // 모달을 이미 연 상태라면 문의 유형도 바로 따라간다
-      const m = $('#inquiryModal');
-      const f = $('#inquiryForm');
-      if (m && !m.hidden && f && !f.hidden) setInquiryType(pickedType);
-    }
-    cards.forEach(function (c, i) {
-      c.addEventListener('click', function () { pick(c.getAttribute('data-pick')); });
-      c.addEventListener('keydown', function (e) {
-        let next = -1;
-        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % cards.length;
-        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + cards.length) % cards.length;
-        if (next >= 0) { e.preventDefault(); cards[next].focus(); cards[next].click(); }
-      });
-    });
-    pick('trial');
-  }
 
   /* ================= 토스트 ================= */
   let toastTimer = null;
@@ -1018,6 +982,7 @@
     // 다시 열면 지난번 검증 오류 문구는 지운다(임시저장 입력값과 결과 화면 상태는 그대로)
     const prevErr = $('#formError');
     if (prevErr) prevErr.hidden = true;
+    if (type === 'trial' || type === 'consult') pickedType = type;
     setInquiryType(type === 'trial' || type === 'consult' ? type : pickedType);
     syncConcernFromChecklist();
     lastFocus = document.activeElement;
@@ -1316,7 +1281,6 @@
     initScrollReveal();
     initTabs();
     initGuideJumps();
-    initPicker();
     initChecklist();
     initHeaderChecklist();
     initFaq();
