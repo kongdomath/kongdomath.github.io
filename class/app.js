@@ -259,7 +259,7 @@
     applyStudentFilter();
   }
 
-  // 지도에서 고른 구역·핀에 맞춰 아래 12명 학생 카드를 필터링
+  // 지도에서 고른 구역·핀에 맞춰 아래 학생 카드를 필터링
   function applyStudentFilter() {
     const grid = $('#stuGrid');
     if (!grid) return;
@@ -287,13 +287,13 @@
     const tSub = $('#stuTitleSub');
     const total = nStu + nVol;
     if (label) {
-      if (!mapRegion) label.textContent = '전체 ' + nStu + '명';
+      if (!mapRegion) label.textContent = '전체';
       else if (mapSchool) label.textContent = mapSchool + ' · ' + total + '명';
       else label.textContent = REGION_MAP[mapRegion].name + ' ' + nStu + '명' + (nVol ? ' + 봉사 ' + nVol : '');
     }
-    // 섹션 제목: 구역/핀을 고르면 '노원구 5명'처럼 선택한 구역과 인원으로 바뀐다(전체 보기일 때만 '가르친 학생 12명')
+    // 섹션 제목: 구역/핀을 고르면 '노원구 5명'처럼 선택한 구역과 인원으로 바뀐다(전체 보기일 때는 '가르친 학생')
     if (tMain) {
-      if (!mapRegion) tMain.textContent = '가르친 학생 ' + nStu + '명';
+      if (!mapRegion) tMain.textContent = '가르친 학생';
       else if (mapSchool) tMain.textContent = mapSchool + ' ' + total + '명';
       else tMain.textContent = REGION_MAP[mapRegion].name + ' ' + total + '명';
     }
@@ -1045,17 +1045,94 @@
     });
     const m = $('#inquiryModal');
     const close = $('#modalClose'); if (close) close.addEventListener('click', closeModal);
-    // 입력 중 실수로 바깥을 눌러도 작성 내용이 날아가지 않게: 내용이 있을 때는 ✕·ESC로만 닫는다
+    // 입력 중 실수로 바깥을 눌러도 작성 내용이 날아가지 않게: 내용이 있을 때는 닫기 동작으로만 닫는다
     if (m) m.addEventListener('click', function (e) {
       if (e.target !== m) return;
       const f = $('#inquiryForm');
       if (f && !f.hidden && inquiryFormHasContent()) {
-        toast('작성 중인 내용은 ✕ 버튼이나 ESC로 닫을 때까지 유지됩니다.');
+        toast('작성 중인 내용은 아래로 쓸어내리거나 ESC를 누를 때까지 유지됩니다.');
         return;
       }
       closeModal();
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m && !m.hidden) closeModal(); });
+
+    // 모바일 바텀시트: 상단 핸들·헤더를 터치하거나 맨 위에서 아래로 쓸어내리면 닫기
+    if (m) {
+      const sheet = $('.modal-sheet', m);
+      if (sheet) {
+        const DRAG_CLOSE = 80;
+        let startY = 0, lastY = 0, lastT = 0, dragY = 0, velocity = 0, dragging = false;
+        const resetDrag = function () {
+          dragging = false;
+          sheet.style.transition = '';
+          sheet.style.transform = '';
+          m.style.transition = '';
+          m.style.background = '';
+          sheet.classList.remove('is-dragging');
+        };
+        const isHeaderZone = function (t) {
+          const r = sheet.getBoundingClientRect();
+          if (t.clientY - r.top <= 40) return true;
+          const el = document.elementFromPoint(t.clientX, t.clientY);
+          return !!(el && el.closest && el.closest('.modal-head'));
+        };
+        sheet.addEventListener('touchstart', function (e) {
+          if (e.touches.length !== 1) return;
+          const t = e.touches[0];
+          const header = isHeaderZone(t);
+          // 내부 스크롤 중에는 간섭하지 않는다(핸들·헤더를 잡았을 때만 허용)
+          if (!header && sheet.scrollTop > 0) return;
+          dragging = true;
+          startY = lastY = t.clientY;
+          lastT = performance.now();
+          dragY = 0;
+          velocity = 0;
+          sheet.style.transition = 'none';
+          m.style.transition = 'none';
+        }, { passive: true });
+        sheet.addEventListener('touchmove', function (e) {
+          if (!dragging || e.touches.length !== 1) return;
+          const t = e.touches[0];
+          dragY = t.clientY - startY;
+          const now = performance.now();
+          if (now - lastT > 0) velocity = (t.clientY - lastY) / (now - lastT);
+          lastY = t.clientY;
+          lastT = now;
+          if (dragY <= 0) {
+            if (dragY < 0 && !isHeaderZone(t)) { resetDrag(); return; }
+            dragY = 0;
+            return;
+          }
+          if (e.cancelable) e.preventDefault();
+          sheet.classList.add('is-dragging');
+          sheet.style.transform = 'translateY(' + dragY + 'px)';
+          m.style.background = 'rgba(22,27,22,' + Math.max(0.12, 0.48 - dragY / 420).toFixed(3) + ')';
+        }, { passive: false });
+        const endDrag = function () {
+          if (!dragging) return;
+          dragging = false;
+          const shouldClose = dragY > DRAG_CLOSE || (dragY > 28 && velocity > 0.55);
+          if (shouldClose) {
+            if (reduceMotion()) { resetDrag(); closeModal(); return; }
+            sheet.style.transition = 'transform .2s cubic-bezier(.4,0,1,1)';
+            sheet.style.transform = 'translateY(100%)';
+            m.style.transition = 'background .2s';
+            m.style.background = 'rgba(22,27,22,0)';
+            void sheet.offsetHeight;
+            setTimeout(function () { resetDrag(); closeModal(); }, 190);
+          } else {
+            sheet.style.transition = 'transform .22s cubic-bezier(.22,1,.36,1)';
+            sheet.style.transform = '';
+            m.style.transition = 'background .22s';
+            m.style.background = '';
+            setTimeout(resetDrag, 240);
+          }
+        };
+        sheet.addEventListener('touchend', endDrag);
+        sheet.addEventListener('touchcancel', function () { if (dragging) resetDrag(); });
+      }
+    }
 
     const form = $('#inquiryForm');
     loadInquiryDraft();

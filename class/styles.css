@@ -2027,3 +2027,75 @@ ul,ol{padding:0;list-style:none}
 @media (max-width:360px){
   #inquiryModal .md-txt b{font-size:10.5px}
 }
+
+/* ================= 14차 개편 (v=20261219p) — 성장 도식 확대 · 핵심 문구 하이라이트 · 프로필 헤더 간결화 ================= */
+
+/* 에디토리얼 제목은 일반 흐름으로 두어 줄바꿈·하이라이트가 자연스럽게 이어지게 */
+.panel-head h2.ed,.block-title.ed{display:block}
+
+/* 핵심 키워드 하이라이트: 연두 형광펜 + 딥그린 글자 */
+em.hlk,b.hlk,strong.hlk,span.hlk{
+  font-style:normal;font-weight:inherit;
+  color:#143E2E;
+  background:linear-gradient(transparent 56%,#CDEBD7 56%,#CDEBD7 94%,transparent 94%);
+  padding:0 2px;border-radius:2px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+}
+
+/* 프로필 헤더 간결화 */
+.profile-card .pf-hero{padding:13px 14px 0 16px;align-items:center}
+.profile .pf-kicker{font-size:10.5px;white-space:normal;line-height:1.35}
+.profile h1.pf-slogan{margin:4px 0 0;font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1.4;color:#1B4435}
+.profile-body .seat-badge{margin-top:9px}
+
+/* 성장 도식 확대: 복사·도식 상단 배치 후 차트가 카드 전체 폭을 꽉 채움 */
+.growth-block{grid-template-columns:1fr;gap:14px;padding:22px 24px 18px;align-items:stretch}
+.growth-copy{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:26px;align-items:end}
+.growth-copy .growth-title{margin:0;font-size:24px}
+.growth-copy .growth-desc{font-size:13.5px}
+.growth-chart{width:100%}
+#growthSvg{width:100%;height:auto;max-height:none}
+.gc-ylabel{font-size:16px}
+.gc-endlabel{font-size:19px}
+.growth-line{stroke-width:4.6}
+.gs-block text{font-size:18.5px}
+.chart-steps{margin-top:10px;gap:8px}
+.chart-steps li{padding-top:10px}
+.chart-steps b{font-size:12.5px}
+.chart-steps small{font-size:10.5px}
+
+@media (max-width:760px){
+  .profile-card .pf-hero{padding:10px 11px 0 13px}
+  .profile .pf-kicker{font-size:9.5px}
+  .profile h1.pf-slogan{font-size:12px;letter-spacing:-.015em;line-height:1.4}
+  .profile-body .seat-badge{margin-top:7px}
+  .growth-block{gap:11px;padding:16px 13px 13px;border-radius:18px}
+  .growth-copy{display:block}
+  .growth-copy .growth-title{font-size:20px;margin:0 0 6px}
+  .growth-copy .growth-desc{font-size:12px;line-height:1.62}
+  .gc-ylabel{font-size:16px}
+  .gc-endlabel{font-size:18px}
+  .gs-block text{font-size:19px}
+  .chart-steps{gap:6px 8px;margin-top:8px}
+  .chart-steps b{font-size:11.5px}
+  .chart-steps small{font-size:9.5px}
+}
+
+/* ================= 15차 개편 (v=20261219p) — 모달 스와이프 닫기 · 모바일 ✕ 숨김 · 지도 법정동 라벨 완전 숨김 ================= */
+#inquiryModal .modal-sheet{will-change:transform}
+#inquiryModal .modal-sheet.is-dragging{cursor:grabbing}
+@media (max-width:760px){
+  /* 모바일: 상단 핸들(스와이프 다운)과 배경 클릭으로 닫고 ✕는 숨김 */
+  #inquiryModal .modal-close{display:none}
+  #inquiryModal .modal-head{padding-right:0}
+}
+@media (min-width:761px){
+  /* 데스크톱: 핸들을 숨기고 ✕ 버튼만 표시 */
+  #inquiryModal .modal-sheet::before{display:none}
+}
+
+/* 지도: 확대 시 선택된 구역(.is-on) 외 법정동 이름·점선은 완전히 숨김 */
+.region-map:not(.is-zoomed) .dong-name,
+.region-map.is-zoomed .dong-region:not(.is-on) .dong-name{display:none;opacity:0}
+.region-map:not(.is-zoomed) .dong-line,
+.region-map.is-zoomed .dong-region:not(.is-on) .dong-line{display:none;opacity:0}
