@@ -1858,3 +1858,121 @@ ul,ol{padding:0;list-style:none}
   .ch-btn{gap:3px;padding:0 2px}
   .ch-btn .ch-label{font-size:9px}
 }
+
+/* ================= 8차 개편 (v=20261219l) — 정상가/할인가 라벨 · 코스 2개(월 1회·5월 OPEN 주 2회) · 일반 과외 vs 콩도쌤 과외 ================= */
+
+/* 코스 1: 모집 배지 · 모집 안내 한 줄 */
+.cm-head{min-width:0}
+.cm-badge{display:inline-flex;align-items:center;gap:5px;margin-bottom:5px;padding:3px 9px 3px 8px;border-radius:999px;background:#1F5A43;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.005em;line-height:1.4}
+.cm-badge-dot{flex:none;width:5px;height:5px;border-radius:50%;background:#A8E6C4;box-shadow:0 0 0 2px rgba(168,230,196,.3)}
+.cm-seat-line{margin-top:7px;font-size:11px;font-weight:600;color:#5F6A63;line-height:1.5;letter-spacing:-.005em}
+
+/* 가격: 정상가(취소선) · 할인가 라벨 */
+.cm-price .cm-lbl{font-size:9.5px;font-weight:700;color:#8C968F;letter-spacing:-.01em;line-height:1.2;white-space:nowrap}
+.cm-price .cm-lbl.is-now{color:#1F5A43;font-weight:800}
+
+/* 코스 카드 맨 아래 작은 안내 */
+.cm-fine{margin-top:11px;padding-top:9px;border-top:1px dashed #E4DCCB;display:flex;flex-direction:column;gap:2px}
+.cm-fine p{font-size:12px;font-weight:500;color:#5F6A63;line-height:1.55;letter-spacing:-.005em}
+.cm-fine b{font-weight:700;color:#4F5B54}
+
+/* 코스 2: 5월 OPEN 예고(잠금) 카드 */
+.course-next{margin-top:10px;background:#F6F5F1;border:1px dashed #CFC9BA;border-radius:16px;padding:13px 14px 12px;box-shadow:none}
+.cn-top{display:flex;justify-content:space-between;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.cn-head{min-width:0;flex:1 1 220px}
+.cn-badge{display:inline-flex;align-items:center;gap:5px;margin-bottom:5px;padding:3px 9px 3px 6px;border-radius:999px;background:#E8E6DF;border:1px solid #D7D2C5;color:#56615B;font-size:10.5px;font-weight:800;letter-spacing:.005em;line-height:1.4}
+.cn-lock{flex:none;display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#DCD8CC;color:#56615B}
+.cn-lock svg{width:9px;height:9px;display:block}
+.course-next h4{font-size:16.5px;font-weight:800;letter-spacing:-.025em;color:#4A554F;line-height:1.35}
+.cn-desc{margin-top:2px;font-size:11.5px;font-weight:600;color:#6B756F;line-height:1.5}
+.cn-price{flex:none;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:#FBFAF7;border:1px solid #E2DED2}
+.cn-price span{font-size:10px;font-weight:700;color:#8A938C;line-height:1.2}
+.cn-price strong{font-size:12.5px;font-weight:800;color:#5C675F;line-height:1.2}
+
+/* 일반 과외 vs 콩도쌤 과외: 위·아래 스택 + 가운데 VS 뱃지 */
+.density-stack{display:flex;flex-direction:column}
+.density-vs{position:relative;display:flex;align-items:center;justify-content:center;height:32px}
+.density-vs::before{content:"";position:absolute;left:2px;right:2px;top:50%;height:1px;background:repeating-linear-gradient(90deg,#DCD3C0 0 4px,transparent 4px 8px)}
+.density-vs span{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#1F5A43;color:#fff;font-size:10px;font-weight:900;letter-spacing:.05em;line-height:1;box-shadow:0 3px 8px rgba(31,90,67,.26),0 0 0 3px #FBF8F1}
+.density-name{display:block;font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:#203B2E}
+.density-col.is-ours .density-name{color:#143E2E}
+.is-once .wd.is-hit i{color:#fff;font-size:10px}
+.density-col p{font-size:12px}
+
+@media (max-width:760px){
+  .cm-badge{font-size:9.5px;padding:2px 8px 2px 7px}
+  .cm-seat-line{font-size:10.5px;margin-top:6px}
+  .cm-price .cm-lbl{font-size:9px}
+  .cm-fine{margin-top:9px;padding-top:8px}
+  .cm-fine p{font-size:11.5px;line-height:1.55}
+  .course-next{margin-top:8px;padding:11px 10px 10px;border-radius:14px}
+  .cn-badge{font-size:9.5px;padding:2px 8px 2px 5px}
+  .cn-lock{width:14px;height:14px}
+  .course-next h4{font-size:14.5px}
+  .cn-desc{font-size:10.5px}
+  .cn-price{padding:6px 10px;gap:6px}
+  .cn-price span{font-size:9.5px}
+  .cn-price strong{font-size:11.5px}
+  .density-vs{height:27px}
+  .density-vs span{width:26px;height:26px;font-size:9px}
+  .density-name{font-size:12px}
+  .density-col p{font-size:11px}
+}
+
+/* ================= 9차 개편 (v=20261219l) — 프로필: og-card 에디토리얼 톤(웜 아이보리 · 딥그린 타이틀 · 점선 링 로고) ================= */
+.profile{position:sticky;top:24px;display:block;padding:0;text-align:left;background:none;border:0;box-shadow:none}
+.profile-card{position:relative;overflow:hidden;border-radius:22px;border:1px solid #E6DFCD;background:radial-gradient(120% 80% at 100% 0%,#FBF7EC 0%,rgba(251,247,236,0) 58%),linear-gradient(180deg,#FAF7EF 0%,#F4EFE3 100%);box-shadow:0 14px 32px rgba(31,90,67,.12),0 2px 4px rgba(45,50,35,.05)}
+.pf-hero{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 14px 0 16px}
+.pf-hero-txt{min-width:0;flex:1 1 auto}
+.pf-kicker{display:flex;align-items:center;gap:5px;margin:0;font-size:10.5px;font-weight:800;letter-spacing:-.015em;color:#1E5A42;line-height:1.3;white-space:nowrap}
+.pf-dot{flex:none;width:6px;height:6px;border-radius:50%;background:#1F5A43}
+.profile .pf-title{margin:5px 0 0;font-size:23px;font-weight:800;letter-spacing:-.045em;line-height:1.16;color:#143E2E}
+.pf-title span{display:block;width:max-content;max-width:100%}
+.pf-title .pf-t2{background:linear-gradient(transparent 68%,#E7DBC0 68%,#E7DBC0 94%,transparent 94%)}
+.pf-avatar{position:relative;flex:none;width:68px;height:68px;display:grid;place-items:center}
+.pf-avatar::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px dashed rgba(31,90,67,.32);pointer-events:none}
+.pf-avatar .avatar{width:100%;height:100%;border-radius:50%;border:2.5px solid #fff;background:#fff;box-shadow:0 6px 14px rgba(20,62,46,.16);overflow:hidden;display:grid;place-items:center}
+.pf-avatar .avatar img{width:86%;height:86%;object-fit:contain;object-position:center;display:block}
+.pf-slogan{margin:9px 16px 0;font-size:11.5px;font-weight:600;letter-spacing:-.015em;color:#3E4B44;line-height:1.5}
+.profile-body{display:flex;flex-direction:column;align-items:stretch;padding:0 14px 14px;text-align:left}
+.profile-body .seat-badge{align-self:flex-start;margin:11px 0 0;padding:4px 11px;font-size:10.5px;gap:6px}
+.profile-body .cred-chips{align-items:flex-start;margin-top:9px;gap:2px}
+.profile-body .cred-chips li{justify-content:flex-start;font-size:10.5px}
+.profile-body .channels{margin-top:11px}
+.profile-body .hdr-chk{margin-top:10px}
+
+@media (max-width:760px){
+  .profile{position:static;display:block;margin-bottom:8px;padding:0;text-align:left}
+  .profile-card{border-radius:18px;box-shadow:0 9px 22px rgba(31,90,67,.13),0 1px 3px rgba(45,50,35,.05)}
+  .pf-hero{padding:11px 11px 0 13px;gap:6px}
+  .pf-kicker{font-size:9.5px}
+  .pf-dot{width:5px;height:5px}
+  .profile .pf-title{margin-top:4px;font-size:19px}
+  .pf-avatar{width:50px;height:50px}
+  .pf-avatar::before{inset:-4px}
+  .pf-avatar .avatar{border-width:2px}
+  .pf-slogan{margin:5px 13px 0;font-size:10.5px}
+  .profile-body{padding:0 10px 9px}
+  .profile-body .seat-badge{margin-top:8px;padding:3px 9px;font-size:9.5px;gap:5px}
+  .profile-body .seat-dot{width:6px;height:6px}
+  .profile-body .cred-chips{display:none}
+  .profile-body .channels{margin-top:6px;gap:5px}
+  .profile-body .hdr-chk{margin-top:5px}
+}
+
+/* ================= 10차 개편 (v=20261219l) — 선생님 소개: 실제 수업 현장 사진 카드 ================= */
+.lecture-figure{margin:0;border-radius:18px;overflow:hidden;border:1px solid #E6DFCD;background:#FBF8F1;box-shadow:0 10px 26px rgba(31,90,67,.10)}
+.lecture-media{position:relative;aspect-ratio:16/9;background:#E9E4D8;overflow:hidden}
+.lecture-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.lecture-cap{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:0;padding:10px 15px 11px;font-size:11.5px;font-weight:600;color:#3C4A43;line-height:1.5;letter-spacing:-.01em;background:linear-gradient(180deg,#FCFAF4,#F7F2E7);border-top:1px solid #EEE7D7}
+.lecture-cap-tag{flex:none;display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:#1F5A43;color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.01em;line-height:1.4}
+@media (max-width:760px){
+  .lecture-figure{border-radius:14px}
+  .lecture-cap{padding:8px 11px 9px;font-size:10.5px;gap:3px 6px}
+  .lecture-cap-tag{font-size:9px;padding:2px 7px}
+}
+
+/* ================= 11차 개편 (v=20261219l) — 수업 미리보기 정정 · 대표 영상 재생 버튼 딥 포레스트 그린 ================= */
+.preview-media img.pos-paper{object-position:center 30%}
+.v-play{background:#2A6349;color:#fff;box-shadow:0 4px 12px rgba(20,62,46,.32)}
+.video-card:hover .v-play,.video-card:focus-visible .v-play{background:#1E4935}
