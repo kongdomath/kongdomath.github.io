@@ -19,7 +19,7 @@
 
   /* ================= 지역 데이터 (2023 ~ 현재, 실제 지도 기록) ================= */
   const REGIONS = [
-    { id: 'nowon', name: '노원구', sub: '중계 · 공릉 · 하계 · 월계', count: 5, view: { cx: 347.1, cy: 167.5, w: 140 } },
+    { id: 'nowon', name: '노원구', sub: '중계 · 공릉 · 하계 · 월계', count: 6, view: { cx: 347.1, cy: 167.5, w: 140 } },
     { id: 'dobong', name: '도봉구', sub: '쌍문 · 방학', count: 1, view: { cx: 301.7, cy: 154, w: 122 } },
     { id: 'gangdong', name: '강동구', sub: '고덕 · 명일', count: 4, view: { cx: 416.3, cy: 301.5, w: 116 } },
     { id: 'gwangjin', name: '광진구', sub: '군자 · 선화예고 앞', count: 1, view: { cx: 355.8, cy: 302.6, w: 104 } },
